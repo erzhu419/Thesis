@@ -1,0 +1,266 @@
+% 附录C CS-BAPR策略外推误差与复合映射导数界的数学证明
+
+\chapter{CS-BAPR策略外推误差与复合映射导数界的数学证明}
+
+\label{chap:appC}
+
+本附录给出第4章CS-BAPR软符号配置与正文式(4-13)～(4-16)的精确对应关系，并证明赋范空间向量路径二阶外推误差上界（对应正文式(4-24)）以及特征提取网络与输出层复合映射的导数Lipschitz常数界（对应正文式(4-21)）。为便于赋范空间抽象定理书写，本附录以$\mu_{\mathrm{det}},f_{\mathrm{ref}},\varepsilon_{\mathrm{val}},\varepsilon_{\mathrm{der}},L_{D\mu},L_{Df}$分别对应正文第4.3.3节中的$\pi,\pi_{\mathrm{ref}},\delta,\varepsilon,L_{\pi},M$。
+
+\textbf{C.1基本条件。}设确定性策略映射与参考动作映射为$\mu_{\mathrm{det}},f_{\mathrm{ref}}:\mathbb{R}\to\mathbb{R}$，设待考察的输入集合为$X_{\mathrm{eval}}$。给定非负常数$\varepsilon_{\mathrm{der}}$，一阶导数一致性条件为
+
+\begin{equation}
+  \label{eq:C-1}
+  |\mu_{\mathrm{det}}'(x)-f_{\mathrm{ref}}'(x)|\le\varepsilon_{\mathrm{der}},\quad x\in X_{\mathrm{eval}}.
+\end{equation}
+
+给定非负常数$L_{D\mu}$，策略导数的Lipschitz连续条件为
+
+\begin{equation}
+  \label{eq:C-2}
+  |\mu_{\mathrm{det}}'(x)-\mu_{\mathrm{det}}'(y)|\le L_{D\mu}|x-y|.
+\end{equation}
+
+上述两个条件分别刻画同一点处的雅可比导数一致性与不同点间的导数变化平滑性。
+
+一般地，设$X_{\mathrm{in}},X_{\mathrm{out}}$为实赋范空间，$D\mu_{\mathrm{det}}(x):X_{\mathrm{in}}\to X_{\mathrm{out}}$表示Fréchet导数，导数范数均取算子范数，则相应条件写为
+
+\begin{equation}
+  \label{eq:C-3}
+  \|D\mu_{\mathrm{det}}(x)-Df_{\mathrm{ref}}(x)\|\le\varepsilon_{\mathrm{der}}
+\end{equation}
+
+以及
+
+\begin{equation}
+  \label{eq:C-4}
+  \|D\mu_{\mathrm{det}}(x)-D\mu_{\mathrm{det}}(y)\|\le L_{D\mu}\|x-y\|.
+\end{equation}
+
+当$X_{\mathrm{in}}=\mathbb{R}^{n}$、$X_{\mathrm{out}}=\mathbb{R}^{m}$时，Fréchet导数即为雅可比矩阵，所有距离与导数上界均相对于同一无量纲归一化坐标系定义。
+
+公交软符号配置与正文第4.2.3节的符号对应关系。正文第4.2.3节采用15维归一化状态$x$（或记为$s$）与归一化驻站动作$\tilde{a}\in[-1,1]$。状态坐标从1编号，其中第6、7、9维分别表示采用同一尺度归一化的前向车头时距、后向车头时距和线路计划间隔。将当前状态$x$的第6、7维同时替换为第9维计划间隔、其余13维保持不变，即得到正文式(4-13)中的计划均衡参考输入$x_{\mathrm{ref}}(x)$。
+
+设$f_{\theta}$为正文第4.2.3节式(4-13)定义的策略神经网络分支，$\beta_{0}$为初值为0的可学习标量参数。完整确定性归一化动作$\mu_{\mathrm{det},\theta}(x)$（即正文中的$\tilde{a}(x)$）及实际附加驻站时长（单位：s）$a_{\mathrm{hold}}(x)$为：
+
+\begin{equation}
+  \label{eq:C-4a}
+  \tag{C-4a}
+  \begin{gathered}
+    q_{\theta}(x)=\beta_{0}+f_{\theta}(x)-f_{\theta}(x_{\mathrm{ref}}(x)), \\
+    \mu_{\mathrm{det},\theta}(x)=\tanh(q_{\theta}(x)), \\
+    a_{\mathrm{hold}}(x)=30[1+\mu_{\mathrm{det},\theta}(x)].
+  \end{gathered}
+\end{equation}
+
+由于$x_{\mathrm{ref}}(x_{\mathrm{ref}}(x))=x_{\mathrm{ref}}(x)$，在计划均衡参考点处神经差分修正项精确为0，归一化基准输出为$\tanh(\beta_{0})$。
+
+对于线路—方向组合$l$经SINDy辨识得到的一步短期代价多项式$\hat{c}(x,\tilde{a})$，在候选网格$\mathcal{A}_{g}=\{-1,-5/6,\ldots,1\}$上取玻尔兹曼温度$\tau_{\mathrm{boltz}}=0.25$，构造正文式(4-14)的平滑符号参考动作映射$f_{\mathrm{ref}}(x)\equiv\tilde{a}_{\mathrm{sym}}(x)$：
+
+\begin{equation}
+  \label{eq:C-4b}
+  \tag{C-4b}
+  f_{\mathrm{ref}}(x)=\mathrm{clip}_{[-0.999,0.999]}\left[\frac{\sum_{\tilde{a}_{k}\in\mathcal{A}_{g}} \tilde{a}_{k}\exp(-\hat{c}(x,\tilde{a}_{k})/\tau_{\mathrm{boltz}})}{\sum_{\tilde{a}_{k'}\in\mathcal{A}_{g}} \exp(-\hat{c}(x,\tilde{a}_{k'})/\tau_{\mathrm{boltz}})} \right].
+\end{equation}
+
+记$J_{\mu}(x)=D\mu_{\mathrm{det},\theta}(x)\equiv D\pi(x)$、$J_{f}(x)=Df_{\mathrm{ref}}(x)\equiv D\pi_{\mathrm{sym}}(x)$，正文式(4-15)的逐状态归一化雅可比导数误差$\ell_{\mathrm{sym}}(x)$及策略损失函数$\mathcal{L}_{\pi}$为：
+
+\begin{equation}
+  \label{eq:C-4c}
+  \tag{C-4c}
+  \begin{gathered}
+    \ell_{\mathrm{sym}}(x)=\frac{\|J_{\mu}(x)-J_{f}(x)\|_{F}^{2}}{1+\|J_{f}(x)\|_{F}^{2}}, \\
+    \mathcal{L}_{\pi}=\mathcal{L}_{\pi,\mathrm{base}}+\frac{0.015}{B}\sum_{i=1}^{B} \ell_{\mathrm{sym}}(x_{i}),
+  \end{gathered}
+\end{equation}
+
+式中，$\|\cdot\|_{F}$为Frobenius范数，小批量大小$B=256$。相应地，正文式(4-16)在构造动作价值自举回归目标$y_{i}$时，计算小批量后继状态上的批平均导数误差（取$\lambda_{\mathrm{sym}}=0.01$）：
+
+\begin{equation}
+  \label{eq:C-4d}
+  \tag{C-4d}
+  {\bar{\mathcal{L}}}_{\mathrm{JC}}'=\frac{1}{B}\sum_{i=1}^{B} \ell_{\mathrm{sym}}(x_{i}')
+\end{equation}
+
+\begin{equation}
+  \label{eq:C-4e}
+  \tag{C-4e}
+  y_{i}=\frac{r_{i}}{\sigma_{r}}+(1-d_{i})\gamma[\min_{1\le k\le K}\hat{Q}_{\phi_{k}'}(s_{i}',a_{i}')-\alpha\log\pi_{\theta}(a_{i}'\mid s_{i}')-\lambda_{\mathrm{sym}}\mathrm{sg}({\bar{\mathcal{L}}}_{\mathrm{JC}}')].
+\end{equation}
+
+将下文导数界应用于公交连续运行状态时，系在给定离散类别编码的条件下考察连续运行状态截面（且位于参考映射非饱和可微开集内）。
+
+\textbf{C.2向量误差。}
+
+\textbf{命题C.1。} 设$\mu_{\mathrm{det}},f_{\mathrm{ref}}:X_{\mathrm{in}}\to X_{\mathrm{out}}$可微，$\varepsilon_{\mathrm{der}}\ge0$，并在连接$x_{0}$与$x$的线段上满足
+
+\begin{equation}
+  \label{eq:C-5}
+  \|D\mu_{\mathrm{det}}(z)-Df_{\mathrm{ref}}(z)\|\le\varepsilon_{\mathrm{der}}.
+\end{equation}
+
+若$\|\mu_{\mathrm{det}}(x_{0})-f_{\mathrm{ref}}(x_{0})\|\le\varepsilon_{\mathrm{val}}$，则
+
+\begin{equation}
+  \label{eq:C-6}
+  \|\mu_{\mathrm{det}}(x)-f_{\mathrm{ref}}(x)\|\le\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{der}}\|x-x_{0}\|.
+\end{equation}
+
+\textbf{证明。} 记$e_{\mathrm{map}}=\mu_{\mathrm{det}}-f_{\mathrm{ref}}$，$\Delta x=x-x_{0}$，线段路径$z(t)=x_{0}+t\Delta x$（$t\in[0,1]$）。由赋范空间上的微分中值不等式，
+
+\begin{equation}
+  \label{eq:C-7}
+  \|e_{\mathrm{map}}(x)-e_{\mathrm{map}}(x_{0})\|\le\sup_{0\le t\le1}\|De_{\mathrm{map}}(z(t))\|\|\Delta x\|\le\varepsilon_{\mathrm{der}}\|\Delta x\|.
+\end{equation}
+
+再应用三角不等式即得结论（亦可对任意满足$\|\ell_{\mathrm{fun}}\|\le1$的连续线性泛函$\ell_{\mathrm{fun}}:X_{\mathrm{out}}\to\mathbb{R}$应用标量中值定理并取对偶上确界证得）。证毕。
+
+\textbf{命题C.2。} 设$X_{\mathrm{out}}$为实Banach空间，$e_{\mathrm{path}}:[0,1]\to X_{\mathrm{out}}$连续，且在$[0,1)$的每一点存在右导数$e_{\mathrm{path},+}'(t)$。给定非负常数$\varepsilon_{\mathrm{val}},\varepsilon_{\mathrm{path}},L_{\mathrm{path}}\ge0$，若
+
+\begin{equation}
+  \label{eq:C-8}
+  \|e_{\mathrm{path}}(0)\|\le\varepsilon_{\mathrm{val}},\quad \|e_{\mathrm{path},+}'(t)\|\le\varepsilon_{\mathrm{path}}+L_{\mathrm{path}}t,
+\end{equation}
+
+则
+
+\begin{equation}
+  \label{eq:C-9}
+  \|e_{\mathrm{path}}(1)\|\le\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{path}}+\frac{L_{\mathrm{path}}}{2}.
+\end{equation}
+
+\textbf{证明。} 令$B_{\mathrm{err}}(t)=\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{path}}t+L_{\mathrm{path}}t^{2}/2$。对任意满足$\|\ell_{\mathrm{fun}}\|\le1$的连续线性泛函$\ell_{\mathrm{fun}}$，有
+
+\begin{equation}
+  \label{eq:C-10}
+  (\ell_{\mathrm{fun}}\circ e_{\mathrm{path}})_{+}'(t)=\ell_{\mathrm{fun}}(e_{\mathrm{path},+}'(t))\le B_{\mathrm{err}}'(t).
+\end{equation}
+
+给定$\eta>0$，令$v_{\mathrm{cmp}}(t)=\ell_{\mathrm{fun}}(e_{\mathrm{path}}(t))-B_{\mathrm{err}}(t)-\eta t$，则$v_{\mathrm{cmp},+}'(t)\le-\eta$，且$v_{\mathrm{cmp}}(0)\le0$。假设$v_{\mathrm{cmp}}(1)>0$，连续性保证$v_{\mathrm{cmp}}$在紧区间$[0,1]$上取得最小值；由于$v_{\mathrm{cmp}}(1)>v_{\mathrm{cmp}}(0)$，极小值点$t_{*}$必严格小于1。在该点处右侧差商非负，故右导数非负，这与$v_{\mathrm{cmp},+}'(t_{*})\le-\eta$矛盾。因此$v_{\mathrm{cmp}}(1)\le0$。
+
+令$\eta\downarrow0$，得$\ell_{\mathrm{fun}}(e_{\mathrm{path}}(1))\le B_{\mathrm{err}}(1)$。利用Hahn-Banach范数对偶表示，对全部$\|\ell_{\mathrm{fun}}\|\le1$取上确界，即得式(C-9)。证毕。
+
+连续可微路径满足上述右导数条件。
+
+\textbf{推论C.1。} 设$\mu_{\mathrm{det}},f_{\mathrm{ref}}:X_{\mathrm{in}}\to X_{\mathrm{out}}$在包含线段$[x_{0},x]$的开集上可微，$X_{\mathrm{out}}$完备。若
+
+\begin{equation}
+  \label{eq:C-11}
+  \begin{gathered}
+    \|\mu_{\mathrm{det}}(x_{0})-f_{\mathrm{ref}}(x_{0})\|\le\varepsilon_{\mathrm{val}}, \\
+    \|D\mu_{\mathrm{det}}(x_{0})-Df_{\mathrm{ref}}(x_{0})\|\le\varepsilon_{\mathrm{der}}, \\
+    \|D\mu_{\mathrm{det}}(z)-D\mu_{\mathrm{det}}(x_{0})\|\le L_{D\mu}\|z-x_{0}\|, \\
+    \|Df_{\mathrm{ref}}(z)-Df_{\mathrm{ref}}(x_{0})\|\le L_{\mathrm{Df}}\|z-x_{0}\|
+  \end{gathered}
+\end{equation}
+
+在线段上成立，则
+
+\begin{equation}
+  \label{eq:C-12}
+  \begin{aligned}
+    \|\mu_{\mathrm{det}}(x)-f_{\mathrm{ref}}(x)\| &\le\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{der}}\|x-x_{0}\| \\
+    &+\frac{L_{D\mu}+L_{\mathrm{Df}}}{2}\|x-x_{0}\|^{2}.
+  \end{aligned}
+\end{equation}
+
+\textbf{证明。} 令$\Delta x=x-x_{0}$，构造真实误差路径
+
+\begin{equation}
+  \label{eq:C-13}
+  e_{\mathrm{path}}(t)=\mu_{\mathrm{det}}(x_{0}+t\Delta x)-f_{\mathrm{ref}}(x_{0}+t\Delta x).
+\end{equation}
+
+由链式法则，
+
+\begin{equation}
+  \label{eq:C-14}
+  e_{\mathrm{path}}'(t)=[D\mu_{\mathrm{det}}(x_{0}+t\Delta x)-Df_{\mathrm{ref}}(x_{0}+t\Delta x)]\Delta x.
+\end{equation}
+
+在算子差中加减$D\mu_{\mathrm{det}}(x_{0})$和$Df_{\mathrm{ref}}(x_{0})$，得到
+
+\begin{equation}
+  \label{eq:C-15}
+  \begin{aligned}
+    \|e_{\mathrm{path}}'(t)\| &\le[\varepsilon_{\mathrm{der}}+(L_{D\mu}+L_{\mathrm{Df}})t\|\Delta x\|]\|\Delta x\| \\
+    &=\varepsilon_{\mathrm{der}}\|\Delta x\|+(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|^{2}t.
+  \end{aligned}
+\end{equation}
+
+取$\varepsilon_{\mathrm{path}}=\varepsilon_{\mathrm{der}}\|\Delta x\|$、$L_{\mathrm{path}}=(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|^{2}$，应用命题C.2即可。证毕。
+
+由线段构造、链式法则和导数误差界，向量情形归结为上述路径命题。
+
+若在整条路径上使用统一的导数误差上界，则还可得到
+
+\begin{equation}
+  \label{eq:C-16}
+  \|\mu_{\mathrm{det}}(x)-f_{\mathrm{ref}}(x)\|\le\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{der}}\|\Delta x\|+(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|^{2}.
+\end{equation}
+
+这是先把半径$\|\Delta x\|$范围内的导数误差统一上界为$\varepsilon_{\mathrm{der}}+(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|$，再应用命题C.1所得。它的二次项系数为1，路径比较所得系数为$1/2$。两者使用误差沿路径变化的信息精细程度不同，因此应保留其区别。
+
+取标量函数$\mu_{\mathrm{det}}(x)=c_{\mathrm{quad}}x^{2}$，参考函数为其在$a$点的一阶展开
+
+\begin{equation}
+  \label{eq:C-17}
+  f_{\mathrm{ref}}(x)=c_{\mathrm{quad}}a^{2}+2c_{\mathrm{quad}}a(x-a).
+\end{equation}
+
+此时基准点处的函数值误差和一阶导数误差均为0，$L_{D\mu}=2|c_{\mathrm{quad}}|$，$L_{\mathrm{Df}}=0$，且
+
+\begin{equation}
+  \label{eq:C-18}
+  |\mu_{\mathrm{det}}(x)-f_{\mathrm{ref}}(x)|=|c_{\mathrm{quad}}||x-a|^{2}=\frac{L_{D\mu}}{2}|x-a|^{2}.
+\end{equation}
+
+因此，在这组条件下二次项中的$1/2$不能普遍进一步减小。若参考函数本来就是策略自身的局部线性化，那么该界刻画的是策略偏离其线性化的程度，而非相对于未知最优策略的误差。
+
+\textbf{C.3复合结构。}
+
+\textbf{命题C.3。} 设$f_{\mathrm{out}},g$可微，并满足
+
+\begin{equation}
+  \label{eq:C-19}
+  \begin{gathered}
+    |f_{\mathrm{out}}'(u)-f_{\mathrm{out}}'(v)|\le L_{\mathrm{out}}|u-v|, \\
+    |g(x)-g(y)|\le K_{g}|x-y|, \\
+    |g'(x)|\le B_{g},\quad |f_{\mathrm{out}}'(u)|\le B_{\mathrm{out}}, \\
+    |g'(x)-g'(y)|\le L_{g}|x-y|.
+  \end{gathered}
+\end{equation}
+
+则$f_{\mathrm{out}}\circ g$的导数Lipschitz常数可以取
+
+\begin{equation}
+  \label{eq:C-20}
+  L_{f_{\mathrm{out}}\circ g}=L_{\mathrm{out}}K_{g}B_{g}+B_{\mathrm{out}}L_{g}.
+\end{equation}
+
+\textbf{证明。} 链式法则给出$(f_{\mathrm{out}}\circ g)'(x)=f_{\mathrm{out}}'(g(x))g'(x)$。加减$f_{\mathrm{out}}'(g(y))g'(x)$，有
+
+\begin{equation}
+  \label{eq:C-21}
+  \begin{gathered}
+    (f_{\mathrm{out}}\circ g)'(x)-(f_{\mathrm{out}}\circ g)'(y) \\
+    =[f_{\mathrm{out}}'(g(x))-f_{\mathrm{out}}'(g(y))]g'(x) \\
+    +f_{\mathrm{out}}'(g(y))[g'(x)-g'(y)].
+  \end{gathered}
+\end{equation}
+
+取绝对值并分别估计，得到
+
+\begin{equation}
+  \label{eq:C-22}
+  \begin{gathered}
+    |(f_{\mathrm{out}}\circ g)'(x)-(f_{\mathrm{out}}\circ g)'(y)| \\
+    \le L_{\mathrm{out}}|g(x)-g(y)|B_{g}+B_{\mathrm{out}}L_{g}|x-y| \\
+    \le(L_{\mathrm{out}}K_{g}B_{g}+B_{\mathrm{out}}L_{g})|x-y|.
+  \end{gathered}
+\end{equation}
+
+证毕。当$B_{\mathrm{out}}=1$时，该上界化为$L_{\mathrm{out}}K_{g}B_{g}+L_{g}$。
+
+对向量映射，链式法则为$D(f_{\mathrm{out}}\circ g)(x)=Df_{\mathrm{out}}(g(x))Dg(x)$。按上述方式加减中间项，并使用算子范数的次乘性，可得到相同常数形式。这是对标量论证的直接数学推广。
+
+特征函数的Lipschitz常数$K_{g}$不能替代其一阶导数的Lipschitz常数$L_{g}$。例如取$f_{\mathrm{out}}(u)=u$、$g(x)=\max\{0,x\}$，虽有$L_{\mathrm{out}}=0$、$K_{g}=1$，但$f_{\mathrm{out}}\circ g$的导数在原点两侧发生阶跃跳变；同理，若内部特征网络$g$在原点处存在左右斜率不等的折角且$g(0)=0$，由于$\tanh'(0)=1$，外层叠加平滑变换$\tanh\circ g$在原点两侧仍保留不同的单侧导数。因此，当内部特征变换与外层输出映射均满足可微与导数Lipschitz条件时，可应用上述二阶泰勒误差界；仅有输出层的平滑性不足以保证这些条件成立。

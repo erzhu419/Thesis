@@ -1,0 +1,58 @@
+% !TEX program = xelatex
+% =========================================================================
+% 中南大学博士学位论文：《从仿真到现实的公交系统驻站控制方法研究》
+% 编译方式：xelatex main.tex（建议连续编译两次以刷新目录、交叉引用与页码）
+% =========================================================================
+\documentclass[a4paper,12pt,oneside,UTF8,fontset=none]{ctexbook}
+
+\input{preamble}
+
+\begin{document}
+
+% ==================== 前置部分 ====================
+\frontmatter
+\input{frontmatter/cover}
+\input{frontmatter/abstract_cn}
+\input{frontmatter/abstract_en}
+
+\clearpage
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+
+\input{frontmatter/symbols}
+\input{frontmatter/abbreviations}
+
+% ==================== 正文部分（按章拆分） ====================
+\mainmatter
+\input{chapters/ch01_intro}
+\input{chapters/ch02_background}
+\input{chapters/ch03_resac}
+\input{chapters/ch04_csbapr}
+\input{chapters/ch05_h2oplus}
+\input{chapters/ch06_mcwm}
+\input{chapters/ch07_conclusion}
+
+% ==================== 参考文献 ====================
+\clearpage
+\input{backmatter/references}
+
+% ==================== 附录（按附录拆分，保持 \@mainmattertrue 使附录编号为 A-E） ====================
+\appendix
+\renewcommand{\theequation}{\thechapter-\arabic{equation}}
+\renewcommand{\thetable}{\thechapter-\arabic{table}}
+\renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\input{backmatter/appendix_a}
+\input{backmatter/appendix_b}
+\input{backmatter/appendix_c}
+\input{backmatter/appendix_d}
+\input{backmatter/appendix_e}
+
+% ==================== 成果与致谢 ====================
+\backmatter
+\input{backmatter/achievements}
+\input{backmatter/acknowledgments}
+
+\end{document}

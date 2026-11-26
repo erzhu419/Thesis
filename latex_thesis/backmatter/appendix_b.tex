@@ -1,0 +1,132 @@
+% 附录B BAPR置信加权算子的数学证明
+
+\chapter{BAPR置信加权算子的数学证明}
+
+\label{chap:appB}
+
+本附录给出第4章BAPR/CS-BAPR固定模式信念加权贝尔曼算子的随机核等价表示与上确界范数压缩映射证明，并通过仿射反馈反例导出模式权重耦合当前价值输入时丧失严格压缩映射性质的精确临界阈值。
+
+\textbf{B.1基本定义。}记$\mathcal{Z}$为有限非空的候选模式集合，$z\in\mathcal{Z}$为其元素；$\rho$为单模式信念分布，$\rho^{\mathrm{joint}}$为联合模式信念分布，$\rho^{(2)}$为第二模式变量的边缘分布；$\bar{R}_{\mathrm{pen},\rho}$表示按模式信念加权后的等效即时奖励项。
+
+设状态集$\mathcal{S}$、动作集$\mathcal{A}$和模式集$\mathcal{Z}$均有限非空。模式$z$可以表示候选运行模式或距上次变化的持续长度。每个模式具有奖励$R_{z}(s,a)$、转移核$P_{z}(s'\mid s,a)$和固定惩罚$\Gamma_{z}(s,a)$，满足
+
+\begin{equation}
+  \label{eq:B-1}
+  P_{z}(s'\mid s,a)\ge0,\quad \sum_{s'} P_{z}(s'\mid s,a)=1.
+\end{equation}
+
+令$0\le\gamma<1$，$\lambda_{\mathrm{epi}}\ge0$，$\kappa_{\mathrm{fix}}\in\mathbb{R}$为固定标量，动作聚合记为$V_{Q}(s)$（以最大化聚合为例；若如正文式(4-25)取固定策略柔性期望$V_{Q}^{\pi}(s)=\mathbb{E}_{a\sim\pi_{\theta}(\cdot|s)}[Q(s,a)-\alpha\log\pi_{\theta}(a|s)]$，因其同样满足单调性与常值平移相容性$V_{Q+c}=V_{Q}+c$，下文压缩映射证明完全一致）：
+
+\begin{equation}
+  \label{eq:B-2}
+  V_{Q}(s)=\max_{a}Q(s,a).
+\end{equation}
+
+模式条件算子定义为
+
+\begin{equation}
+  \label{eq:B-3}
+  (\mathcal{T}_{z}Q)(s,a)=R_{z}(s,a)+\gamma\left[\sum_{s'} P_{z}(s'\mid s,a)V_{Q}(s')-\lambda_{\mathrm{epi}}\Gamma_{z}(s,a)-\kappa_{\mathrm{fix}} \right].
+\end{equation}
+
+各模式共享输入价值函数$Q$，但具有各自的转移核、奖励及惩罚项。在比较同一算子的两个输入时，上述参数均保持不变。（扩展至CS-BAPR时，单步冻结的状态—动作符号导数惩罚项$\lambda_{\mathrm{sym}}\Gamma_{\mathrm{sym}}^{z}(s,a)$作为与输入价值$Q$无关的有界状态—动作函数并入有效即时项$R_{\mathrm{pen},\rho}(s,a)$中，不强制并入标量常数$\kappa_{\mathrm{fix}}$，同样不改变式(B-3)与式(B-6)中$\gamma$对后继价值差的严格压缩结构。）
+
+设置信权重$\rho(z)$满足
+
+\begin{equation}
+  \label{eq:B-4}
+  \rho(z)\ge0,\quad \sum_{z\in\mathcal{Z}} \rho(z)=1.
+\end{equation}
+
+定义置信加权算子
+
+\begin{equation}
+  \label{eq:B-5}
+  (\mathcal{T}_{\rho}Q)(s,a)=\sum_{z\in\mathcal{Z}} \rho(z)(\mathcal{T}_{z}Q)(s,a).
+\end{equation}
+
+$\rho$是算子的给定参数，在本次比较中不随输入$Q$改变。其可以由前一阶段数据产生，也可以在后续阶段更新；当前定理先研究固定权重下的作用。
+
+\textbf{B.2等价表示。}固定置信混合可以合并为一个随机核和一个与价值输入无关的函数。定义
+
+\begin{equation}
+  \label{eq:B-6}
+  \begin{gathered}
+    \bar{P}_{\rho}(s'\mid s,a)=\sum_{z} \rho(z)P_{z}(s'\mid s,a), \\
+    \bar{R}_{\mathrm{pen},\rho}(s,a)=\sum_{z} \rho(z)[R_{z}(s,a)-\gamma\lambda_{\mathrm{epi}}\Gamma_{z}(s,a)-\gamma\kappa_{\mathrm{fix}}].
+  \end{gathered}
+\end{equation}
+
+\textbf{命题B.1。} $\bar{P}_{\rho}$为合法随机核，且置信加权算子可写为
+
+\begin{equation}
+  \label{eq:B-7}
+  (\mathcal{T}_{\rho}Q)(s,a)=\bar{R}_{\mathrm{pen},\rho}(s,a)+\gamma\sum_{s'} \bar{P}_{\rho}(s'\mid s,a)V_{Q}(s').
+\end{equation}
+
+\textbf{证明。} 核的非负性来自非负加权和，归一化条件满足
+
+\begin{equation}
+  \label{eq:B-8}
+  \sum_{s'} \bar{P}_{\rho}(s'\mid s,a)=\sum_{z} \rho(z)\sum_{s'} P_{z}(s'\mid s,a)=\sum_{z} \rho(z)=1.
+\end{equation}
+
+将B.1中的模式算子展开并交换两个有限求和，即得所述表示。所有模式共享同一个$V_{Q}$，因此可以将模式加权平均并入转移核。证毕。
+
+\textbf{B.3基本性质。}
+
+\textbf{定理B.1。} 在B.1节的固定置信与固定惩罚条件下，$\mathcal{T}_{\rho}$单调，并满足
+
+\begin{equation}
+  \label{eq:B-9}
+  \begin{gathered}
+    \mathcal{T}_{\rho}(Q+c_{\mathrm{shift}})=\mathcal{T}_{\rho}Q+\gamma c_{\mathrm{shift}}, \\
+    \|\mathcal{T}_{\rho}Q_{1}-\mathcal{T}_{\rho}Q_{2}\|_{\infty}\le\gamma\|Q_{1}-Q_{2}\|_{\infty}.
+  \end{gathered}
+\end{equation}
+
+\textbf{证明。} 命题B.1给出了合法随机转移核$\bar{P}_{\rho}$和固定即时项$\bar{R}_{\mathrm{pen},\rho}$；最大值聚合满足引理A.1的非扩张条件。将三者代入定理A.1即得结论。单一模式算子$\mathcal{T}_{z}$对应将置信权重完全集中于该模式的特例。由推论A.1，固定置信下的$\mathcal{T}_{\rho}$存在唯一不动点及精确迭代的几何收敛界。证毕。
+
+若同时跟踪游程长度$z\in\mathcal{Z}$与外部运行模式类别$z^{(2)}\in\mathcal{Z}$，并给定合法的联合置信分布$\rho^{\mathrm{joint}}(z,z^{(2)})$，则联合加权算子
+
+\begin{equation}
+  \label{eq:B-10}
+  \mathcal{T}_{\rho^{\mathrm{joint}}}Q=\sum_{z,z^{(2)}} \rho^{\mathrm{joint}}(z,z^{(2)})\mathcal{T}_{z,z^{(2)}}Q
+\end{equation}
+
+同样满足定理B.1的压缩映射性质（因有限笛卡尔积$\mathcal{Z}\times\mathcal{Z}$仍为有限非空集合）。
+
+\textbf{B.4反馈影响。}考虑单状态单动作系统，两个候选模式的即时奖励分别为$R_{1},R_{2}$，共同后继折扣项为$\gamma Q_{\mathrm{sc}}$。若模式权重直接依赖于当前价值输入，取$\rho_{1}(Q_{\mathrm{sc}})=\lambda_{\mathrm{fb}}Q_{\mathrm{sc}}$，则加权算子展开为如下仿射映射$\mathcal{F}$：
+
+\begin{equation}
+  \label{eq:B-11}
+  \begin{aligned}
+    \mathcal{F}(Q_{\mathrm{sc}}) &=\lambda_{\mathrm{fb}}Q_{\mathrm{sc}}(\gamma Q_{\mathrm{sc}}+R_{1})+(1-\lambda_{\mathrm{fb}}Q_{\mathrm{sc}})(\gamma Q_{\mathrm{sc}}+R_{2}) \\
+    &=(\gamma+\lambda_{\mathrm{fb}}\Delta R)Q_{\mathrm{sc}}+R_{2},\quad \Delta R=R_{1}-R_{2}.
+  \end{aligned}
+\end{equation}
+
+\textbf{定理B.2。} 对任意实数输入$Q_{\mathrm{sc},1},Q_{\mathrm{sc},2}$，有
+
+\begin{equation}
+  \label{eq:B-12}
+  \mathcal{F}(Q_{\mathrm{sc},1})-\mathcal{F}(Q_{\mathrm{sc},2})=(\gamma+\lambda_{\mathrm{fb}}\Delta R)(Q_{\mathrm{sc},1}-Q_{\mathrm{sc},2}).
+\end{equation}
+
+若$\gamma,\lambda_{\mathrm{fb}},\Delta R\ge0$，则
+
+\begin{equation}
+  \label{eq:B-13}
+  |\mathcal{F}(Q_{\mathrm{sc},1})-\mathcal{F}(Q_{\mathrm{sc},2})|=(\gamma+\lambda_{\mathrm{fb}}\Delta R)|Q_{\mathrm{sc},1}-Q_{\mathrm{sc},2}|.
+\end{equation}
+
+\textbf{证明。} 将式(B-11)在两个输入处相减，常数项$R_{2}$抵消；提取公共因子并利用非负系数的绝对值性质即得式(B-12)与式(B-13)。证毕。
+
+记有效距离因子为$c_{\mathrm{fb}}=\gamma+\lambda_{\mathrm{fb}}\Delta R$。当且仅当$\lambda_{\mathrm{fb}}\Delta R<1-\gamma$时，$c_{\mathrm{fb}}<1$，算子保持严格压缩；一旦达到或超过临界阈值
+
+\begin{equation}
+  \label{eq:B-14}
+  \lambda_{\mathrm{fb}}\Delta R=1-\gamma,
+\end{equation}
+
+即有$c_{\mathrm{fb}}\ge1$，算子丧失严格压缩映射性质。例如取$\gamma=0.5$、$\lambda_{\mathrm{fb}}=1$、$\Delta R=0.6$，在$Q_{\mathrm{sc},1}=1,Q_{\mathrm{sc},2}=0$处模式权重分别为$1$和$0$（均属于$[0,1]$合法概率区间），但输出距离为$1.1>1$。该反例说明，当模式权重直接依赖当前价值输入时不能一般性地保证严格压缩映射性质；在单步贝尔曼更新中冻结模式信念权重、阻断价值输入向模式权重的直接反馈，是确保算子具有$\gamma$-压缩映射性质的重要条件。

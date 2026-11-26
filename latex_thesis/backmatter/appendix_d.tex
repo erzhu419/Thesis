@@ -1,0 +1,272 @@
+% 附录D MC-WM残差模型与置信度递推的数学分析
+
+\chapter{MC-WM残差模型与置信度递推的数学分析}
+
+\label{chap:appD}
+
+本附录给出第6章MC-WM合法残差转移核下策略评价算子的压缩映射性质、模型总变差与单步奖励偏差诱导的价值不动点误差上界（对应正文第6.3.4节），并证明原始对数置信度递推与展开步长归一化对数置信度递推的不动点幂次尺度恒等关系（对应正文式(6-15)）。
+
+\textbf{D.1基本条件。}设$\mathcal{S}$、$\mathcal{A}$为有限非空集合。一个折扣决策过程由转移核$P$、奖励$R$和折扣因子$\gamma$构成，其中
+
+\begin{equation}
+  \label{eq:D-1}
+  P(s'\mid s,a)\ge0,\quad \sum_{s'\in\mathcal{S}} P(s'\mid s,a)=1,
+\end{equation}
+
+\begin{equation}
+  \label{eq:D-2}
+  |R(s,a)|\le R_{\max},\quad R_{\max}\ge0,\quad 0\le\gamma<1.
+\end{equation}
+
+策略$\pi$满足
+
+\begin{equation}
+  \label{eq:D-3}
+  \pi(a\mid s)\ge0,\quad \sum_{a} \pi(a\mid s)=1.
+\end{equation}
+
+策略函数的非负性与归一化是概率解释所需条件。固定策略后，贝尔曼评价算子为
+
+\begin{equation}
+  \label{eq:D-4}
+  (T_{P}^{\pi}V)(s)=\sum_{a} \pi(a\mid s)\left[R(s,a)+\gamma\sum_{s'} P(s'\mid s,a)V(s') \right].
+\end{equation}
+
+价值函数空间为有限维实向量空间$\mathbb{R}^{|\mathcal{S}|}$，范数为$\|V\|_{\infty}=\max_{s}|V(s)|$。
+
+给定源核$P_{\mathrm{sim}}$及修正函数$\hat{\delta}$，定义
+
+\begin{equation}
+  \label{eq:D-5}
+  \hat{P}_{R}(s'\mid s,a)=P_{\mathrm{sim}}(s'\mid s,a)+\hat{\delta}(s,a,s').
+\end{equation}
+
+假设对每个$(s,a)$有
+
+\begin{equation}
+  \label{eq:D-6}
+  P_{\mathrm{sim}}(s'\mid s,a)+\hat{\delta}(s,a,s')\ge0,\quad \sum_{s'} \hat{\delta}(s,a,s')=0.
+\end{equation}
+
+则
+
+\begin{equation}
+  \label{eq:D-7}
+  \sum_{s'} \hat{P}_{R}(s'\mid s,a)=\sum_{s'} P_{\mathrm{sim}}(s'\mid s,a)+\sum_{s'} \hat{\delta}(s,a,s')=1.
+\end{equation}
+
+由式(D-6)的非负性与式(D-7)的归一化，式(D-5)给出的组合核是合法随机核。残差本身可以取负值，要求非负的是组合后的概率。将该组合核与给定奖励及折扣因子结合，即得到新的有限决策过程。
+
+本节的残差是转移概率的加性修正。正文式(6-3)中的预测残差则作用于连续变量预测值与离散分类对数几率。二者共享“保留基础模型并修正差异”的思想，但数学对象不同。
+
+\textbf{D.2收敛性。}
+
+\textbf{定理D.1。} 对合法转移核和固定合法策略，
+
+\begin{equation}
+  \label{eq:D-8}
+  \|T_{P}^{\pi}V-T_{P}^{\pi}V^{(2)}\|_{\infty}\le\gamma\|V-V^{(2)}\|_{\infty}.
+\end{equation}
+
+\textbf{证明。} 相减后即时奖励抵消，对任意$s$，
+
+\begin{equation}
+  \label{eq:D-9}
+  \begin{gathered}
+    |(T_{P}^{\pi}V)(s)-(T_{P}^{\pi}V^{(2)})(s)| \\
+    =\gamma\left| \sum_{a} \pi(a\mid s)\sum_{s'} P(s'\mid s,a)[V(s')-V^{(2)}(s')] \right| \\
+    \le\gamma\sum_{a} \pi(a\mid s)\sum_{s'} P(s'\mid s,a)|V(s')-V^{(2)}(s')| \\
+    \le\gamma\|V-V^{(2)}\|_{\infty}.
+  \end{gathered}
+\end{equation}
+
+取状态最大值得到结论。证毕。
+
+由于D.1已经保证$\hat{P}_{R}$合法，将$P$替换为$\hat{P}_{R}$便得到残差模型的压缩映射性质。它不需要残差拟合误差为零，也不要求残差来自某种特定回归算法。
+
+固定策略后的状态转移核仍保持非负与概率归一化，期望奖励仍满足式(D-2)。由有限维赋范空间的完备性、定理D.1及巴拿赫不动点定理，算子存在唯一价值不动点$V_{P}^{\pi}$，精确迭代$V_{n+1}=T_{P}^{\pi}V_{n}$满足
+
+\begin{equation}
+  \label{eq:D-10}
+  \|V_{n}-V_{P}^{\pi}\|_{\infty}\le\gamma^{n}\|V_{0}-V_{P}^{\pi}\|_{\infty}.
+\end{equation}
+
+进一步，对不动点方程取绝对值并代入奖励有界条件，可得
+
+\begin{equation}
+  \label{eq:D-11}
+  \|V_{P}^{\pi}\|_{\infty}\le R_{\max}+\gamma\|V_{P}^{\pi}\|_{\infty}.
+\end{equation}
+
+移项并除以$1-\gamma>0$，即得状态价值函数的一致有界估计：
+
+\begin{equation}
+  \label{eq:D-12}
+  \|V_{P}^{\pi}\|_{\infty}\le\frac{R_{\max}}{1-\gamma}.
+\end{equation}
+
+\textbf{D.3误差关系。}对两个有限离散概率分布$p,q$，定义总变差距离（Total Variation Distance）为
+
+\begin{equation}
+  \label{eq:D-13}
+  \mathrm{TV}(p,q)=\frac{1}{2}\sum_{j} |p_{j}-q_{j}|.
+\end{equation}
+
+\textbf{引理D.1。} 对任意有界函数$f$，有
+
+\begin{equation}
+  \label{eq:D-14}
+  \left| \sum_{j} (p_{j}-q_{j})f_{j} \right|\le2\|f\|_{\infty}\mathrm{TV}(p,q).
+\end{equation}
+
+\textbf{证明。} 由三角不等式，
+
+\begin{equation}
+  \label{eq:D-15}
+  \left| \sum_{j} (p_{j}-q_{j})f_{j} \right|\le\sum_{j} |p_{j}-q_{j}||f_{j}|\le\|f\|_{\infty}\sum_{j} |p_{j}-q_{j}|.
+\end{equation}
+
+代入式(D-13)总变差定义即得。证毕。
+
+设目标域转移核$P_{\mathrm{tgt}}$与残差修正转移核$\hat{P}_{R}$共享奖励函数$R$和折扣因子$\gamma$，记一致总变差误差上界为
+
+\begin{equation}
+  \label{eq:D-16}
+  \varepsilon_{P}=\max_{s,a}\mathrm{TV}(P_{\mathrm{tgt}}(\cdot\mid s,a),\hat{P}_{R}(\cdot\mid s,a)).
+\end{equation}
+
+\textbf{定理D.2。} 对任意固定合法策略$\pi$，有
+
+\begin{equation}
+  \label{eq:D-17}
+  \|V_{\mathrm{tgt}}^{\pi}-\hat{V}_{R}^{\pi}\|_{\infty}\le\frac{2\gamma R_{\max}}{(1-\gamma)^{2}}\varepsilon_{P}.
+\end{equation}
+
+\textbf{证明。} 记价值不动点之差为$\varepsilon_{V}=\|V_{\mathrm{tgt}}^{\pi}-\hat{V}_{R}^{\pi}\|_{\infty}$。由引理D.1及式(D-12)价值上界，有
+
+\begin{equation}
+  \label{eq:D-18}
+  \begin{aligned}
+    \|T_{P_{\mathrm{tgt}}}^{\pi}V_{\mathrm{tgt}}^{\pi}-T_{\hat{P}_{R}}^{\pi}V_{\mathrm{tgt}}^{\pi}\|_{\infty} &\le2\gamma\|V_{\mathrm{tgt}}^{\pi}\|_{\infty}\varepsilon_{P} \\
+    &\le\frac{2\gamma R_{\max}}{1-\gamma}\varepsilon_{P}.
+  \end{aligned}
+\end{equation}
+
+在两个不动点之间加减中间项$T_{\hat{P}_{R}}^{\pi}V_{\mathrm{tgt}}^{\pi}$，再结合式(D-8)与式(D-18)，可得
+
+\begin{equation}
+  \label{eq:D-19}
+  \begin{aligned}
+    \varepsilon_{V} &\le\|T_{P_{\mathrm{tgt}}}^{\pi}V_{\mathrm{tgt}}^{\pi}-T_{\hat{P}_{R}}^{\pi}V_{\mathrm{tgt}}^{\pi}\|_{\infty}+\|T_{\hat{P}_{R}}^{\pi}V_{\mathrm{tgt}}^{\pi}-T_{\hat{P}_{R}}^{\pi}\hat{V}_{R}^{\pi}\|_{\infty} \\
+    &\le\frac{2\gamma R_{\max}}{1-\gamma}\varepsilon_{P}+\gamma\varepsilon_{V}.
+  \end{aligned}
+\end{equation}
+
+将$\gamma\varepsilon_{V}$移至左端并除以$1-\gamma>0$，即得式(D-17)。证毕。
+
+若两模型的奖励函数亦存在差异，设两模型奖励绝对值均不超过$R_{\max}$，且单步期望奖励的一致误差上界为
+
+\begin{equation}
+  \label{eq:D-20}
+  \varepsilon_{r}=\max_{s,a}|R_{\mathrm{tgt}}(s,a)-\hat{R}(s,a)|,
+\end{equation}
+
+则一步贝尔曼更新额外引入至多$\varepsilon_{r}$的即时奖励偏差：
+
+\begin{equation}
+  \label{eq:D-21}
+  \varepsilon_{V}\le\varepsilon_{r}+\frac{2\gamma R_{\max}}{1-\gamma}\varepsilon_{P}+\gamma\varepsilon_{V},
+\end{equation}
+
+移项化简即得正文第6.3.4节式(6-13)的完整误差上界：
+
+\begin{equation}
+  \label{eq:D-22}
+  \varepsilon_{V}\le\frac{\varepsilon_{r}}{1-\gamma}+\frac{2\gamma R_{\max}}{(1-\gamma)^{2}}\varepsilon_{P}.
+\end{equation}
+
+无折扣有限事件时域下的误差界。针对第5、6章采用有限时域无折扣（$\gamma=1$）设置的公交事件决策任务，将运营时刻、待决策事件及终止标记纳入增广状态，并用零奖励吸收态补齐终止后的剩余决策步。设在对两模型后继转移均封闭的状态子集C内，每条运行轨迹至多包含$K_{\max}$个决策事件，单次事件奖励绝对值不超过$R_{\max}$，期望即时奖励的一致误差不超过$\varepsilon_{r}$，联合转移核的总变差误差不超过$\varepsilon_{P}$。对同一固定策略$\pi$，记剩余$n_{\mathrm{rem}}$个事件时的价值误差为
+
+\begin{equation}
+  \label{eq:D-22a}
+  \tag{D-22a}
+  e_{n_{\mathrm{rem}}}=\|V_{n_{\mathrm{rem}}}^{\pi}-\hat{V}_{n_{\mathrm{rem}}}^{\pi}\|_{\infty,C},e_{0}=0.
+\end{equation}
+
+在两个有限时域递推式之间加减使用同一后继价值的中间项：即时奖励误差贡献至多$\varepsilon_{r}$，后继价值误差贡献至多$e_{n_{\mathrm{rem}}}$；同时，剩余$n_{\mathrm{rem}}$个事件的累积价值绝对值不超过$n_{\mathrm{rem}}R_{\max}$，由式(D-14)可得转移核误差项至多为$2n_{\mathrm{rem}}R_{\max}\varepsilon_{P}$。因此递推不等式为
+
+\begin{equation}
+  \label{eq:D-22b}
+  \tag{D-22b}
+  e_{n_{\mathrm{rem}}+1}\le\varepsilon_{r}+e_{n_{\mathrm{rem}}}+2n_{\mathrm{rem}}R_{\max}\varepsilon_{P}.
+\end{equation}
+
+从$e_{0}=0$出发对$n_{\mathrm{rem}}=0,\ldots,K_{\max}-1$累加求和，利用$\sum_{n_{\mathrm{rem}}=0}^{K_{\max}-1} 2n_{\mathrm{rem}}=K_{\max}(K_{\max}-1)$，即得有限事件步时域的价值评估误差上界：
+
+\begin{equation}
+  \label{eq:D-22c}
+  \tag{D-22c}
+  \|V_{K_{\max}}^{\pi}-\hat{V}_{K_{\max}}^{\pi}\|_{\infty,C}\le K_{\max}\varepsilon_{r}+K_{\max}(K_{\max}-1)R_{\max}\varepsilon_{P}.
+\end{equation}
+
+回到有限状态折扣设定，若仅在状态子集$\mathcal{C}\subseteq\mathcal{S}$上比较两模型，当奖励与转移误差界覆盖所有$s\in\mathcal{C}$及策略赋予正概率的动作、且两模型在这些状态动作下均以概率1保持在子集$\mathcal{C}$内（即$\mathcal{C}$对两模型后继转移封闭）时，贝尔曼算子可限制在子集价值空间$\mathbb{R}^{|\mathcal{C}|}$上，上述定理结论对子集上确界范数$\|\cdot\|_{\infty,\mathcal{C}}$同样成立。
+
+反之，若缺乏全状态空间或封闭子集上的误差控制，仅在初始轨迹访问的局部状态上满足零误差，并不能控制其余状态上的价值偏差。例如设状态集为$\{0,1\}$、单动作、初始状态为$0$，奖励为$R(0)=0,R(1)=1$：目标模型令状态$0,1$均自吸收，近似模型令状态$0$自吸收、状态$1$一步转移至状态$0$。从初态$0$出发的轨迹仅访问状态$0$，两模型在该轨迹上的转移误差为零；然而在状态$1$上有
+
+\begin{equation}
+  \label{eq:D-23}
+  V_{\mathrm{tgt}}(1)=\frac{1}{1-\gamma},\quad \hat{V}(1)=1,
+\end{equation}
+
+当$0<\gamma<1$时，全局上确界范数价值误差为$\gamma/(1-\gamma)>0$。
+
+若一列近似模型在同一固定策略、同一奖励上界及同一封闭状态子集C上满足$\varepsilon_{P,n}\to0$和$\varepsilon_{r,n}\to0$，则由式(D-22)及夹逼定理立得一致收敛性：
+
+\begin{equation}
+  \label{eq:D-24}
+  \|V_{\mathrm{tgt}}^{\pi}-V_{n}^{\pi}\|_{\infty,C}\to0.
+\end{equation}
+
+\textbf{D.4对数置信度递推的尺度归一化分析。}本节在固定策略、固定局部可靠性评分函数及状态转移核的条件下，严格证明正文第6.2.3节原始对数置信度递推（式(6-5)）与归一化对数置信度递推（式(6-7)）的不动点幂次尺度关系。记状态—动作对为$x=(s,a)$，局部预测可靠性评分为$c(x)\in[c_{\min}^{\Delta},1]$（其中下界$c_{\min}^{\Delta}>0$）；记$K_{\Delta}^{\pi}(x'\mid x)$为策略$\pi$下包含非终止条件$(1-d)$的一步转移核，满足非负性及次概率行和条件$\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)\le1$（严格小于1的部分对应终止事件）。在有限状态动作集合$\mathcal{S}\times\mathcal{A}$上，定义原始对数置信度算子$T_{\Delta}^{\pi}$与归一化对数置信度算子$\tilde{T}_{\Delta}^{\pi}$分别为：
+
+\begin{equation}
+  \label{eq:D-25}
+  \begin{gathered}
+    (T_{\Delta}^{\pi}Q^{\Delta})(x)=\log c(x)+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)Q^{\Delta}(x'), \\
+    (\tilde{T}_{\Delta}^{\pi}Q^{\Delta})(x)=(1-\gamma_{\Delta})\log c(x)+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)Q^{\Delta}(x'),
+  \end{gathered}
+\end{equation}
+
+式中，递推折扣系数满足$0\le\gamma_{\Delta}<1$。
+
+\textbf{命题D.1（对数置信度不动点尺度归一化定理）。} 算子$T_{\Delta}^{\pi}$与$\tilde{T}_{\Delta}^{\pi}$均为上确界范数下的$\gamma_{\Delta}$-压缩映射，各自存在唯一不动点$Q^{\Delta,*}$与$\tilde{Q}^{\Delta,*}$，且两不动点及其对应的指数样本权重满足如下精确恒等关系：
+
+\begin{equation}
+  \label{eq:D-26}
+  \begin{gathered}
+    \tilde{Q}^{\Delta,*}(x)=(1-\gamma_{\Delta})Q^{\Delta,*}(x), \\
+    \exp(\tilde{Q}^{\Delta,*}(x))=[\exp(Q^{\Delta,*}(x))]^{1-\gamma_{\Delta}}.
+  \end{gathered}
+\end{equation}
+
+\textbf{证明。} 对任意两个有界置信评价函数$Q_{1}^{\Delta},Q_{2}^{\Delta}$，即时项在算子作差时精确抵消；利用传播核$K_{\Delta}^{\pi}$非负且行和不超过1，有
+
+\begin{equation}
+  \label{eq:D-27}
+  \|\tilde{T}_{\Delta}^{\pi}Q_{1}^{\Delta}-\tilde{T}_{\Delta}^{\pi}Q_{2}^{\Delta}\|_{\infty}\le\gamma_{\Delta}\|Q_{1}^{\Delta}-Q_{2}^{\Delta}\|_{\infty}.
+\end{equation}
+
+原始算子$T_{\Delta}^{\pi}$同理。由于两算子均作用于有限维完备赋范空间，故各自存在唯一不动点$Q^{\Delta,*}$与$\tilde{Q}^{\Delta,*}$。将原始算子的不动点方程$Q^{\Delta,*}(x)=(T_{\Delta}^{\pi}Q^{\Delta,*})(x)$两端同乘常数$(1-\gamma_{\Delta})$，并利用线性性将$(1-\gamma_{\Delta})$移入求和号内，可得
+
+\begin{equation}
+  \label{eq:D-28}
+  \begin{aligned}
+    (1-\gamma_{\Delta})Q^{\Delta,*}(x) &=(1-\gamma_{\Delta})\log c(x) \\
+    &+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)[(1-\gamma_{\Delta})Q^{\Delta,*}(x')] \\
+    &=(\tilde{T}_{\Delta}^{\pi}[(1-\gamma_{\Delta})Q^{\Delta,*}])(x).
+  \end{aligned}
+\end{equation}
+
+式(D-28)表明$(1-\gamma_{\Delta})Q^{\Delta,*}$恰好满足归一化算子$\tilde{T}_{\Delta}^{\pi}$的不动点方程；由不动点的唯一性立得$\tilde{Q}^{\Delta,*}=(1-\gamma_{\Delta})Q^{\Delta,*}$，两端取指数即得式(D-26)第二式。证毕。
+
+特别地，当过程非终止（$\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)=1$）且局部可靠性评分恒为常数$c_{\mathrm{const}}\in(0,1)$时，常值函数$Q^{\Delta,*}=\frac{\log c_{\mathrm{const}}}{1-\gamma_{\Delta}}$与$\tilde{Q}^{\Delta,*}=\log c_{\mathrm{const}}$分别为两算子的唯一不动点，取指数后原始不动点权重为$c_{\mathrm{const}}^{1/(1-\gamma_{\Delta})}$，而归一化不动点权重恰为$c_{\mathrm{const}}$（即正文第6.3.4节式(6-15)）。例如当$c_{\mathrm{const}}=0.5$且$\gamma_{\Delta}=0.9$时，原始递推不动点权重坍缩为$0.5^{10}\approx0.000977$，而归一化递推不动点权重保持为$0.5$；同时，由于幂变换$z\mapsto z^{1-\gamma_{\Delta}}$在正实数域$(0,\infty)$上严格单调递增，在上述固定核与固定策略条件下，归一化递推与原始递推的不动点权重具有相同的相对排序（在非终止且局部评分恒定的特例下恢复至局部评分本身）；该尺度关系解释了归一化递推缓解权重衰减的作用，实际训练中的梯度变化见正文图6-7。

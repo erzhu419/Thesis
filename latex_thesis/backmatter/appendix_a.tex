@@ -1,0 +1,262 @@
+% 附录A RE-SAC贝尔曼算子的数学证明
+
+\chapter{RE-SAC贝尔曼算子的数学证明}
+
+\label{chap:appA}
+
+本附录给出第3章RE-SAC中单步冻结正则化贝尔曼算子与柔性贝尔曼算子的单调性、平移相容性及上确界范数压缩映射证明（对应正文命题3.1与式(3-36)），构造惩罚项直接依赖当前输入价值时的距离扩张反例，并给出第3.2.5节Wasserstein距离约束下的期望价值下界与条件风险价值（CVaR）对偶表示的严格推导。
+
+\textbf{A.1基本条件。}本附录沿用第3.3节的熵温度系数$\alpha_{\mathrm{ent}}$（即正文中的$\alpha$）、惩罚系数$\lambda_{\mathrm{epi}}$与$\lambda_{\mathrm{ale}}$。记$R_{\mathrm{pen}}$为吸收固定惩罚后的等效即时项，$c_{\mathrm{shift}}$为常数平移量，$\mathcal{V}$为一般动作价值聚合映射。
+
+设状态集合$\mathcal{S}$和动作集合$\mathcal{A}$均有限非空，动作价值函数空间为$\mathcal{Q}=\mathbb{R}^{\mathcal{S}\times\mathcal{A}}$，赋予上确界范数
+
+\begin{equation}
+  \label{eq:A-1}
+  \|Q\|_{\infty}=\max_{s,a}|Q(s,a)|.
+\end{equation}
+
+这是有限维完备赋范空间。记$Q_{1}\le Q_{2}$为逐点不等式，$Q+c_{\mathrm{shift}}$表示在每个状态动作对上加同一常数。
+
+转移概率满足$P(s'\mid s,a)\ge0$、$\sum_{s'} P(s'\mid s,a)=1$，折扣因子满足$0\le\gamma<1$。给定奖励$R(s,a)$、惩罚函数$\Gamma_{\mathrm{epi}}(s,a)$、非负系数$\lambda_{\mathrm{epi}}$及标量$\kappa_{\mathrm{ale}}$。
+
+“固定”指比较同一算子作用于$Q_{1}$和$Q_{2}$时，上述各量均保持不变。RE-SAC将$\kappa_{\mathrm{ale}}$与目标网络权重正则量相联系，即
+
+\begin{equation}
+  \label{eq:A-2}
+  \kappa_{\mathrm{ale}}=\lambda_{\mathrm{ale}}\sum_{l} \|W_{l}\|_{1}.
+\end{equation}
+
+本附录将该标量及目标集成网络给出的惩罚函数视为单步更新内的给定参数。
+
+最大值聚合与固定温度$\alpha_{\mathrm{ent}}>0$下的柔性聚合分别为
+
+\begin{equation}
+  \label{eq:A-3}
+  \begin{gathered}
+    V_{Q}(s)=\max_{a}Q(s,a), \\
+    V_{Q}^{\alpha_{\mathrm{ent}}}(s)=\alpha_{\mathrm{ent}}\log\sum_{a} \exp\left(\frac{Q(s,a)}{\alpha_{\mathrm{ent}}} \right).
+  \end{gathered}
+\end{equation}
+
+令$\Lambda(s,a)$为单步冻结的固定有效惩罚，并将其吸收至即时项：
+
+\begin{equation}
+  \label{eq:A-4}
+  R_{\mathrm{pen}}(s,a)=R(s,a)-\gamma\Lambda(s,a).
+\end{equation}
+
+若直接采用当前状态动作对上的惩罚，可取$\Lambda(s,a)=\lambda_{\mathrm{epi}}\Gamma_{\mathrm{epi}}(s,a)+\kappa_{\mathrm{ale}}$（其中权重范数常数$\kappa_{\mathrm{ale}}=\lambda_{\mathrm{ale}}\sum_{l}\|W_{l}\|_{1}$已包含缩放系数$\lambda_{\mathrm{ale}}$，不再重复相乘）；与第3.3.3节实际后继状态惩罚对应时，则取固定目标网络与固定策略下的条件期望惩罚$\Lambda(s,a)$。
+
+两类理想改进算子统一写为
+
+\begin{equation}
+  \label{eq:A-5}
+  \begin{gathered}
+    (\mathcal{T}Q)(s,a)=R_{\mathrm{pen}}(s,a)+\gamma\sum_{s'} P(s'\mid s,a)V_{Q}(s'), \\
+    (\mathcal{T}_{\alpha_{\mathrm{ent}}}Q)(s,a)=R_{\mathrm{pen}}(s,a)+\gamma\sum_{s'} P(s'\mid s,a)V_{Q}^{\alpha_{\mathrm{ent}}}(s').
+  \end{gathered}
+\end{equation}
+
+式(A-5)以式(A-4)吸收固定惩罚，后续证明只需考察动作聚合算子对输入价值函数扰动的响应。
+
+固定策略的熵正则评价可另取$\mathcal{V}_{\pi}Q(s)=\mathbb{E}_{a\sim\pi}[Q(s,a)-\alpha_{\mathrm{ent}}\log\pi(a\mid s)]$。在策略及熵项固定且期望有限时，该聚合同样满足A.2节的单调性和平移相容性，因而适用A.3节的共同压缩映射结论。
+
+\textbf{A.2动作评价}。考虑映射$\mathcal{V}:\mathcal{Q}\to\mathbb{R}^{\mathcal{S}}$。若它单调并与常数平移相容，即
+
+\begin{equation}
+  \label{eq:A-6}
+  Q_{1}\le Q_{2}\Rightarrow\mathcal{V}Q_{1}\le\mathcal{V}Q_{2},\quad \mathcal{V}(Q+c_{\mathrm{shift}})=\mathcal{V}Q+c_{\mathrm{shift}},
+\end{equation}
+
+则可控制其对输入扰动的响应。
+
+\textbf{引理A.1。} 满足上述两项条件的聚合映射在上确界范数下非扩张：
+
+\begin{equation}
+  \label{eq:A-7}
+  \|\mathcal{V}Q_{1}-\mathcal{V}Q_{2}\|_{\infty}\le\|Q_{1}-Q_{2}\|_{\infty}.
+\end{equation}
+
+\textbf{证明。} 令$\varepsilon_{\mathrm{dist}}=\|Q_{1}-Q_{2}\|_{\infty}$。由$Q_{2}-\varepsilon_{\mathrm{dist}}\le Q_{1}\le Q_{2}+\varepsilon_{\mathrm{dist}}$，依次使用单调性和平移相容性，得到
+
+\begin{equation}
+  \label{eq:A-8}
+  \mathcal{V}Q_{2}-\varepsilon_{\mathrm{dist}}\le\mathcal{V}Q_{1}\le\mathcal{V}Q_{2}+\varepsilon_{\mathrm{dist}}.
+\end{equation}
+
+逐点取绝对值再取上确界即得结论。证毕。
+
+最大值聚合满足这两项条件：逐动作不等式在取最大值后保持方向；每个动作的价值同时增加$c_{\mathrm{shift}}$，最大值也增加$c_{\mathrm{shift}}$。因此$V_{Q}$满足引理A.1。柔性聚合的对应性质见A.4节。
+
+\textbf{A.3基本性质。}设$R_{\mathrm{pen}}(s,a)$为任意固定实函数，$P$为固定随机转移核，$\mathcal{V}$满足A.2节的两项条件，定义通用算子
+
+\begin{equation}
+  \label{eq:A-9}
+  (\mathcal{B}Q)(s,a)=R_{\mathrm{pen}}(s,a)+\gamma\sum_{s'} P(s'\mid s,a)(\mathcal{V}Q)(s').
+\end{equation}
+
+\textbf{定理A.1。} 算子$\mathcal{B}$单调，满足折扣平移性质，并为$\gamma$-压缩映射：
+
+\begin{equation}
+  \label{eq:A-10}
+  \begin{gathered}
+    Q_{1}\le Q_{2}\Rightarrow\mathcal{B}Q_{1}\le\mathcal{B}Q_{2}, \\
+    \mathcal{B}(Q+c_{\mathrm{shift}})=\mathcal{B}Q+\gamma c_{\mathrm{shift}}, \\
+    \|\mathcal{B}Q_{1}-\mathcal{B}Q_{2}\|_{\infty}\le\gamma\|Q_{1}-Q_{2}\|_{\infty}.
+  \end{gathered}
+\end{equation}
+
+\textbf{证明。} 单调性由$\mathcal{V}$的单调性、$P\ge0$和$\gamma\ge0$得到。对于常数平移，利用概率归一化有
+
+\begin{equation}
+  \label{eq:A-11}
+  \mathcal{B}(Q+c_{\mathrm{shift}})-\mathcal{B}Q=\gamma c_{\mathrm{shift}}\sum_{s'} P(s'\mid s,a)=\gamma c_{\mathrm{shift}}.
+\end{equation}
+
+固定项在两个输入相减时精确抵消。由引理A.1，
+
+\begin{equation}
+  \label{eq:A-12}
+  \begin{aligned}
+    |(\mathcal{B}Q_{1}-\mathcal{B}Q_{2})(s,a)| &\le\gamma\sum_{s'} P(s'\mid s,a)|(\mathcal{V}Q_{1}-\mathcal{V}Q_{2})(s')| \\
+    &\le\gamma\|Q_{1}-Q_{2}\|_{\infty}.
+  \end{aligned}
+\end{equation}
+
+再对状态动作对取最大值，即得式(A-10)的压缩映射结论。证毕。
+
+将A.1节中的$R_{\mathrm{pen}}$和最大值聚合代入，立得RE-SAC算子$\mathcal{T}$的三项性质。固定惩罚仅改变不动点的位置，而不增大算子在单步输入比较中的距离压缩因子。附录B、D只需进一步说明其混合转移仍为合法随机核、合并项仍与输入价值函数无关，即可直接应用同一定理。
+
+\textbf{A.4熵正则化。}
+
+\textbf{引理A.2。} 对固定$\alpha_{\mathrm{ent}}>0$，柔性聚合$V_{Q}^{\alpha_{\mathrm{ent}}}$单调且与常数平移相容，因而具有非扩张性。
+
+\textbf{证明。} 有限非空动作集中的指数项均为正，对数良定义。指数、有限求和与对数函数均保持单调次序，故$Q_{1}\le Q_{2}$蕴含$V_{Q_{1}}^{\alpha_{\mathrm{ent}}}\le V_{Q_{2}}^{\alpha_{\mathrm{ent}}}$。直接计算有
+
+\begin{equation}
+  \label{eq:A-13}
+  \begin{aligned}
+    V_{Q+c_{\mathrm{shift}}}^{\alpha_{\mathrm{ent}}}(s) &=\alpha_{\mathrm{ent}}\log\left[\exp(c_{\mathrm{shift}}/\alpha_{\mathrm{ent}})\sum_{a} \exp(Q(s,a)/\alpha_{\mathrm{ent}}) \right] \\
+    &=c_{\mathrm{shift}}+V_{Q}^{\alpha_{\mathrm{ent}}}(s).
+  \end{aligned}
+\end{equation}
+
+应用引理A.1即得非扩张性。证毕。
+
+\textbf{定理A.2。} 固定温度下的RE-SAC柔性算子$\mathcal{T}_{\alpha_{\mathrm{ent}}}$单调，满足
+
+\begin{equation}
+  \label{eq:A-14}
+  \begin{gathered}
+    \mathcal{T}_{\alpha_{\mathrm{ent}}}(Q+c_{\mathrm{shift}})=\mathcal{T}_{\alpha_{\mathrm{ent}}}Q+\gamma c_{\mathrm{shift}}, \\
+    \|\mathcal{T}_{\alpha_{\mathrm{ent}}}Q_{1}-\mathcal{T}_{\alpha_{\mathrm{ent}}}Q_{2}\|_{\infty}\le\gamma\|Q_{1}-Q_{2}\|_{\infty}.
+  \end{gathered}
+\end{equation}
+
+\textbf{证明。} 由引理A.2，取定理A.1中的$\mathcal{V}Q=V_{Q}^{\alpha_{\mathrm{ent}}}$，并结合A.1节的固定项与随机转移核性质即得。证毕。
+
+\textbf{A.5收敛性。}
+
+\textbf{推论A.1。} 对满足定理A.1条件的$\mathcal{B}$，存在唯一不动点$Q^{*}$。从任意$Q_{0}$出发的精确迭代$Q_{n+1}=\mathcal{B}Q_{n}$收敛，且
+
+\begin{equation}
+  \label{eq:A-15}
+  \|Q_{n}-Q^{*}\|_{\infty}\le\gamma^{n}\|Q_{0}-Q^{*}\|_{\infty}.
+\end{equation}
+
+\textbf{证明。} 当$\gamma=0$时，算子为常值映射，一次迭代即到达不动点。以下设$0<\gamma<1$。压缩映射性质给出$\|Q_{j+1}-Q_{j}\|_{\infty}\le\gamma^{j}\|Q_{1}-Q_{0}\|_{\infty}$。对$m>n$求和有
+
+\begin{equation}
+  \label{eq:A-16}
+  \|Q_{m}-Q_{n}\|_{\infty}\le\frac{\gamma^{n}}{1-\gamma}\|Q_{1}-Q_{0}\|_{\infty}.
+\end{equation}
+
+当$n\to\infty$时右端趋于零，空间完备性保证迭代序列收敛。由压缩映射的连续性，极限满足不动点方程；两个不动点的距离不超过其自身的$\gamma$倍，故不动点唯一。将迭代序列与该不动点反复比较，即得式(A-15)。证毕。
+
+令式(A-16)中$m\to\infty$，还可得由初始一步迭代差给出的误差上界：
+
+\begin{equation}
+  \label{eq:A-17}
+  \|Q_{n}-Q^{*}\|_{\infty}\le\frac{\gamma^{n}}{1-\gamma}\|Q_{1}-Q_{0}\|_{\infty}.
+\end{equation}
+
+进一步考虑含单步近似拟合误差的逐次值迭代过程：设第$j$步更新满足$\|Q_{j+1}-\mathcal{T}_{\Lambda}Q_{j}\|_{\infty}\le\varepsilon$，令$d_{j}=\|Q_{j}-Q^{*}\|_{\infty}$。由三角不等式与$\mathcal{T}_{\Lambda}$的$\gamma$-压缩映射性质可得$d_{j+1}\le\|Q_{j+1}-\mathcal{T}_{\Lambda}Q_{j}\|_{\infty}+\|\mathcal{T}_{\Lambda}Q_{j}-\mathcal{T}_{\Lambda}Q^{*}\|_{\infty}\le\gamma d_{j}+\varepsilon$。对该一阶线性不等式递推展开$i$步即得有限步近似误差上界（对应正文第3.3.3节式(3-36)）：$d_{i}\le\gamma^{i}d_{0}+\varepsilon\sum_{m=0}^{i-1}\gamma^{m}\le\gamma^{i}\|Q_{0}-Q^{*}\|_{\infty}+\frac{\varepsilon}{1-\gamma}$。
+
+该推论统一适用于$\mathcal{T}$、固定温度的$\mathcal{T}_{\alpha_{\mathrm{ent}}}$，以及附录B、D中满足共同条件的固定算子。
+
+\textbf{A.6反馈影响。}考虑单状态单动作系统，价值函数退化为实数$Q_{\mathrm{sc}}$。定义含输入相关反馈的算子
+
+\begin{equation}
+  \label{eq:A-18}
+  \mathcal{T}_{\mathrm{fb}}(Q_{\mathrm{sc}})=(\gamma+\lambda_{\mathrm{fb}})Q_{\mathrm{sc}},\quad \gamma,\lambda_{\mathrm{fb}}\ge0.
+\end{equation}
+
+\textbf{命题A.1。} 该算子的精确距离扩张因子为$\gamma+\lambda_{\mathrm{fb}}$；当$\gamma+\lambda_{\mathrm{fb}}\ge1$时，算子不再是严格压缩映射。
+
+\textbf{证明。} 对任意两个输入作差，有
+
+\begin{equation}
+  \label{eq:A-19}
+  |\mathcal{T}_{\mathrm{fb}}(Q_{\mathrm{sc},1})-\mathcal{T}_{\mathrm{fb}}(Q_{\mathrm{sc},2})|=(\gamma+\lambda_{\mathrm{fb}})|Q_{\mathrm{sc},1}-Q_{\mathrm{sc},2}|.
+\end{equation}
+
+若$\gamma+\lambda_{\mathrm{fb}}\ge1$，取$Q_{\mathrm{sc},1}=1,Q_{\mathrm{sc},2}=0$即排除任何小于1的压缩因子；当$\gamma+\lambda_{\mathrm{fb}}>1$时，任意不同输入间的距离均被严格放大。证毕。
+
+这一构造说明，当惩罚项直接依赖当前迭代的输入价值函数时，该项不再于相减时抵消，其反馈增益会直接改变算子的压缩因子；固定目标网络惩罚则是保持原有$\gamma$-压缩因子的充分条件。
+
+\textbf{A.7风险评价。}第3.2.5节从最不利运行后果引出保守价值学习。本节梳理两种核心数学关系：Wasserstein概率距离约束给出的可计算下界，以及CVaR对应的风险包络对偶表示。
+
+设有限状态空间配备距离度量$d_{\mathcal{S}}$。一阶Wasserstein距离$W_{1}(p,q)$为所有边缘分布分别为$p,q$的耦合分布中，状态距离$d_{\mathcal{S}}(x,y)$的最小期望。设$V$满足$|V(x)-V(y)|\le L_{V}d_{\mathcal{S}}(x,y)$，$L_{V}$为其Lipschitz常数上界，$\varepsilon_{\mathrm{ipm}}\ge0$为分布距离半径。
+
+\textbf{命题A.2。} 对$\mathcal{U}=\{p:W_{1}(p,p^{\circ})\le\varepsilon_{\mathrm{ipm}}\}$，有
+
+\begin{equation}
+  \label{eq:A-20}
+  \inf_{p\in\mathcal{U}}\mathbb{E}_{p}[V]\ge\mathbb{E}_{p^{\circ}}[V]-\varepsilon_{\mathrm{ipm}}L_{V}.
+\end{equation}
+
+\textbf{证明。} 对任意边缘分布为$p,p^{\circ}$的耦合$\chi$，有
+
+\begin{equation}
+  \label{eq:A-21}
+  |\mathbb{E}_{p}[V]-\mathbb{E}_{p^{\circ}}[V]|=|\mathbb{E}_{(x,y)\sim\chi}[V(x)-V(y)]|\le L_{V}\mathbb{E}_{\chi}[d_{\mathcal{S}}(x,y)].
+\end{equation}
+
+先对耦合$\chi$取下确界得到$|\mathbb{E}_{p}[V]-\mathbb{E}_{p^{\circ}}[V]|\le L_{V}W_{1}(p,p^{\circ})\le\varepsilon_{\mathrm{ipm}}L_{V}$，从而显式展开下界$\mathbb{E}_{p}[V]\ge\mathbb{E}_{p^{\circ}}[V]-\varepsilon_{\mathrm{ipm}}L_{V}$（由Wasserstein距离$W_{1}(p,p^{\circ})\le\varepsilon_{\mathrm{ipm}}$），再对集合$\mathcal{U}$内的分布$p$取下确界，即得式(A-20)。证毕。
+
+式(A-20)给出了从名义期望价值中扣除敏感度惩罚项的理论依据。对于采用1-Lipschitz激活函数的前馈神经网络，其全局输入敏感度受各层诱导矩阵范数乘积$\prod_{l} \|W_{l}\|$控制；RE-SAC在工程实现中采用计算简便的逐层权重$\ell_{1}$范数之和$\sum_{l} \|W_{l}\|_{1}$作为结构化正则代理（该加性范数之和并非算子范数乘积的严格解析上界）。
+
+以$C_{\mathrm{traj}}$表示一条运行轨迹的有界可测累计成本，$\mathbb{P}_{0}$为固定策略和名义环境诱导的轨迹概率分布。取$\beta_{\mathrm{tail}}\in(0,1]$表示所关注的最差尾部概率质量，$\eta_{\mathrm{risk}}$为成本阈值，$(x)_{+}=\max(x,0)$。按这一尾部概率约定，定义
+
+\begin{equation}
+  \label{eq:A-22}
+  \mathrm{CVaR}_{\beta_{\mathrm{tail}}}(C_{\mathrm{traj}})=\inf_{\eta_{\mathrm{risk}}\in\mathbb{R}}\left\{\eta_{\mathrm{risk}}+\frac{1}{\beta_{\mathrm{tail}}}\mathbb{E}_{\mathbb{P}_{0}}[(C_{\mathrm{traj}}-\eta_{\mathrm{risk}})_{+}] \right\}.
+\end{equation}
+
+令$\zeta_{\mathrm{risk}}$为可测的非负轨迹重加权似然比密度，定义风险包络集合
+
+\begin{equation}
+  \label{eq:A-23}
+  \mathcal{Z}_{\beta_{\mathrm{tail}}}=\left\{\zeta_{\mathrm{risk}}:0\le\zeta_{\mathrm{risk}}\le\frac{1}{\beta_{\mathrm{tail}}},\quad \mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}]=1 \right\}.
+\end{equation}
+
+\textbf{命题A.3。} 在上述定义下，有如下对偶表示：
+
+\begin{equation}
+  \label{eq:A-24}
+  \mathrm{CVaR}_{\beta_{\mathrm{tail}}}(C_{\mathrm{traj}})=\sup_{\zeta_{\mathrm{risk}}\in\mathcal{Z}_{\beta_{\mathrm{tail}}}}\mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}C_{\mathrm{traj}}].
+\end{equation}
+
+\textbf{证明。} 对任意可行密度$\zeta_{\mathrm{risk}}\in\mathcal{Z}_{\beta_{\mathrm{tail}}}$和任意实数阈值$\eta_{\mathrm{risk}}$，由于$\zeta_{\mathrm{risk}}$在累计成本低于阈值时使乘积项非正，且在累计成本高于阈值时不超过$1/\beta_{\mathrm{tail}}$，结合$\mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}]=1$有
+
+\begin{equation}
+  \label{eq:A-25}
+  \begin{aligned}
+    \mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}C_{\mathrm{traj}}] &=\eta_{\mathrm{risk}}+\mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}(C_{\mathrm{traj}}-\eta_{\mathrm{risk}})] \\
+    &\le\eta_{\mathrm{risk}}+\frac{1}{\beta_{\mathrm{tail}}}\mathbb{E}_{\mathbb{P}_{0}}[(C_{\mathrm{traj}}-\eta_{\mathrm{risk}})_{+}].
+  \end{aligned}
+\end{equation}
+
+当$\beta_{\mathrm{tail}}\in(0,1)$时，累计成本分布函数单调右连续，故存在分位阈值$\eta_{\mathrm{risk}}^{*}$，使得$P_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})\le\beta_{\mathrm{tail}}\le P_{0}(C_{\mathrm{traj}}\ge\eta_{\mathrm{risk}}^{*})$。构造可行似然比密度：在$C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*}$处取$\zeta_{\mathrm{risk}}=1/\beta_{\mathrm{tail}}$，在$C_{\mathrm{traj}}<\eta_{\mathrm{risk}}^{*}$处取$\zeta_{\mathrm{risk}}=0$；若阈值处无点质量（$P_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})=0$），则$P_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})=\beta_{\mathrm{tail}}$且$\zeta_{\mathrm{risk}}$在该零测集上任取$[0,1/\beta_{\mathrm{tail}}]$均可；若存在原子点质量（$P_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})>0$），则在$C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*}$处显式取常数$\zeta_{\mathrm{risk}}=\frac{\beta_{\mathrm{tail}}-P_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})}{\beta_{\mathrm{tail}}P_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})}\in[0,1/\beta_{\mathrm{tail}}]$，满足$\mathbb{E}_{P_{0}}[\zeta_{\mathrm{risk}}]=1$且使上式取等号；当$\beta_{\mathrm{tail}}=1$时，所有可行密度几乎处处等于1，取不大于成本下界的阈值时两端同等于期望成本$\mathbb{E}_{P_{0}}[C_{\mathrm{traj}}]$。证毕。
+
+命题A.3表明，最小化尾部风险$\mathrm{CVaR}_{\beta_{\mathrm{tail}}}$等价于在有界似然比重加权分布集合上最小化最坏期望成本\cite{ref111}。

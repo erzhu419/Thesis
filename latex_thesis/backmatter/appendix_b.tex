@@ -6,7 +6,7 @@
 
 本附录给出第4章BAPR/CS-BAPR固定模式信念加权贝尔曼算子的随机核等价表示与上确界范数压缩映射证明，并通过仿射反馈反例导出模式权重耦合当前价值输入时丧失严格压缩映射性质的精确临界阈值。
 
-\textbf{B.1基本定义。}记$\mathcal{Z}$为有限非空的候选模式集合，$z\in\mathcal{Z}$为其元素；$\rho$为单模式信念分布，$\rho^{\mathrm{joint}}$为联合模式信念分布，$\rho^{(2)}$为第二模式变量的边缘分布；$\bar{R}_{\mathrm{pen},\rho}$表示按模式信念加权后的等效即时奖励项。
+\textbf{B.1基本定义。}记$\mathcal{Z}$为有限非空的候选模式集合，$z\in\mathcal{Z}$为其元素；$\rho$为单模式信念分布，$\rho^{\mathrm{joint}}$为联合模式信念分布；$\bar{R}_{\mathrm{pen},\rho}$表示按模式信念加权后的等效即时奖励项。
 
 设状态集$\mathcal{S}$、动作集$\mathcal{A}$和模式集$\mathcal{Z}$均有限非空。模式$z$可以表示候选运行模式或距上次变化的持续长度。每个模式具有奖励$R_{z}(s,a)$、转移核$P_{z}(s'\mid s,a)$和固定惩罚$\Gamma_{z}(s,a)$，满足
 
@@ -29,7 +29,7 @@
   (\mathcal{T}_{z}Q)(s,a)=R_{z}(s,a)+\gamma\left[\sum_{s'} P_{z}(s'\mid s,a)V_{Q}(s')-\lambda_{\mathrm{epi}}\Gamma_{z}(s,a)-\kappa_{\mathrm{fix}} \right].
 \end{equation}
 
-各模式共享输入价值函数$Q$，但具有各自的转移核、奖励及惩罚项。在比较同一算子的两个输入时，上述参数均保持不变。（扩展至CS-BAPR时，单步冻结的状态-动作符号导数惩罚项$\lambda_{\mathrm{sym}}\Gamma_{\mathrm{sym}}^{z}(s,a)$作为与输入价值$Q$无关的有界状态-动作函数并入有效即时项$R_{\mathrm{pen},\rho}(s,a)$中，不强制并入标量常数$\kappa_{\mathrm{fix}}$，同样不改变式(B-3)与式(B-6)中$\gamma$对后继价值差的严格压缩结构。）
+各模式共享输入价值函数$Q$，但具有各自的转移核、奖励及惩罚项。在比较同一算子的两个输入时，上述参数均保持不变。（扩展至CS-BAPR时，单步冻结的状态-动作符号导数惩罚项$\lambda_{\mathrm{sym}}\Gamma_{\mathrm{sym}}^{z}(s,a)$作为与输入价值$Q$无关的有界状态-动作函数并入有效即时项$\bar{R}_{\mathrm{pen},\rho}(s,a)$中，不强制并入标量常数$\kappa_{\mathrm{fix}}$，同样不改变式(B-3)与式(B-6)中$\gamma$对后继价值差的严格压缩结构。）
 
 设置信权重$\rho(z)$满足
 

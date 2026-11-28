@@ -149,7 +149,7 @@
     \|\mu_{\mathrm{det}}(x_{0})-f_{\mathrm{ref}}(x_{0})\|\le\varepsilon_{\mathrm{val}}, \\
     \|D\mu_{\mathrm{det}}(x_{0})-Df_{\mathrm{ref}}(x_{0})\|\le\varepsilon_{\mathrm{der}}, \\
     \|D\mu_{\mathrm{det}}(z)-D\mu_{\mathrm{det}}(x_{0})\|\le L_{D\mu}\|z-x_{0}\|, \\
-    \|Df_{\mathrm{ref}}(z)-Df_{\mathrm{ref}}(x_{0})\|\le L_{\mathrm{Df}}\|z-x_{0}\|
+    \|Df_{\mathrm{ref}}(z)-Df_{\mathrm{ref}}(x_{0})\|\le L_{Df}\|z-x_{0}\|
   \end{gathered}
 \end{equation}
 
@@ -159,7 +159,7 @@
   \label{eq:C-12}
   \begin{aligned}
     \|\mu_{\mathrm{det}}(x)-f_{\mathrm{ref}}(x)\| &\le\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{der}}\|x-x_{0}\| \\
-    &+\frac{L_{D\mu}+L_{\mathrm{Df}}}{2}\|x-x_{0}\|^{2}.
+    &+\frac{L_{D\mu}+L_{Df}}{2}\|x-x_{0}\|^{2}.
   \end{aligned}
 \end{equation}
 
@@ -182,12 +182,12 @@
 \begin{equation}
   \label{eq:C-15}
   \begin{aligned}
-    \|e_{\mathrm{path}}'(t)\| &\le[\varepsilon_{\mathrm{der}}+(L_{D\mu}+L_{\mathrm{Df}})t\|\Delta x\|]\|\Delta x\| \\
-    &=\varepsilon_{\mathrm{der}}\|\Delta x\|+(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|^{2}t.
+    \|e_{\mathrm{path}}'(t)\| &\le[\varepsilon_{\mathrm{der}}+(L_{D\mu}+L_{Df})t\|\Delta x\|]\|\Delta x\| \\
+    &=\varepsilon_{\mathrm{der}}\|\Delta x\|+(L_{D\mu}+L_{Df})\|\Delta x\|^{2}t.
   \end{aligned}
 \end{equation}
 
-取$\varepsilon_{\mathrm{path}}=\varepsilon_{\mathrm{der}}\|\Delta x\|$、$L_{\mathrm{path}}=(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|^{2}$，应用命题C.2即可。证毕。
+取$\varepsilon_{\mathrm{path}}=\varepsilon_{\mathrm{der}}\|\Delta x\|$、$L_{\mathrm{path}}=(L_{D\mu}+L_{Df})\|\Delta x\|^{2}$，应用命题C.2即可。证毕。
 
 由线段构造、链式法则和导数误差界，向量情形归结为上述路径命题。
 
@@ -195,10 +195,10 @@
 
 \begin{equation}
   \label{eq:C-16}
-  \|\mu_{\mathrm{det}}(x)-f_{\mathrm{ref}}(x)\|\le\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{der}}\|\Delta x\|+(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|^{2}.
+  \|\mu_{\mathrm{det}}(x)-f_{\mathrm{ref}}(x)\|\le\varepsilon_{\mathrm{val}}+\varepsilon_{\mathrm{der}}\|\Delta x\|+(L_{D\mu}+L_{Df})\|\Delta x\|^{2}.
 \end{equation}
 
-这是先把半径$\|\Delta x\|$范围内的导数误差统一上界为$\varepsilon_{\mathrm{der}}+(L_{D\mu}+L_{\mathrm{Df}})\|\Delta x\|$，再应用命题C.1所得。它的二次项系数为1，路径比较所得系数为$1/2$。两者使用误差沿路径变化的信息精细程度不同，因此应保留其区别。
+这是先把半径$\|\Delta x\|$范围内的导数误差统一上界为$\varepsilon_{\mathrm{der}}+(L_{D\mu}+L_{Df})\|\Delta x\|$，再应用命题C.1所得。它的二次项系数为1，路径比较所得系数为$1/2$。两者使用误差沿路径变化的信息精细程度不同，因此应保留其区别。
 
 取标量函数$\mu_{\mathrm{det}}(x)=c_{\mathrm{quad}}x^{2}$，参考函数为其在$a$点的一阶展开
 
@@ -207,7 +207,7 @@
   f_{\mathrm{ref}}(x)=c_{\mathrm{quad}}a^{2}+2c_{\mathrm{quad}}a(x-a).
 \end{equation}
 
-此时基准点处的函数值误差和一阶导数误差均为0，$L_{D\mu}=2|c_{\mathrm{quad}}|$，$L_{\mathrm{Df}}=0$，且
+此时基准点处的函数值误差和一阶导数误差均为0，$L_{D\mu}=2|c_{\mathrm{quad}}|$，$L_{Df}=0$，且
 
 \begin{equation}
   \label{eq:C-18}

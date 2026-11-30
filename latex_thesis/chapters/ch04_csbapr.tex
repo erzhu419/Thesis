@@ -338,7 +338,7 @@
 
 证明要点：对任意两个有界动作价值函数$Q_{1},Q_{2}$，在固定策略密度$\pi_{\theta}$与温度$\alpha$下，两次备份中的策略熵项$\alpha\log\pi_{\theta}$与全部冻结惩罚项完全相同而在相减时精确抵消；由式(4-25)柔性价值期望的非扩张性可知，对任意状态$s'$有$|V_{Q_{1}}(s')-V_{Q_{2}}(s')|\le\|Q_{1}-Q_{2}\|_{\infty}$；进而对每个模式$z$应用转移核$P_{z}$的概率归一性可得$\|\mathcal{T}_{z}Q_{1}-\mathcal{T}_{z}Q_{2}\|_{\infty}\le\gamma\|Q_{1}-Q_{2}\|_{\infty}$；最后由非负归一化信念权重$\sum_{z\in\mathcal{Z}} \rho(z)=1$的凸组合保界性质，立得$\|\mathcal{T}_{\rho}Q_{1}-\mathcal{T}_{\rho}Q_{2}\|_{\infty}\le\sum_{z\in\mathcal{Z}} \rho(z)\|\mathcal{T}_{z}Q_{1}-\mathcal{T}_{z}Q_{2}\|_{\infty}\le\gamma\|Q_{1}-Q_{2}\|_{\infty}$（完整证明见附录B定理B.1）$\blacksquare$。
 
-推论4.1（贝叶斯信念更新保持压缩映射性质）：对于任意非负且分母为正的观测似然函数$L(z)$，经式(4-5)贝叶斯归一化更新后的后验信念$\rho^{+}(z)$ $=$ $\rho(z)L(z)/\sum_{z'\in\mathcal{Z}}\rho(z')L(z')$仍然严格满足非负性与概率归一性$\sum_{z\in\mathcal{Z}}\rho^{+}(z)=1$，故在单步固定模式权重与惩罚的条件下，由更新后信念定义的算子$\mathcal{T}_{\rho^{+}}$同样保持上确界范数下的$\gamma$-压缩映射性质。与此同时，附录B定理B.2通过构造距离扩张反例表明：若模式信念权重直接随当前在训价值函数$Q$耦合反馈（有效距离因子变为$\gamma+\lambda_{\mathrm{fb}}\Delta R\ge1$），则可破坏算子的压缩映射性质。该反例亦为式(4-16)在构造价值目标时采用停止梯度算子$\mathrm{sg}({\bar{\mathcal{L}}}_{\mathrm{JC}}')$与单步冻结权重提供了直接理论动机。
+推论4.1（贝叶斯信念更新保持压缩映射性质）：对于任意非负且分母为正的观测似然函数$L(z)$，经式(4-5)贝叶斯归一化更新后的后验信念$\rho^{+}(z)=\rho(z)L(z)/Z_{\mathrm{norm}}$（其中归一化分母$Z_{\mathrm{norm}}=\sum_{z'\in\mathcal{Z}}\rho(z')L(z')>0$）仍然严格满足非负性与概率归一性$\sum_{z\in\mathcal{Z}}\rho^{+}(z)=1$，故在单步固定模式权重与惩罚的条件下，由更新后信念定义的算子$\mathcal{T}_{\rho^{+}}$同样保持上确界范数下的$\gamma$-压缩映射性质。与此同时，附录B定理B.2通过构造距离扩张反例表明：若模式信念权重直接随当前在训价值函数$Q$耦合反馈（有效距离因子变为$\gamma+\lambda_{\mathrm{fb}}\Delta R\ge1$），则可破坏算子的压缩映射性质。该反例亦为式(4-16)在构造价值目标时采用停止梯度算子$\mathrm{sg}({\bar{\mathcal{L}}}_{\mathrm{JC}}')$与单步冻结权重提供了直接理论动机。
 
 \section{仿真实验与结果分析}
 
@@ -580,7 +580,7 @@
   \small
   \setlength{\tabcolsep}{3.5pt}
   \caption{输出结构与行为克隆（BC）交叉比较的平均回报（单位：10\textsuperscript{3}）}\label{tab:4-7}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{0.365\textwidth}>{\centering\arraybackslash}p{0.165\textwidth}>{\centering\arraybackslash}p{0.165\textwidth}>{\centering\arraybackslash}p{0.200\textwidth}}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.400\textwidth}>{\centering\arraybackslash}p{0.155\textwidth}>{\centering\arraybackslash}p{0.160\textwidth}>{\centering\arraybackslash}p{0.185\textwidth}}
     \toprule
     \textbf{模型配置名称} & \textbf{基准需求（1.0倍需求）} & \textbf{单次5倍脉冲（1,800 s）} & \textbf{三次5倍脉冲（累计1,800 s）} \\
     \midrule

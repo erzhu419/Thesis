@@ -433,38 +433,30 @@ IQL通过式(2-26)与式(2-27)避免在价值更新中直接查询数据未覆�
   \begin{minipage}{0.96\textwidth}\footnotesize 注：表中$n_{\mathrm{al}}$与$n_{\mathrm{bd}}$分别表示单次停靠的下车与上车乘客人数；长沙6线额定载客容量$C_{\mathrm{veh}}=50$人/车继承自文献\cite{ref42}的SUMO路网仿真车辆类型配置（personCapacity=50，非12 m常规公交75～90人的名义极限核载，单线路基准对照采用85/90人/车）；上下客服务耗时公式$\max(1.5n_{\mathrm{al}},2.5n_{\mathrm{bd}})+4.0$ s为本文在简易仿真与SUMO TraCI接口间统一设定的仿真假设（不同于文献\cite{ref42}论文正文中的1.5 s/1.2 s配置）；SUMO路侧停靠站按单泊位15.0 m计算同时停靠车位数。\end{minipage}
 \end{table}
 
-{
-\small
-\setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{0.077\textwidth}>{\centering\arraybackslash}p{0.148\textwidth}>{\raggedright\arraybackslash}p{0.336\textwidth}>{\raggedright\arraybackslash}p{0.336\textwidth}}
-  \caption{本文仿真与深度强化学习实验所依托的软硬件计算环境配置}\label{tab:2-5} \\
-  \toprule
-  \textbf{配置维度} & \textbf{核心组件 / 软件工具} & \textbf{规格型号与版本号} & \textbf{主要承担计算任务} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{4}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~本文仿真与深度强化学习实验所依托的软硬件计算环境配置（续）\par} \\
-  \toprule
-  \textbf{配置维度} & \textbf{核心组件 / 软件工具} & \textbf{规格型号与版本号} & \textbf{主要承担计算任务} \\
-  \midrule
-  \endhead
-  \midrule
-  \multicolumn{4}{r}{\footnotesize 续下页} \\
-  \endfoot
-  \bottomrule
-  \endlastfoot
-  本地计算节点 & 中央处理器（CPU） & AMD Ryzen 9 7945HX（16核32线程） & 单线程策略推理延迟基准测试、简易仿真快速调试与论文图表生成 \\
-  本地计算节点 & 图形处理器（GPU）与内存 & NVIDIA GeForce RTX 4060（8 GB显存）；WSL2 43 GiB内存 & 离线IQL预训练、世界模型网络原型验证与张量加速计算 \\
-  并行计算集群 & 多节点高并发CPU集群 & 7节点Linux计算集群（每节点多核并行调度） & 第3～6章5随机种子大规模强化学习训练及千回合级SUMO闭环盲测 \\
-  基础软件栈 & 操作系统与编程语言 & Ubuntu 22.04.5 LTS；Python 3.8.20 / 3.10.20 & 全流程仿真控制脚本、实验数据汇总与统计显著性检验 \\
-  算法与仿真 & 深度学习与微观交通仿真 & PyTorch 2.4.1 / 2.8.0（CUDA 12.4 / 12.8）；Eclipse SUMO 1.27.1 & 神经网络训练自动微分、TraCI实时在线闭环控制与微观路网评测 \\
-\end{longtable}
-}
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \caption{本文仿真与深度强化学习实验所依托的软硬件计算环境配置}\label{tab:2-5}
+  \begin{tabular}{>{\centering\arraybackslash}p{0.11\textwidth}>{\centering\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}}
+    \toprule
+    \textbf{配置维度} & \textbf{核心组件 / 软件工具} & \textbf{规格型号与版本号} & \textbf{主要承担计算任务} \\
+    \midrule
+    本地计算节点 & 中央处理器（CPU） & AMD Ryzen 9 7945HX（16核32线程） & 单线程策略推理延迟基准测试、简易仿真快速调试与论文图表生成 \\
+    本地计算节点 & 图形处理器（GPU）与内存 & NVIDIA GeForce RTX 4060（8 GB显存）；WSL2 43 GiB内存 & 离线IQL预训练、世界模型网络原型验证与张量加速计算 \\
+    并行计算集群 & 多节点高并发CPU集群 & 7节点Linux计算集群（每节点多核并行调度） & 第3～6章5随机种子大规模强化学习训练及千回合级SUMO闭环盲测 \\
+    基础软件栈 & 操作系统与编程语言 & Ubuntu 22.04.5 LTS；Python 3.8.20 / 3.10.20 & 全流程仿真控制脚本、实验数据汇总与统计显著性检验 \\
+    算法与仿真 & 深度学习与微观交通仿真 & PyTorch 2.4.1 / 2.8.0（CUDA 12.4 / 12.8）；Eclipse SUMO 1.27.1 & 神经网络训练自动微分、TraCI实时在线闭环控制与微观路网评测 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.92\textwidth]{figures/fig2-1.png}
+  \includegraphics[width=0.92\textwidth,height=0.72\textheight,keepaspectratio]{figures/fig2-1.png}
   \caption{多线路公交场景的SUMO路网与双向线路}\label{fig:2-1}
 \end{figure}
+\FloatBarrier
 
 简易仿真与SUMO目标域在多线路任务中共用含义完全一致的线路走向、站点序列、发车时刻表、车辆额定容量及乘客OD行程，且控制器输出的驻站动作在两平台中均代表相同秒数的附加驻站指令；但两平台在基础交通流演化与站点服务细节上存在显著的保真度差异。表\ref{tab:2-6}系统梳理了简易仿真与SUMO在八个核心建模环节上的对应关系与实现差异。
 
@@ -559,7 +551,7 @@ IQL通过式(2-26)与式(2-27)避免在价值更新中直接查询数据未覆�
 
 \subsection{控制动作定义}
 
-本文各章所提出的连续强化学习主控制器的物理控制决策变量统一为附加驻站时长$a\in[0,60]$（单位：秒）。当$a=0$时，表示控制器不施加任何额外驻站，车辆在完成必要的乘客上下车服务且满足出站条件后即刻驶离站台；当$a>0$时，车辆在站台继续额外停留$a$秒后再行离站。在策略网络内部，控制动作统一表示为归一化区间$\tilde{a}\in[-1,1]$内的连续有界动作变量（其中$\tilde{a}=-1$对应$0$秒不驻站，$\tilde{a}=+1$对应$60$秒上限驻站），执行时按线性仿射变换$a=30(\tilde{a}+1)$映射为$[0,60]$秒的策略网络原始附加驻站秒数提案；实际下发执行时须服从各章对应的物理约束与安全保护规则（如第3～4章多线路的始末站及88\%满载零驻站规则、第5～6章门控混合策略在零驻站门控概率低于0.5时先输出归一化 -1对应0 s，达到0.5时按正动作分支$2\sigma(\mu)-1$经同一线性映射进入第5.3.4节两级确定性物理映射$F$）。上述连续执行映射仅适用于本文的连续强化学习主控制器；第3.4.4节引入的外部双层协同基线TransitDuet采用其原生离散候选驻站动作集，各类经典车头时距与时刻表规则基线则直接按各自解析控制律输出物理附加驻站时长。
+本文各章所提出的连续强化学习主控制器的物理控制决策变量统一为附加驻站时长$a\in[0,60]$（单位：秒）。当$a=0$时，表示控制器不施加任何额外驻站，车辆在完成必要的乘客上下车服务且满足出站条件后即刻驶离站台；当$a>0$时，车辆在站台继续额外停留$a$秒后再行离站。在策略网络内部，控制动作统一表示为归一化区间$\tilde{a}\in[-1,1]$内的连续有界动作变量（其中$\tilde{a}=-1$对应$0$秒不驻站，$\tilde{a}=+1$对应$60$秒上限驻站），执行时按线性仿射变换$a=30(\tilde{a}+1)$映射为$[0,60]$秒的策略网络原始附加驻站秒数提案；实际下发执行时须服从各章对应的物理约束与安全保护规则（如第3～4章多线路的始末站及88\%满载零驻站规则、第5～6章门控混合策略在正驻站门控概率低于0.5时先输出归一化$-1$对应0 s，达到0.5时按正动作分支$2\sigma(\mu)-1$经同一线性映射进入第5.3.4节两级确定性物理映射$F$）。上述连续执行映射仅适用于本文的连续强化学习主控制器；第3.4.4节引入的外部双层协同基线TransitDuet采用其原生离散候选驻站动作集，各类经典车头时距与时刻表规则基线则直接按各自解析控制律输出物理附加驻站时长。
 
 \subsection{优化目标、奖励函数与服务评价指标体系}
 

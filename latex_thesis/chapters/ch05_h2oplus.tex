@@ -176,7 +176,7 @@
   Q^{\pi}(s_{i},a_{i})=\mathbb{E}_{\pi}\left[\sum_{j\ge i} r_{j} \mid s_{i},a_{i} \right],\quad V^{\pi}(s)=\mathbb{E}_{a\sim\pi(\cdot\mid s)}[Q^{\pi}(s,a)]
 \end{equation}
 
-在策略训练与冻结网络实现中，针对公交驻站“零驻站离散质量＋正驻站连续调节”的半连续动作结构，策略网络采用门控混合驻站策略头输出三元分布参数：零/正驻站门控对数几率$g_{\theta}(s)$（给出正驻站概率$p_{\mathrm{hold}}(s)=\sigma(g_{\theta}(s))$与零驻站点质量概率$1-p_{\mathrm{hold}}(s)$，对应归一化原子$a_{\mathrm{zero}}=-1$），以及正驻站分支的高斯潜变量均值$\mu_{\theta}(s)$与对数标准差$\log\sigma_{\theta}(s)\in[-5,2]$（高斯潜变量$z\sim\mathcal{N}(\mu_{\theta}(s),\sigma_{\theta}^{2}(s))$经$2\sigma(z)-1\in(-1,1)$映射为有界连续密度，即对数几率正态分布）。评价与部署期采用确定性提案：$p_{\mathrm{hold}}(s)<0.5$时置$\tilde{a}=-1$（0 s不驻站），否则按$\tilde{a}=2\sigma(\mu_{\theta}(s))-1$输出并经线性映射$a_{\mathrm{raw}}=30(\tilde{a}+1)$与第5.3.4节物理约束映射$F$下发。结合双目标动作价值网络较小值$\hat{Q}_{\min}(s,a)=\min_{k\in\{1,2\}}\hat{Q}_{\phi_{k}'}(s,a)$与混合基准测度下的动作对数似然，当前策略在后继状态$s'$上的柔性状态价值$V_{\mathrm{soft}}(s')$在概念上可统一写作柔性期望形式（实现中显式按门控概率$(1-p_{\mathrm{hold}}(s'))$与$p_{\mathrm{hold}}(s')$对零点原子分支和正动作重参数化分支加权求和）：
+在策略训练与冻结网络实现中，针对公交驻站“零驻站离散质量＋正驻站连续调节”的半连续动作结构，策略网络采用门控混合驻站策略头输出三元分布参数：零/正驻站门控对数几率$g_{\theta}(s)$（给出正驻站概率$p_{\mathrm{hold}}(s)=\sigma(g_{\theta}(s))$与零驻站点质量概率$1-p_{\mathrm{hold}}(s)$，对应归一化原子$a_{\mathrm{zero}}=-1$），以及正驻站分支的高斯潜变量均值$\mu_{\theta}(s)$与对数标准差$\log\sigma_{\theta}(s)\in[-5,2]$（高斯潜变量$z\sim\mathcal{N}(\mu_{\theta}(s),\sigma_{\theta}^{2}(s))$经$2\sigma(z)-1\in(-1,1)$映射为开区间$(0,60)$ s内的有界连续对数几率正态密度，零驻站由离散原子$1-p_{\mathrm{hold}}(s)$承载，计算离线样本对数似然时对贴近上界$60$ s的动作作数值内缩截断以保证对数密度有限）。评价与部署期采用确定性提案：$p_{\mathrm{hold}}(s)<0.5$时置$\tilde{a}=-1$（0 s不驻站），否则按$\tilde{a}=2\sigma(\mu_{\theta}(s))-1$输出并经线性映射$a_{\mathrm{raw}}=30(\tilde{a}+1)$与第5.3.4节物理约束映射$F$下发。结合双目标动作价值网络较小值$\hat{Q}_{\min}(s,a)=\min_{k\in\{1,2\}}\hat{Q}_{\phi_{k}'}(s,a)$与混合基准测度下的动作对数似然，当前策略在后继状态$s'$上的柔性状态价值$V_{\mathrm{soft}}(s')$在概念上可统一写作柔性期望形式（实现中显式按门控概率$(1-p_{\mathrm{hold}}(s'))$与$p_{\mathrm{hold}}(s')$对零点原子分支和正动作重参数化分支加权求和）：
 
 \begin{equation}
   \label{eq:5-9}
@@ -323,7 +323,7 @@
 
 \subsection{确定性评价与控制实施接口}
 
-在训练完成后的SUMO目标域闭环评价与实际部署阶段，策略网络参数$\theta$全程保持冻结固定，不再执行任何在线梯度更新，且目标域测试轨迹严格不回流训练。每次到站决策事件触发时，冻结的门控混合策略网络按如下确定性规则生成归一化动作提案$\tilde{a}_{\theta}^{\mathrm{det}}(s)\in[-1,1]$：首先根据零驻站门控对数几率计算驻站概率$p_{\mathrm{hold}}=\sigma(g_{\theta}(s))$；当$p_{\mathrm{hold}}<0.5$时，确定性提案直接置为归一化下界$\tilde{a}_{\theta}^{\mathrm{det}}(s)=-1$（对应0 s不驻站）；当$p_{\mathrm{hold}}\ge0.5$时，正动作分支按$\tilde{a}_{\theta}^{\mathrm{det}}(s)=2\sigma(\mu_{\theta}(s))-1\in(-1,1)$生成归一化驻站指令（区别于单高斯经$\tanh(\mu)$压缩的传统输出形式）。随后再经线性仿射变换映射为策略原始附加驻站建议$a_{\mathrm{raw}}=\frac{1}{2}(\tilde{a}_{\theta}^{\mathrm{det}}(s)+1)a_{\max}\in[0,60]$ s（记号统一沿用$a$表示附加驻站时长、$h$表示车头时距，避免符号混用）。
+在训练完成后的SUMO目标域闭环评价与实际部署阶段，策略网络参数$\theta$全程保持冻结固定，不再执行任何在线梯度更新，且目标域测试轨迹严格不回流训练。每次到站决策事件触发时，冻结的门控混合策略网络按如下确定性规则生成归一化动作提案$\tilde{a}_{\theta}^{\mathrm{det}}(s)\in[-1,1]$：首先根据零驻站门控对数几率计算驻站概率$p_{\mathrm{hold}}=\sigma(g_{\theta}(s))$；当$p_{\mathrm{hold}}<0.5$时，确定性提案直接置为归一化下界$\tilde{a}_{\theta}^{\mathrm{det}}(s)=-1$（对应0 s不驻站）；当$p_{\mathrm{hold}}\ge0.5$时，正动作分支按$\tilde{a}_{\theta}^{\mathrm{det}}(s)=2\sigma(\mu_{\theta}(s))-1\in(-1,1)$生成归一化驻站指令（区别于单高斯经$\tanh(\mu)$压缩的传统输出形式）。随后再经线性仿射变换映射为策略原始附加驻站建议$a_{\mathrm{raw}}=\frac{1}{2}(\tilde{a}_{\theta}^{\mathrm{det}}(s)+1)a_{\max}\in[0,60]$ s。
 
 考虑到多线路24,000 s仿真时域包含前75\%（$0\sim18,000$ s）的客流到达主力窗口与后25\%（$18,000\sim24,000$ s）的末期疏散清场窗口，为避免清场期无效拖滞并防止当前在途队列末端轻载班次（后方暂无已发在途跟驰车）过早离站造成乘客滞留，跨保真控制实施接口对策略输出统一施加两级确定性物理约束映射：一是时域感知基础驻站与前段时距均衡保底映射：先按基础缩放系数取$a_{\mathrm{base}}=0.125 a_{\mathrm{raw}}$；当处于末期清场窗口（$t/T_{\mathrm{hor}}\ge0.75$）时直接取$a_{\mathrm{res}}=a_{\mathrm{base}}$以快速释放清场阻力，而当处于客流到达主力窗口（$t/T_{\mathrm{hor}}<0.75$）内时引入双向车头时距均衡保底量$a_{\mathrm{bal}}=\mathrm{clip}(\frac{1}{2}[I_{b}(\hat{h}_{b}-h_{b}^{\star})-I_{f}(h_{f}-h_{f}^{\star})], 0, a_{\max})$，取$a_{\mathrm{res}}=\min(a_{\mathrm{raw}},\max(a_{\mathrm{base}},a_{\mathrm{bal}}))$；二是在途末端轻载班次出行完成安全保护约束（Completion-Safety Reserve Guard），仅在$0.15\le t/T_{\mathrm{hor}}<0.75$（即运营第1～5 h）期间、且当前到站公交车同时满足低载客率（$n_{\mathrm{onb}}/C_{\mathrm{veh}}\le0.25$）、前方存在同向领航车（$I_{f}=1$）、本方向后方暂无已发在途跟驰班次（$I_{b}=0$，主要集中于班次刚离开始发首端0～10\%站序、少量延续至10～20\%站序的下一计划班次尚未发车上线情形）且当前站点尚有符合本车可达终点的客流到达率（$\hat{\lambda}_{ol,q}>0$，定义见式(5-5)）四项物理条件时触发，此时无论策略原始建议$a_{\mathrm{raw}}$是否为零均强制覆盖输出满幅保底驻站$a_{\mathrm{exec}}=a_{\max}=60$ s，否则保持$a_{\mathrm{exec}}=a_{\mathrm{res}}$。
 
@@ -379,12 +379,12 @@
 
 \begin{table}[htbp]
   \centering
-  \small
-  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \setlength{\tabcolsep}{2.4pt}
   \caption{基准无驻站下简易仿真与SUMO十维微观—宏观指标差异}\label{tab:5-4}
-  \begin{tabular}{>{\centering\arraybackslash}p{0.072\textwidth}>{\centering\arraybackslash}p{0.146\textwidth}>{\centering\arraybackslash}p{0.193\textwidth}>{\centering\arraybackslash}p{0.180\textwidth}>{\centering\arraybackslash}p{0.079\textwidth}>{\raggedright\arraybackslash}p{0.194\textwidth}}
+  \begin{tabular}{>{\centering\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.16\textwidth}ccc>{\raggedright\arraybackslash}p{0.21\textwidth}}
     \toprule
-    \textbf{对比维度} & \textbf{核心运行与服务指标} & \textbf{SUMO目标域（均值$\pm$标准差/中位数）} & \textbf{简易仿真（均值$\pm$标准差/中位数）} & \textbf{均值相对偏差} & \textbf{分布距离 / 95\%置信区间} \\
+    \textbf{对比维度} & \textbf{核心运行与服务指标} & \makecell{\textbf{SUMO目标域}\\\textbf{（均值$\pm$SD/中位数）}} & \makecell{\textbf{简易仿真}\\\textbf{（均值$\pm$SD/中位数）}} & \makecell{\textbf{均值相对}\\\textbf{偏差}} & \textbf{分布距离 / 95\%置信区间} \\
     \midrule
     微观运行分布 & 站间道路运行时间 (s) & 62.26 $\pm$ 42.98 (49.0) & 64.33 $\pm$ 42.74 (51.0) & +3.33\% & $D_{\mathrm{KS}}=0.055$, $W_{1}=2.19$ s \\
     微观运行分布 & 控制决策步长运行时间 (s) & 64.43 $\pm$ 42.98 (51.5) & 64.33 $\pm$ 42.74 (51.0) & -0.16\% & $D_{\mathrm{KS}}=0.018$, $W_{1}=0.52$ s \\
@@ -451,17 +451,17 @@
 在18,000 s多线路SUMO先导对照场景（固定离线集含3,374,285条单车驻站转移记录）中，采用5个独立训练种子对比纯离线方法（纯离线BC、纯离线CQL、纯离线RE-SAC）、追加30,000次SUMO目标域在线交互的在线学习方法（目标域在线SAC、WSRL、RLPD）与传统运营规则（每种子在10个共同SUMO场景评估取均值），结果汇总如表\ref{tab:5-7}所示。
 
 {
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{0.170\textwidth}>{\centering\arraybackslash}p{0.120\textwidth}>{\centering\arraybackslash}p{0.076\textwidth}>{\centering\arraybackslash}p{0.076\textwidth}>{\centering\arraybackslash}p{0.113\textwidth}>{\centering\arraybackslash}p{0.101\textwidth}>{\centering\arraybackslash}p{0.101\textwidth}>{\centering\arraybackslash}p{0.076\textwidth}}
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.21\textwidth}ccccccc}
   \caption{18,000 s先导协议下纯离线学习与追加SUMO目标域在线交互的学习方法的控制回报及时间指标对比}\label{tab:5-7} \\
   \toprule
-  \textbf{方法类别与控制策略} & \textbf{累计控制回报 ($\times$10\textsuperscript{3})} & \textbf{平均候车 / s} & \textbf{平均乘车 / s} & \textbf{平均总旅行时间 / s} & \textbf{人均广义成本 / s} & \textbf{计划时距偏差 / s} & \textbf{站均驻站 / s} \\
+  \textbf{方法类别与控制策略} & \makecell{\textbf{累计控制回报}\\\textbf{($\times$10\textsuperscript{3})}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{平均总旅行}\\\textbf{时间 / s}} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{计划时距}\\\textbf{偏差 / s}} & \makecell{\textbf{站均驻站}\\\textbf{/ s}} \\
   \midrule
   \endfirsthead
   \multicolumn{8}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~18,000 s先导协议下纯离线学习与追加SUMO目标域在线交互的学习方法的控制回报及时间指标对比（续）\par} \\
   \toprule
-  \textbf{方法类别与控制策略} & \textbf{累计控制回报 ($\times$10\textsuperscript{3})} & \textbf{平均候车 / s} & \textbf{平均乘车 / s} & \textbf{平均总旅行时间 / s} & \textbf{人均广义成本 / s} & \textbf{计划时距偏差 / s} & \textbf{站均驻站 / s} \\
+  \textbf{方法类别与控制策略} & \makecell{\textbf{累计控制回报}\\\textbf{($\times$10\textsuperscript{3})}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{平均总旅行}\\\textbf{时间 / s}} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{计划时距}\\\textbf{偏差 / s}} & \makecell{\textbf{站均驻站}\\\textbf{/ s}} \\
   \midrule
   \endhead
   \midrule
@@ -493,12 +493,12 @@
 
 \begin{table}[htbp]
   \centering
-  \footnotesize
+  \scriptsize
   \setlength{\tabcolsep}{2.5pt}
   \caption{24,000 s跨保真主实验标准标定条件下公交H2O+与纯离线学习、源域SAC及传统运营规则的全指标对比（10测试场景$\times$5训练种子）}\label{tab:5-8}
-  \begin{tabular}{>{\centering\arraybackslash}p{0.186\textwidth}>{\centering\arraybackslash}p{0.115\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.108\textwidth}>{\centering\arraybackslash}p{0.085\textwidth}>{\centering\arraybackslash}p{0.080\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}ccccccc}
     \toprule
-    \textbf{控制范式与方法名称} & \textbf{人均广义成本 / s} & \textbf{平均候车 / s} & \textbf{平均乘车 / s} & \textbf{出行完成率 / \%} & \textbf{时距相对误差} & \textbf{串车率 / \%} & \textbf{站均驻站 / s} \\
+    \textbf{控制范式与方法名称} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{出行完成}\\\textbf{率 / \%}} & \makecell{\textbf{时距相对}\\\textbf{误差}} & \makecell{\textbf{串车率}\\\textbf{/ \%}} & \makecell{\textbf{站均驻站}\\\textbf{/ s}} \\
     \midrule
     无附加驻站基线 & 2830.2 & 899.5 & 1031.3 & 94.43 & 0.279 & 1.27 & 0.0 \\
     时刻表驻站规则 & 2667.9 & 797.3 & 1073.3 & 95.42 & 0.292 & 0.38 & 6.7 \\
@@ -533,15 +533,15 @@
 {
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{0.116\textwidth}>{\centering\arraybackslash}p{0.094\textwidth}>{\centering\arraybackslash}p{0.108\textwidth}>{\centering\arraybackslash}p{0.101\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.115\textwidth}>{\centering\arraybackslash}p{0.207\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth}cccccc}
   \caption{简易仿真客流需求（OD）与站间旅行时间（TT）分别存在1\%～50\%偏差时SUMO测试效果与收益保持率对比（5种子）}\label{tab:5-9} \\
   \toprule
-  \textbf{偏差维度与幅度} & \textbf{源域SAC / s} & \textbf{纯离线IQL / s} & \textbf{公交H2O+ / s} & \textbf{源域SAC保持率} & \textbf{公交H2O+保持率} & \textbf{公交H2O+较源域SAC净省 / s} \\
+  \textbf{偏差维度与幅度} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{公交H2O+}\\\textbf{保持率}} & \makecell{\textbf{较源域SAC}\\\textbf{净省 / s}} \\
   \midrule
   \endfirsthead
   \multicolumn{7}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~简易仿真客流需求（OD）与站间旅行时间（TT）分别存在1\%～50\%偏差时SUMO测试效果与收益保持率对比（5种子）（续）\par} \\
   \toprule
-  \textbf{偏差维度与幅度} & \textbf{源域SAC / s} & \textbf{纯离线IQL / s} & \textbf{公交H2O+ / s} & \textbf{源域SAC保持率} & \textbf{公交H2O+保持率} & \textbf{公交H2O+较源域SAC净省 / s} \\
+  \textbf{偏差维度与幅度} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{公交H2O+}\\\textbf{保持率}} & \makecell{\textbf{较源域SAC}\\\textbf{净省 / s}} \\
   \midrule
   \endhead
   \midrule
@@ -569,16 +569,16 @@
 
 {
 \scriptsize
-\setlength{\tabcolsep}{2.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{0.066\textwidth}>{\centering\arraybackslash}p{0.069\textwidth}>{\centering\arraybackslash}p{0.073\textwidth}>{\centering\arraybackslash}p{0.079\textwidth}>{\centering\arraybackslash}p{0.098\textwidth}>{\centering\arraybackslash}p{0.079\textwidth}>{\centering\arraybackslash}p{0.073\textwidth}>{\centering\arraybackslash}p{0.078\textwidth}>{\centering\arraybackslash}p{0.084\textwidth}>{\centering\arraybackslash}p{0.102\textwidth}}
+\setlength{\tabcolsep}{1.8pt}
+\begin{longtable}{ccccccccc c}
   \caption{简易仿真四因素联合偏离0\%～50\%条件下公交H2O+与源域SAC及四类纯离线学习方法的系统对比（5种子）}\label{tab:5-10} \\
   \toprule
-  \textbf{联合偏差} & \textbf{源域SAC / s} & \textbf{纯离线BC / s} & \textbf{纯离线CQL / s} & \textbf{纯离线RE-SAC / s} & \textbf{纯离线IQL / s} & \textbf{公交H2O+ / s} & \textbf{源域SAC保持率} & \textbf{公交H2O+保持率} & \textbf{较源域SAC净省 / s} \\
+  \makecell{\textbf{联合}\\\textbf{偏差}} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线BC}\\\textbf{/ s}} & \makecell{\textbf{纯离线CQL}\\\textbf{/ s}} & \makecell{\textbf{纯离线}\\\textbf{RE-SAC / s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{H2O+}\\\textbf{保持率}} & \makecell{\textbf{较源SAC}\\\textbf{净省 / s}} \\
   \midrule
   \endfirsthead
   \multicolumn{10}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~简易仿真四因素联合偏离0\%～50\%条件下公交H2O+与源域SAC及四类纯离线学习方法的系统对比（5种子）（续）\par} \\
   \toprule
-  \textbf{联合偏差} & \textbf{源域SAC / s} & \textbf{纯离线BC / s} & \textbf{纯离线CQL / s} & \textbf{纯离线RE-SAC / s} & \textbf{纯离线IQL / s} & \textbf{公交H2O+ / s} & \textbf{源域SAC保持率} & \textbf{公交H2O+保持率} & \textbf{较源域SAC净省 / s} \\
+  \makecell{\textbf{联合}\\\textbf{偏差}} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线BC}\\\textbf{/ s}} & \makecell{\textbf{纯离线CQL}\\\textbf{/ s}} & \makecell{\textbf{纯离线}\\\textbf{RE-SAC / s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{H2O+}\\\textbf{保持率}} & \makecell{\textbf{较源SAC}\\\textbf{净省 / s}} \\
   \midrule
   \endhead
   \midrule
@@ -611,17 +611,17 @@
 一、公交H2O+核心组成模块五种子剥离消融分析。为严格验证公交H2O+中“结构化并发车组五分支掩码池化编码器”、“隐式Q学习（IQL）离线预训练与混合价值锚定”以及“截断双判别器动力学重要性比率加权”三项核心架构与训练模块的贡献，在10组SUMO测试场景与5个独立随机种子下开展逐项剥离与整套架构对照实验，结果汇总如表\ref{tab:5-11}所示。
 
 {
-\small
+\footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{0.289\textwidth}>{\centering\arraybackslash}p{0.126\textwidth}>{\centering\arraybackslash}p{0.095\textwidth}>{\centering\arraybackslash}p{0.095\textwidth}>{\centering\arraybackslash}p{0.087\textwidth}>{\centering\arraybackslash}p{0.172\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.31\textwidth}ccccc}
   \caption{公交H2O+核心模块在10组SUMO场景下的五次独立训练消融对比}\label{tab:5-11} \\
   \toprule
-  \textbf{消融模型与数据配置} & \textbf{人均广义成本 / s} & \textbf{平均候车 / s} & \textbf{平均乘车 / s} & \textbf{串车率 / \%} & \textbf{相对完整方法成本差 / s} \\
+  \textbf{消融模型与数据配置} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{串车率}\\\textbf{/ \%}} & \makecell{\textbf{相对完整}\\\textbf{成本差 / s}} \\
   \midrule
   \endfirsthead
   \multicolumn{6}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~公交H2O+核心模块在10组SUMO场景下的五次独立训练消融对比（续）\par} \\
   \toprule
-  \textbf{消融模型与数据配置} & \textbf{人均广义成本 / s} & \textbf{平均候车 / s} & \textbf{平均乘车 / s} & \textbf{串车率 / \%} & \textbf{相对完整方法成本差 / s} \\
+  \textbf{消融模型与数据配置} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{串车率}\\\textbf{/ \%}} & \makecell{\textbf{相对完整}\\\textbf{成本差 / s}} \\
   \midrule
   \endhead
   \midrule

@@ -255,7 +255,7 @@
 
 尽管所有驻站策略的最终输出均通过$\tanh$函数或区间截断限制在$[0,60]$秒的有界物理区间内，但动作取值有界并不等同于动作对状态变化的响应平缓。当输入状态发生小幅扰动或分布外偏移时，若内部网络映射的导数剧烈跳变，策略输出仍会在相邻状态间大幅摆动。为定量区分特征提取网络与输出映射层各自对动作平滑性的影响，将驻站策略的内部复合映射表示为特征提取网络$g_{\mathrm{feat}}:\mathcal{X}_{\mathrm{in}}\to\mathcal{X}_{\mathrm{feat}}$与算术输出映射层$h_{\mathrm{out}}:\mathcal{X}_{\mathrm{feat}}\to\mathcal{X}_{\mathrm{out}}$的复合$h_{\mathrm{out}}\circ g_{\mathrm{feat}}$。
 
-记$D$为赋范空间上的弗雷歇导数（有限维下即雅可比矩阵），算子范数记为$\|\cdot\|$。设特征变换$g_{\mathrm{feat}}$与输出映射$h_{\mathrm{out}}$在固定离散类别特征且避开硬裁剪边界与离散条件切换折面的未饱和连续状态开集内均连续可微，其一阶导数范数分别满足一致有界条件$\|Dg_{\mathrm{feat}}(x)\|\le K_{g}$、$\|Dh_{\mathrm{out}}(u)\|\le K_{h}$，且导数映射分别满足Lipschitz条件$\|Dg_{\mathrm{feat}}(x)-Dg_{\mathrm{feat}}(y)\|\le L_{g}\|x-y\|$与$\|Dh_{\mathrm{out}}(u)-Dh_{\mathrm{out}}(v)\|\le L_{h}\|u-v\|$。由链式法则，对任意两个输入状态$x,y\in\mathcal{X}_{\mathrm{in}}$有：
+记$D$为赋范空间上的弗雷歇导数（有限维下即雅可比矩阵），算子范数记为$\|\cdot\|$。设特征变换$g_{\mathrm{feat}}$与输出映射$h_{\mathrm{out}}$在固定离散类别特征、避开硬裁剪边界与离散条件切换折面的凸未饱和连续状态开集（其内任意两点$x,y$的连线段均位于该开集内）上均连续可微，其一阶导数范数分别满足一致有界条件$\|Dg_{\mathrm{feat}}(x)\|\le K_{g}$（从而由中值不等式有$\|g_{\mathrm{feat}}(x)-g_{\mathrm{feat}}(y)\|\le K_{g}\|x-y\|$）、$\|Dh_{\mathrm{out}}(u)\|\le K_{h}$，且导数映射分别满足Lipschitz条件$\|Dg_{\mathrm{feat}}(x)-Dg_{\mathrm{feat}}(y)\|\le L_{g}\|x-y\|$与$\|Dh_{\mathrm{out}}(u)-Dh_{\mathrm{out}}(v)\|\le L_{h}\|u-v\|$。由链式法则，对任意两个输入状态$x,y\in\mathcal{X}_{\mathrm{in}}$有：
 
 \begin{equation}
   \label{eq:4-20}
@@ -391,17 +391,17 @@
 \end{figure}
 
 {
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\begin{longtable}{>{\centering\arraybackslash}p{0.237\textwidth}>{\centering\arraybackslash}p{0.078\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}ccccccc}
   \caption{长沙多线路走廊中CS-BAPR与对比方法在七类平稳及非平稳工况下的人均广义时间成本对比（单位：s）}\label{tab:4-2} \\
   \toprule
-  \textbf{控制方法} & \textbf{基准1.0$\times$} & \textbf{静态2.0$\times$} & \textbf{静态3.0$\times$} & \textbf{单次3$\times$脉冲} & \textbf{重复3$\times$冲击} & \textbf{渐变2$\times$漂移} & \textbf{短时5$\times$脉冲} \\
+  \textbf{控制方法} & \makecell{\textbf{基准}\\\textbf{1.0$\times$}} & \makecell{\textbf{静态}\\\textbf{2.0$\times$}} & \makecell{\textbf{静态}\\\textbf{3.0$\times$}} & \makecell{\textbf{单次}\\\textbf{3$\times$脉冲}} & \makecell{\textbf{重复}\\\textbf{3$\times$冲击}} & \makecell{\textbf{渐变}\\\textbf{2$\times$漂移}} & \makecell{\textbf{短时}\\\textbf{5$\times$脉冲}} \\
   \midrule
   \endfirsthead
   \multicolumn{8}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~长沙多线路走廊中CS-BAPR与对比方法在七类平稳及非平稳工况下的人均广义时间成本对比（单位：s）（续）\par} \\
   \toprule
-  \textbf{控制方法} & \textbf{基准1.0$\times$} & \textbf{静态2.0$\times$} & \textbf{静态3.0$\times$} & \textbf{单次3$\times$脉冲} & \textbf{重复3$\times$冲击} & \textbf{渐变2$\times$漂移} & \textbf{短时5$\times$脉冲} \\
+  \textbf{控制方法} & \makecell{\textbf{基准}\\\textbf{1.0$\times$}} & \makecell{\textbf{静态}\\\textbf{2.0$\times$}} & \makecell{\textbf{静态}\\\textbf{3.0$\times$}} & \makecell{\textbf{单次}\\\textbf{3$\times$脉冲}} & \makecell{\textbf{重复}\\\textbf{3$\times$冲击}} & \makecell{\textbf{渐变}\\\textbf{2$\times$漂移}} & \makecell{\textbf{短时}\\\textbf{5$\times$脉冲}} \\
   \midrule
   \endhead
   \midrule
@@ -478,12 +478,12 @@
 
 \begin{table}[htbp]
   \centering
-  \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
   \caption{非平稳控制策略冻结权重后在SUMO常规、持续过载与脉冲冲击工况下的性能对比}\label{tab:4-4}
-  \begin{tabular}{>{\centering\arraybackslash}p{0.230\textwidth}>{\centering\arraybackslash}p{0.116\textwidth}>{\centering\arraybackslash}p{0.087\textwidth}>{\centering\arraybackslash}p{0.086\textwidth}>{\centering\arraybackslash}p{0.109\textwidth}>{\centering\arraybackslash}p{0.118\textwidth}>{\centering\arraybackslash}p{0.102\textwidth}}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}cccccc}
     \toprule
-    \textbf{控制方法与策略来源} & \textbf{常规广义成本 / s} & \textbf{常规候车 / s} & \textbf{常规时距误差} & \textbf{常规串车率 / \%} & \textbf{1.5$\times$过载成本 / s} & \textbf{3$\times$脉冲成本 / s} \\
+    \textbf{控制方法与策略来源} & \makecell{\textbf{常规广义}\\\textbf{成本 / s}} & \makecell{\textbf{常规候车}\\\textbf{/ s}} & \makecell{\textbf{常规时距}\\\textbf{误差}} & \makecell{\textbf{常规串车}\\\textbf{率 / \%}} & \makecell{\textbf{1.5$\times$过载}\\\textbf{成本 / s}} & \makecell{\textbf{3$\times$脉冲}\\\textbf{成本 / s}} \\
     \midrule
     无附加驻站基线 & 2846.3 & 907.8 & 0.278 & 1.23 & 4170.1 & 4126.4 \\
     单向车头时距规则 & 2661.5 & 792.2 & 0.293 & 0.44 & 3899.9 & 3874.7 \\
@@ -504,16 +504,16 @@
 
 \subsection{消融实验与机理分析}
 
-一、CS-BAPR机制变体五种子受控对照与突发脉冲派生响应轨迹。为检验不同结构配置与实现方案在非平稳多线路走廊下的实测性能差异，表\ref{tab:4-5}汇总了五次独立训练下的六类机制变体对照结果；需要说明的是，六线主方案（CS-BAPR与BAPR）采用双分支门控工程实现（含常规/冲击双分支ELU策略与双窗口候车偏离追踪，且主配置$\lambda_{\mathrm{jc}}=0.015$低于该工程分支0.08的雅可比触发阈值，未在六线主方案中直接执行二阶符号微分，相关配置对照见表\ref{tab:4-1}与表\ref{tab:4-5}），而三项对照变体（无SINDy符号约束、无均衡归零差分、无变点游程调制）及NAU/NMU变体运行于单分支通用原型实现（$\gamma=0.35$、自动熵温度），因此表内差值反映的是不同完整实现方案间的整体系统对比，而非严格单一组件的孤立因果净效应。图\ref{fig:4-6}进一步展示了3倍与5倍突发脉冲冲击期间，基于站台候车队列表征派生的状态偏离度代理与保守调制代理$\beta_{\mathrm{eff}}(t)$的动态响应轨迹（由评估诊断日志按冲击前基线固定时刻（5200 s，即86.7 min）之后的候车队列变化映射得到，区别于直接读出控制器内部贝叶斯游程长度后验）。
+一、CS-BAPR机制变体五种子受控对照与突发脉冲派生响应轨迹。为检验不同结构配置与实现方案在非平稳多线路走廊下的实测性能差异，表\ref{tab:4-5}汇总了五次独立训练下的六类机制变体对照结果；需要说明的是，六线主方案（CS-BAPR与BAPR）采用双分支门控工程实现（含常规/冲击双分支ELU策略与双窗口候车偏离追踪，且主配置$\lambda_{\mathrm{jc}}=0.015$低于该工程分支0.08的雅可比触发阈值，未在六线主方案中直接执行状态雅可比对策略参数的混合二阶自动微分，相关配置对照见表\ref{tab:4-1}与表\ref{tab:4-5}），而三项对照变体（无SINDy符号约束、无均衡归零差分、无变点游程调制）及NAU/NMU变体运行于单分支通用原型实现（$\gamma=0.35$、自动熵温度），因此表内差值反映的是不同完整实现方案间的整体系统对比，而非严格单一组件的孤立因果净效应。图\ref{fig:4-6}进一步展示了3倍与5倍突发脉冲冲击期间，基于站台候车队列表征派生的状态偏离度代理与保守调制代理$\beta_{\mathrm{eff}}(t)$的动态响应轨迹（由评估诊断日志按冲击前基线固定时刻（5200 s，即86.7 min）之后的候车队列变化映射得到，区别于直接读出控制器内部贝叶斯游程长度后验）。
 
 \begin{table}[htbp]
   \centering
-  \footnotesize
-  \setlength{\tabcolsep}{3.5pt}
+  \scriptsize
+  \setlength{\tabcolsep}{3pt}
   \caption{长沙多线路走廊中CS-BAPR与不同机制变体实现方案的五次独立训练对比}\label{tab:4-5}
-  \begin{tabular}{>{\centering\arraybackslash}p{0.224\textwidth}>{\centering\arraybackslash}p{0.094\textwidth}>{\centering\arraybackslash}p{0.094\textwidth}>{\centering\arraybackslash}p{0.095\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.106\textwidth}>{\centering\arraybackslash}p{0.129\textwidth}}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.26\textwidth}cccccc}
     \toprule
-    \textbf{实现方案配置} & \textbf{基准广义成本 / s} & \textbf{基准计划偏差 / s} & \textbf{静态2.0$\times$成本 / s} & \textbf{单次3$\times$脉冲成本 / s} & \textbf{短时5$\times$脉冲成本 / s} & \textbf{5$\times$脉冲时距不均衡度 / s} \\
+    \textbf{实现方案配置} & \makecell{\textbf{基准广义}\\\textbf{成本 / s}} & \makecell{\textbf{基准计划}\\\textbf{偏差 / s}} & \makecell{\textbf{静态2.0$\times$}\\\textbf{成本 / s}} & \makecell{\textbf{单次3$\times$}\\\textbf{脉冲 / s}} & \makecell{\textbf{短时5$\times$}\\\textbf{脉冲 / s}} & \makecell{\textbf{5$\times$时距}\\\textbf{不均衡 / s}} \\
     \midrule
     CS-BAPR（六线双分支工程主方案） & 2685.3$\pm$6.6 & 75.0$\pm$1.3 & 5915.3$\pm$6.9 & 4134.3$\pm$15.1 & 4373.7$\pm$19.0 & 286.7$\pm$0.8 \\
     去除SINDy导数项变体（单分支原型实现） & 2690.9$\pm$2.8 & 73.5$\pm$0.3 & 5931.0$\pm$4.9 & 4164.9$\pm$5.4 & 4425.1$\pm$5.3 & 286.1$\pm$0.1 \\
@@ -535,7 +535,7 @@
 
 结合表\ref{tab:4-5}与图\ref{fig:4-6}可见：相较于三种单分支原型变体（无均衡归零差分5$\times$脉冲成本4429.8$\pm$7.4 s、无SINDy符号约束为4425.1$\pm$5.3 s、无变点游程调制为4432.7$\pm$3.9 s），六线双分支工程主方案CS-BAPR在基准与高倍率冲击下均取得最低系统成本。在图\ref{fig:4-6}的诊断响应轨迹中，实际脉冲注入始于90 min（5400 s；评估诊断流程于5200 s / 86.7 min冻结冲击前平稳候车基线），随着站台候车人数跃升，派生的偏离度代理与映射保守调制代理$\beta_{\mathrm{eff}}(t)$分别同步升高与收紧（向更负方向变化），并在脉冲结束后逐渐向冲击前水平恢复；需再次注明该图为站台候车表征的派生响应代理，反映冲击强度的宏观可测变化而非控制器内部离散游程长度后验的直接记录值。
 
-二、CS-BAPR关键超参数配置扫描与计算开销分析。进一步围绕工程实现中的符号雅可比配置档位$\lambda_{\mathrm{jc}}\in\{0,0.002,0.015,0.05,0.20\}$、变点惩罚增益档位$c_{\mathrm{pen}}\in\{0,0.5,0.8,1.0,5.0\}$以及SINDy稀疏回归阈值$\tau_{\mathrm{sindy}}\in\{0.002,0.01,0.05\}$开展五种子完整工程配置扫描对照（在六线双分支工程实现中，若干对照组同步联动调整了折扣因子$\gamma_{c}/\gamma_{s}$、固定温度$\alpha_{c}/\alpha_{s}$、分支偏置与动作偏移，且雅可比微分分支仅在$\lambda_{\mathrm{jc}}>0.08$即$0.20$档位实际触发并内部乘以固定系数$0.015$）。按完整工程配置对照结果表明，$\lambda_{\mathrm{jc}}\in[0.002,0.05]$、$c_{\mathrm{pen}}\in[0.5,1.0]$与$\tau_{\mathrm{sindy}}=0.01$所在主配置组表现最为稳健，而激活强二阶微分分支的$\lambda_{\mathrm{jc}}=0.20$配置成本相对略高。
+二、CS-BAPR关键超参数配置扫描与计算开销分析。进一步围绕工程实现中的符号雅可比配置档位$\lambda_{\mathrm{jc}}\in\{0,0.002,0.015,0.05,0.20\}$、变点惩罚增益档位$c_{\mathrm{pen}}\in\{0,0.5,0.8,1.0,5.0\}$以及SINDy稀疏回归阈值$\tau_{\mathrm{sindy}}\in\{0.002,0.01,0.05\}$开展五种子完整工程配置扫描对照（在六线双分支工程实现中，若干对照组同步联动调整了折扣因子$\gamma_{c}/\gamma_{s}$、固定温度$\alpha_{c}/\alpha_{s}$、分支偏置与动作偏移，且雅可比微分分支仅在$\lambda_{\mathrm{jc}}>0.08$即$0.20$档位实际触发并内部乘以固定系数$0.015$）。按完整工程配置对照结果表明，$\lambda_{\mathrm{jc}}\in[0.002,0.05]$、$c_{\mathrm{pen}}\in[0.5,1.0]$与$\tau_{\mathrm{sindy}}=0.01$所在主配置组表现最为稳健，而激活强雅可比导数正则分支的$\lambda_{\mathrm{jc}}=0.20$配置成本相对略高。
 
 在算法计算复杂度与实际运行耗时方面：若执行式(4-10)完整BOCD游程长度更新，单次诊断时间复杂度为$O(L_{\max}W_{\mathrm{rec}})$（$L_{\max}=20,W_{\mathrm{rec}}=256$），开销极小；SINDy稀疏回归在强化学习训练开始前按12方向一次性离线拟合冻结，训练期不产生回归开销；单分支通用原型实现（含完整信念追踪器，如表\ref{tab:4-5}中无均衡归零差分与无变点游程调制）24回合实际训练耗时为81.0～93.4 min（无SINDy符号约束为71.7 min），而六线双分支工程主实现（常规/冲击双分支总参数16,084 / 100,368）采用轻量双窗口统计追踪及阈值门控策略（$\lambda_{\mathrm{jc}}>0.08$且每16步抽样触发雅可比微分），将24回合实际训练耗时控制在57.4$\pm$7.3 min（与BAPR的62.5$\pm$9.8 min、RE-SAC的56.6$\pm$3.4 min基本持平），在线部署阶段参数完全冻结，无需调用SINDy或价值网络，CPU单次驻站决策前向推理耗时稳定在0.51 ms以内（仅计神经网络推理，不含外部通信开销）。
 
@@ -593,7 +593,7 @@
 
 第一，非平稳多工况下的整体均值优势与跨平台部署表现。针对第4.1节提出的“新旧经验混杂下保守评价失配”与“高倍率冲击突破训练支撑集后动作外推失稳”两项核心问题，实验结果表明（表\ref{tab:4-2}、表\ref{tab:4-4}）：采用双分支门控工程方案（双窗口候车追踪＋常规/冲击双分支ELU＋固定温度）的CS-BAPR在全部七类简易仿真多线路工况与三类SUMO工况下均取得各工况最低的均值服务成本，BAPR在全部强化学习方法子集内位居次优（如前所述，静态3.0$\times$下单向车头时距规则8877.8 s低于BAPR的8880.8 s，且RMA/UP-OSI在若干脉冲场景中并未领先RE-SAC）。在冻结网络权重并配合跨平台部署适配接口（域分位特征对齐、仿射死区映射、工况上限切换与在线上下文更新）部署至高保真SUMO目标域后（表\ref{tab:4-4}），CS-BAPR完整部署方案在常规工况（2629.7$\pm$2.8 s，较默认源域SAC差值72.6 s、较RE-SAC差值21.5 s，串车率0.41\%低于源域SAC的0.63\%、高于RE-SAC的0.26\%）及1.5$\times$持续过载（3821.2$\pm$8.1 s）、3$\times$高峰脉冲冲击（3736.6$\pm$12.4 s，较RE-SAC差值118.1 s）下均取得各完整部署方案的最优均值表现（分离纯训练算法净增益须在统一部署接口与无工况上限切换条件下另行检验）。
 
-第二，机制变体对照、SINDy辨识特征与配置扫描区间。受控变体对比（表\ref{tab:4-5}）表明，以完整双分支工程主方案CS-BAPR（5$\times$脉冲4373.7 s）为参照，三类单分支通用原型变体（无SINDy符号约束、无均衡归零差分、无变点游程调制）的成本差分别为51.4 s、56.1 s与59.0 s（即高出51.4～59.0 s，反映结构与超参数方案的综合系统效应）；12个运行方向独立稀疏辨识的11维SINDy系统平均稀疏度达45.2\%，标量短期代理代价方程保留72～78 / 78项（对平滑塑形代理目标$-r_{\mathrm{step}}$的验证集$R^{2}$介于0.753～0.915，表\ref{tab:4-3}）；多档位工程配置扫描（部分档位同步联动了折扣因子、熵温度等协同参数与门控阈值，按完整工程配置对照解读）显示$c_{\mathrm{pen}}\in[0.5,1.0]$与$\tau_{\mathrm{sindy}}=0.01$所在主配置组表现稳健，而$\lambda_{\mathrm{jc}}=0.20$越过0.08触发阈值激活强二阶微分（内部固定系数0.015）后成本略升。
+第二，机制变体对照、SINDy辨识特征与配置扫描区间。受控变体对比（表\ref{tab:4-5}）表明，以完整双分支工程主方案CS-BAPR（5$\times$脉冲4373.7 s）为参照，三类单分支通用原型变体（无SINDy符号约束、无均衡归零差分、无变点游程调制）的成本差分别为51.4 s、56.1 s与59.0 s（即高出51.4～59.0 s，反映结构与超参数方案的综合系统效应）；12个运行方向独立稀疏辨识的11维SINDy系统平均稀疏度达45.2\%，标量短期代理代价方程保留72～78 / 78项（对平滑塑形代理目标$-r_{\mathrm{step}}$的验证集$R^{2}$介于0.753～0.915，表\ref{tab:4-3}）；多档位工程配置扫描（部分档位同步联动了折扣因子、熵温度等协同参数与门控阈值，按完整工程配置对照解读）显示$c_{\mathrm{pen}}\in[0.5,1.0]$与$\tau_{\mathrm{sindy}}=0.01$所在主配置组表现稳健，而$\lambda_{\mathrm{jc}}=0.20$越过0.08触发阈值激活强雅可比导数正则分支（内部固定系数0.015）后成本略升。
 
 第三，固定排班观测期内运力饱和边界与源域微观建模偏置局限。一方面，有限时长5倍需求脉冲受控实验（表\ref{tab:4-6}，n=2种子、300 min观测窗口）揭示了固定时刻表下在途驻站控制的物理供给边界：对第60～90分钟的30分钟5倍需求脉冲，至第300分钟观测终点（即脉冲结束后210分钟），三种方法相对无脉冲基线的全网超额滞留候车人数均仍维持在约3.51万人，对应13.52～13.53万人·h超额候车时间，说明当突发客流远超既有班次额定运力时，有界驻站只能优化车距均衡性而无法替代发车加密扩容；另一方面，本章训练全程仅依赖源域简易仿真，尚未利用目标域（SUMO）积累的历史运行日志，简易仿真在基础停站耗时与信号排队尾部上的微观建模偏置仍限制了策略在SUMO目标域中的性能上限，由此引出第5章融合目标域固定离线数据的跨保真混合强化学习方法。
 

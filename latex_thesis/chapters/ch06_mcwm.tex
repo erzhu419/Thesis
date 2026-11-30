@@ -67,7 +67,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \textbf{模块名称} & \textbf{输入变量} & \textbf{输出变量} & \textbf{训练数据与损失目标} & \textbf{在训练与部署中的核心职责} \\
   \midrule
   \endfirsthead
-  \multicolumn{5}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~MC-WM公交控制架构中各神经网络模块的职责分工（续）\par} \\
+  \multicolumn{5}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad MC-WM公交控制架构中各神经网络模块的职责分工（续）\par} \\
   \toprule
   \textbf{模块名称} & \textbf{输入变量} & \textbf{输出变量} & \textbf{训练数据与损失目标} & \textbf{在训练与部署中的核心职责} \\
   \midrule
@@ -93,7 +93,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \hat{y}_{\mathrm{res}}(x)=\hat{\Delta}(x)+(\sigma(g_{c}) m_{c}+\sigma(g_{d}) (1-m_{c}))\odot\hat{y}_{\mathrm{sim}}(x),\hat{y}_{\mathrm{dir}}(x)=\hat{f}_{\mathrm{dir}}(x)
 \end{equation}
 
-式中，$\hat{\Delta}(x)$为利用目标域离线数据学习的残差修正网络，$\sigma(g_{c}),\sigma(g_{d})\in(0,1)$分别为针对连续状态—成本输出掩码$m_{c}$与离散分类对数几率掩码$1-m_{c}$独立学习的sigmoid门控系数（对冻结源域预测$\hat{y}_{\mathrm{sim}}(x)$先做门控调制再叠加残差增量），$\hat{f}_{\mathrm{dir}}(x)$为不读取冻结源域预测输出、直接拟合目标域数据的预测网络（两类候选模型族仍共享相同的状态-动作标准化尺度与近期策略访问密度重加权流程）。在一步模型展开中，为将六分支异质预测输出组装为供动作价值网络查询的合法229维后继状态$\hat{s}'$，解码器依次执行四项物理合法性约束：（1）对反归一化后的事件间隔$\Delta\hat{t}$施加下限$1\text{ s}$及剩余运营时域上限$(1-s_{0})T_{\mathrm{hor}}-1$截断，相应推进全局时钟$s_{0}'=s_{0}+\Delta\hat{t}/T_{\mathrm{hor}}$并按$[0,1.25]$截断更新全网候车与车内人数，同时输出预测负成本奖励$\hat{r}$；（2）按多项分布采样下一车组规模$\hat{K}'\in\{1,\ldots,16\}$与各槽线路方向$\hat{l}_{j}$，在站点分类对数几率中将超出该线路最大站序$S_{\max}(\hat{l}_{j})$的非法站位掩码置为$-\infty$后再采样合法站序$\hat{k}_{j}$，并置有效槽位掩码$m_{j}'=\mathbb{I}\{j<\hat{K}'\}$、车组规模项$\hat{K}'/16$及组内次序初值$0$；（3）将各槽8维连续特征反归一化后裁剪至物理容许界，按伯努利分布采样前/后邻车存在标记，并将无邻车槽位的对应车头时距特征重置为归一化默认值$1.0$；（4）将空槽位（$j\ge\hat{K}'$）的前13维特征清零，并将全部16个车槽的第14维先决策动作槽初始化为$-1.0$。
+式中，$\hat{\Delta}(x)$为利用目标域离线数据学习的残差修正网络，$\sigma(g_{c}),\sigma(g_{d})\in(0,1)$分别为针对连续状态—成本输出掩码$m_{c}$与离散分类对数几率掩码$1-m_{c}$独立学习的sigmoid门控系数（对冻结源域预测$\hat{y}_{\mathrm{sim}}(x)$先做门控调制再叠加残差增量），$\hat{f}_{\mathrm{dir}}(x)$为不读取冻结源域预测输出、直接拟合目标域数据的预测网络（两类候选模型族仍共享相同的状态-动作标准化尺度与近期策略访问密度重加权流程）。在一步模型展开中，为将六分支异质预测输出组装为供动作价值网络查询的合法229维后继状态$\hat{s}'$，解码器依次执行四项物理合法性约束：（1）对反归一化后的事件间隔$\Delta\hat{t}$施加下限$1\text{ s}$及剩余运营时域上限$(1-s_{0})T_{\mathrm{hor}}-1$截断，相应推进全局时钟$s_{0}'=s_{0}+\Delta\hat{t}/T_{\mathrm{hor}}$并按$[0,1.25]$截断更新全网候车与车内人数，同时输出预测负成本奖励$\hat{r}$；（2）按多项分布采样下一车组规模$\hat{K}'\in\{1,\ldots,16\}$与各槽线路方向$\hat{l}_{j}$，在站点分类对数几率中将超出该线路最大站序$S_{\max}(\hat{l}_{j})$的非法站位掩码置为$-\infty$后再采样合法站序$\hat{k}_{j}$，并置有效槽位掩码$m_{j}'=\mathbb{I}\{j<\hat{K}'\}$、车组规模项$\hat{K}'/16$及组内次序初值$0$；（3）将各槽8维连续特征反归一化后裁剪至物理容许界，按伯努利分布采样前/后邻车存在标记，并将无邻车槽位的对应车头时距特征重置为归一化默认值$1.0$；（4）将空槽位（$j\ge\hat{K}'$）的前13维特征（即表\ref{tab:5-2}特征0～12）清零，并将全部16个车槽的第14维先决策动作槽（即特征13）初始化为$-1.0$。
 
 由于世界模型在不同状态-动作区域的预测精度存在差异，不能令所有模型生成样本以等权重参与动作价值更新。为此，构建由局部预测可靠性评分与对数置信度贝尔曼递推组成的置信评价机制。对于目标数据集中的第$i$条转移数据，记所选世界模型在该样本输入上的综合预测误差为$e_{i}$（公交任务按式(6-2)计算六类综合误差），动态维护的误差尺度参数为$\tau_{e}>0$，则该样本的局部预测可靠性评分$c_{i}\in(0,1]$定义为：
 
@@ -179,7 +179,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
 
 单次拟合不刷新方案：在完成50,000步IQL离线预训练及前5,000个源域预热事件后，于第5,000个源域事件节点一次性完成源域世界模型与双族目标候选模型的无权初始拟合（每成员800次更新）及独立校准集路由选择，此后的第5,000至25,000个源域事件续训期间世界模型参数全程保持冻结、不再随策略演进重拟合；每次动作价值网络更新同样直接使用式(6-8)的逐批组合损失（$0.75\mathcal{L}_{\mathrm{env}}+0.25\mathcal{L}_{\mathrm{mod}}$），与分阶段刷新方案保持一致的梯度更新频次。
 
-分阶段拟合与加权刷新方案（主方案）：首先在采集满5,000个名义源域决策事件时拟合冻结源域世界模型$f_{\mathrm{sim}}$，并在未施加近期策略权重的$\mathcal{D}_{\mathrm{fit}},\mathcal{D}_{\mathrm{es}}$上对门控残差与直接目标两族各执行1次初始拟合（每成员800次更新）与首次校准选族，随后保存该首轮已拟合模型族阶段权重；此后再于10,000、15,000与20,000三个加权刷新节点上，依据标准化状态-动作空间内近期源域策略访问参考样本的kNN密度权重（线性归一化至$[0.1,1.0]$并施加下限截断$0.55$，使样本权重位于$[0.55,1.00]$），分别对$\mathcal{D}_{\mathrm{fit}},\mathcal{D}_{\mathrm{es}},\mathcal{I}_{\mathrm{cal}}$加权，将两类候选族重置至第5,000步保存的首轮已拟合权重后并行执行3次加权重拟合（每成员250次更新）与校准集路由刷新（故5个随机种子合计对应$5\times(1\text{初选}+3\text{刷新})=20$次路由决策）；同时归一化置信网络$Q_{\xi}^{\Delta}$在主训练循环中每4次优化步更新1次，每次常规价值更新直接使用式(6-8)的组合损失（主配置$0.75\mathcal{L}_{\mathrm{env}}+0.25\mathcal{L}_{\mathrm{mod}}$）。主验证全程仅使用简易仿真在线交互与目标域固定离线数据，不追加任何目标域（SUMO）在线交互。
+分阶段拟合与加权刷新方案（主方案）：首先在采集满5,000个名义源域决策事件时拟合冻结源域世界模型$f_{\mathrm{sim}}$，并在未施加近期策略权重的$\mathcal{D}_{\mathrm{fit}},\mathcal{D}_{\mathrm{es}}$上对门控残差与直接目标两族各执行1次初始拟合（每成员800次更新）与首次校准选族，随后保存该首轮已拟合模型族阶段权重。此后再于10,000、15,000与20,000三个加权刷新节点上，依据标准化状态-动作空间内近期源域策略访问参考样本的kNN密度计算样本权重（先线性归一化至$[0.1,1.0]$，再施加下限截断$0.55$，使样本权重位于$[0.55,1.00]$），并分别对$\mathcal{D}_{\mathrm{fit}},\mathcal{D}_{\mathrm{es}},\mathcal{I}_{\mathrm{cal}}$加权；随后将两类候选族重置至第5,000步保存的首轮已拟合权重，并行执行3次加权重拟合（每成员250次更新）与校准集路由刷新（故5个随机种子合计对应$5\times(1\text{初选}+3\text{刷新})=20$次路由决策）。在主训练循环中，归一化置信网络$Q_{\xi}^{\Delta}$每4次优化步更新1次，每次常规价值更新直接使用式(6-8)的组合损失（主配置$0.75\mathcal{L}_{\mathrm{env}}+0.25\mathcal{L}_{\mathrm{mod}}$）。主验证全程仅使用简易仿真在线交互与目标域固定离线数据，不追加任何目标域（SUMO）在线交互。
 
 在生成一步虚拟转移数据时，选定的公交混合事件世界模型从目标域历史拟合集$\mathcal{D}_{\mathrm{fit}}$抽取起始状态$s_{i}$（限定在运营时域前75\%阶段，即$t_{i}/T_{\mathrm{hor}}<0.75$，运营末段25\%完全由真实目标离线数据与源交互数据支撑），并采用与第5.3.4节一致的当前门控混合策略确定性输出计算动作$a_{i}=\pi_{\theta}^{\mathrm{det}}(s_{i})$（$p_{\mathrm{hold}}<0.5\Rightarrow-1$，否则$2\sigma(\mu)-1$）作为一步展开输入，对跨物理时刻的转移预测下一决策车组的6类输出并组装为虚拟后继状态$\hat{s}_{i}'$、预测间隔$\Delta\hat{t}_{i}$与预测成本奖励$\hat{r}_{i}$；式(6-8)模型价值损失项中的阈值1 Huber损失函数$l_{H}(e_{H})$定义为：
 
@@ -253,7 +253,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \textbf{实验批次与所在小节} & \textbf{训练种子} & \textbf{IQL离线预训练} & \textbf{源域交互预算} & \textbf{世界模型与对比范围} & \textbf{简易仿真偏差梯度设置} & \textbf{SUMO评测回合数（去重）} \\
   \midrule
   \endfirsthead
-  \multicolumn{7}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~第6章跨保真世界模型实验协议、偏差梯度与SUMO规模（续）\par} \\
+  \multicolumn{7}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 第6章跨保真世界模型实验协议、偏差梯度与SUMO规模（续）\par} \\
   \toprule
   \textbf{实验批次与所在小节} & \textbf{训练种子} & \textbf{IQL离线预训练} & \textbf{源域交互预算} & \textbf{世界模型与对比范围} & \textbf{简易仿真偏差梯度设置} & \textbf{SUMO评测回合数（去重）} \\
   \midrule
@@ -280,7 +280,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \textbf{参数模块} & \textbf{超参数名称} & \textbf{数学符号} & \textbf{参数取值与说明} \\
   \midrule
   \endfirsthead
-  \multicolumn{4}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~第6章MC-WM跨保真世界模型与策略协同训练超参数设置（续）\par} \\
+  \multicolumn{4}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 第6章MC-WM跨保真世界模型与策略协同训练超参数设置（续）\par} \\
   \toprule
   \textbf{参数模块} & \textbf{超参数名称} & \textbf{数学符号} & \textbf{参数取值与说明} \\
   \midrule
@@ -319,7 +319,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \textbf{控制范式与算法名称} & \makecell{\textbf{标定 (0\%)}\\\textbf{/ s}} & \makecell{\textbf{联合20\%}\\\textbf{/ s}} & \makecell{\textbf{联合50\%}\\\textbf{/ s}} & \makecell{\textbf{联合75\%}\\\textbf{/ s}} & \makecell{\textbf{75\%较H2O+}\\\textbf{净省 / s}} \\
   \midrule
   \endfirsthead
-  \multicolumn{6}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~不同联合偏差下各控制方法的人均广义时间成本对比（10测试场景$\times$5训练种子）（续）\par} \\
+  \multicolumn{6}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 不同联合偏差下各控制方法的人均广义时间成本对比（10测试场景$\times$5训练种子）（续）\par} \\
   \toprule
   \textbf{控制范式与算法名称} & \makecell{\textbf{标定 (0\%)}\\\textbf{/ s}} & \makecell{\textbf{联合20\%}\\\textbf{/ s}} & \makecell{\textbf{联合50\%}\\\textbf{/ s}} & \makecell{\textbf{联合75\%}\\\textbf{/ s}} & \makecell{\textbf{75\%较H2O+}\\\textbf{净省 / s}} \\
   \midrule
@@ -433,7 +433,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \makecell{\textbf{联合}\\\textbf{偏差}} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{MC-WM}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{H2O+}\\\textbf{保持率}} & \makecell{\textbf{MC-WM}\\\textbf{保持率}} & \makecell{\textbf{较源SAC}\\\textbf{净省 / s}} \\
   \midrule
   \endfirsthead
-  \multicolumn{9}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~简易仿真四因素联合偏离0\%～75\%全梯度下MC-WM与源域SAC、纯离线IQL及公交H2O+保持率对比（5种子）（续）\par} \\
+  \multicolumn{9}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 简易仿真四因素联合偏离0\%～75\%全梯度下MC-WM与源域SAC、纯离线IQL及公交H2O+保持率对比（5种子）（续）\par} \\
   \toprule
   \makecell{\textbf{联合}\\\textbf{偏差}} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{MC-WM}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{H2O+}\\\textbf{保持率}} & \makecell{\textbf{MC-WM}\\\textbf{保持率}} & \makecell{\textbf{较源SAC}\\\textbf{净省 / s}} \\
   \midrule
@@ -539,7 +539,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig6-6.png}
-  \caption{不同离线样本预算下的模型族选择比例曲线及四档偏差消融净收益}\label{fig:6-6}
+  \caption{不同离线样本预算下的模型族选择比例曲线及四档偏差消融净收益（注：图(b)中四项变体均采用与公交H2O+一致的15k步策略单端学习率日程，完整MC-WM同步启用分阶段刷新与11.5k步双端衰减，详见表\ref{tab:6-10}注）}\label{fig:6-6}
 \end{figure}
 
 \begin{table}[htbp]
@@ -602,7 +602,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig6-9.png}
-  \caption{75\%联合失配高负荷工况（S15）下SUMO中102路下行微观车辆时空轨迹（Marey图）与沿线逐站候车队列演化对比}\label{fig:6-9}
+  \caption{75\%联合失配高负荷工况（S15）下SUMO中102路下行微观车辆时空轨迹（Marey图）与沿线逐站候车队列演化对比（注：图(d)中75\%源域SAC曲线同图\ref{fig:6-3}与图\ref{fig:6-5}，仅作原实验记录参考）}\label{fig:6-9}
 \end{figure}
 
 \begin{table}[htbp]

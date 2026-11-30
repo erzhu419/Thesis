@@ -106,7 +106,7 @@
   \textbf{特征类别与序号} & \textbf{状态特征名称} & \textbf{物理形成方式与无量纲表征含义} \\
   \midrule
   \endfirsthead
-  \multicolumn{3}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~跨保真公交控制中同时到站车组状态的局部特征与全局量定义（续）\par} \\
+  \multicolumn{3}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 跨保真公交控制中同时到站车组状态的局部特征与全局量定义（续）\par} \\
   \toprule
   \textbf{特征类别与序号} & \textbf{状态特征名称} & \textbf{物理形成方式与无量纲表征含义} \\
   \midrule
@@ -168,7 +168,9 @@
 
 \subsection{跨保真混合训练的策略与价值模型}
 
-本章公交H2O+控制器将共享门控混合策略网络$\pi_{\theta}(a|s)$、双动作价值网络$Q_{\phi_{1}}(s,a)$与$Q_{\phi_{2}}(s,a)$（$K=2$，及其按软更新速率$0.005$更新的目标价值网络$Q_{\phi_{1}'},Q_{\phi_{2}'}$）以及状态价值网络$V_{\nu}(s)$独立建模。不同于单车纵向状态下的大集成配置，并发车组模型面向高维多车联合特征且隐藏层宽度扩展至256单元；同时，由全量目标域离线库预训练并在续训期持续在离线批上维护的状态价值网络$V_{\nu}(s)$直接提供了稳健的目标域样本内价值锚定，因此采用双动作价值网络取较小值并与$V_{\nu}(s)$凸组合，即可在控制计算开销的同时抑制分布外动作价值高估。为提取全网同刻并发车组状态（表\ref{tab:5-2}，原始规范状态向量为229维：5维全局前缀＋16槽$\times$ 14维紧凑槽位标量；输入编码器前将单槽线路标识展开为12维独热编码并附加相对槽位位置及顺序已/待决策标记，构成16$\times$27维结构化车槽张量，展开总维度437维）的结构特征，策略网络、双动作价值网络与状态价值网络各自配备一套参数独立的结构化五分支掩码池化车组编码器：先利用参数共享的两层车槽全连接网络$\phi_{\mathrm{slot}}$（$27\to128\to128$，均采用LayerNorm与SiLU激活）独立编码各待决策车辆槽位特征，随后并行提取五分支掩码池化特征（合计$5\times128=640$维）——① 当前受控本车槽位嵌入（128维）、② 有效待决策车槽掩码均值池化（128维）、③ 有效待决策车槽掩码逐维最大池化（128维）、④ 本车组内已完成决策车槽掩码均值池化（128维）、⑤ 本车组内尚未决策车槽掩码均值池化（128维）；需要准确界定其对称性质与边界规则：上述非本车池化分支对固定车槽特征向量的排列顺序保持不变，但由于原始车槽输入显式包含相对槽位位置特征，且已决策／待决策类别划分依赖组内顺序决策次序，因此任意重排原始车槽或改变决策顺序不要求产生完全恒等的网络输出；实现中严格校验同刻并发车组规模满足$1\le m_{\mathrm{grp}}\le16$（全部240回合离线库与评测轨迹中均未超过16），且当某掩码池化集合为空（如组内首车决策时的已决策集合或末车决策时的待决策集合）时，掩码均值池化以$\max(\sum m_{j},1)$作分母返回零向量$\mathbf{0}$，掩码最大池化亦显式返回零向量$\mathbf{0}$。将五组聚合向量与5维系统全局前缀拼接为$5+640=645$维表征向量$z_{t}$，再经两层256单元全连接融合主干（$645\to256\to256$，LayerNorm与SiLU激活）输出256维车组隐表征。在策略输出端，为契合公交驻站中“零驻站离散质量＋正驻站连续调节”的半连续动作结构，采用门控混合驻站策略头（具体三元分布参数、对数几率正态连续分支及确定性提案规则见下文）。单次并发车组前向推理的时间复杂度为$O(N_{\max}d_{\mathrm{slot}}^{2}+d_{h}^{2})$（$N_{\max}=16,d_{\mathrm{slot}}=128,d_{h}=256$），可于0.5 ms内完成实时决策。
+本章公交H2O+控制器将共享门控混合策略网络$\pi_{\theta}(a|s)$、双动作价值网络$Q_{\phi_{1}}(s,a)$与$Q_{\phi_{2}}(s,a)$（$K=2$，及其按软更新速率$0.005$更新的目标价值网络$Q_{\phi_{1}'},Q_{\phi_{2}'}$）以及状态价值网络$V_{\nu}(s)$独立建模。不同于单车纵向状态下的大集成配置，并发车组模型面向高维多车联合特征且隐藏层宽度扩展至256单元；同时，由全量目标域离线库预训练并在续训期持续在离线批上维护的状态价值网络$V_{\nu}(s)$直接提供了稳健的目标域样本内价值锚定，因此采用双动作价值网络取较小值并与$V_{\nu}(s)$凸组合，即可在控制计算开销的同时抑制分布外动作价值高估。
+
+在状态表征方面，全网同刻并发车组原始规范状态向量为229维（5维全局前缀＋16槽$\times$14维紧凑槽位标量，见表\ref{tab:5-2}）；输入编码器前将单槽线路标识展开为12维独热编码并附加相对槽位位置及顺序已／待决策标记，构成16$\times$27维结构化车槽张量（展开总维度437维）。策略网络、双动作价值网络与状态价值网络各自配备一套参数独立的结构化五分支掩码池化车组编码器：先利用参数共享的两层车槽全连接网络$\phi_{\mathrm{slot}}$（$27\to128\to128$，均采用LayerNorm与SiLU激活）独立编码各待决策车辆槽位特征，随后并行提取五分支掩码池化特征（合计$5\times128=640$维）：① 当前受控本车槽位嵌入（128维）、② 有效待决策车槽掩码均值池化（128维）、③ 有效待决策车槽掩码逐维最大池化（128维）、④ 本车组内已完成决策车槽掩码均值池化（128维）与⑤ 本车组内尚未决策车槽掩码均值池化（128维）。需要指出其对称性质与边界规则：上述非本车池化分支对固定车槽特征向量的排列顺序保持不变，但由于原始车槽输入显式包含相对槽位位置特征，且已决策／待决策类别划分依赖组内顺序决策次序，因此任意重排原始车槽或改变决策顺序不要求产生完全恒等的网络输出。代码实现严格校验同刻并发车组规模满足$1\le m_{\mathrm{grp}}\le16$（全部240回合离线库与评测轨迹中均未超过16）；当某掩码池化集合为空（如组内首车决策时的已决策集合或末车决策时的待决策集合）时，掩码均值池化以$\max(\sum m_{j},1)$作分母返回零向量$\mathbf{0}$，掩码最大池化亦显式返回零向量$\mathbf{0}$。最后，将五组聚合向量与5维系统全局前缀拼接为$5+640=645$维表征向量$z_{t}$，经两层256单元全连接融合主干（$645\to256\to256$，LayerNorm与SiLU激活）输出256维车组隐表征。单次并发车组前向推理的时间复杂度为$O(N_{\max}d_{\mathrm{slot}}^{2}+d_{h}^{2})$（$N_{\max}=16,d_{\mathrm{slot}}=128,d_{h}=256$），可于0.5 ms内完成实时决策。
 
 在有限运营时域$[0,T_{\mathrm{hor}}]$、无折扣环境回报设定下（非终止事件延续因子$\Gamma_{i}=1-d_{i}=1$，终止时$\Gamma_{i}=0$），纯环境奖励对应的动作价值$Q^{\pi}(s_{i},a_{i})$与状态价值$V^{\pi}(s_{i})$表示从当前系统事件$i$起直至运营日结束的期望剩余累计负成本：
 
@@ -177,7 +179,7 @@
   Q^{\pi}(s_{i},a_{i})=\mathbb{E}_{\pi}\left[\sum_{j\ge i} r_{j} \mid s_{i},a_{i} \right],\quad V^{\pi}(s)=\mathbb{E}_{a\sim\pi(\cdot\mid s)}[Q^{\pi}(s,a)]
 \end{equation}
 
-在策略训练与冻结网络实现中，针对公交驻站“零驻站离散质量＋正驻站连续调节”的半连续动作结构，策略网络采用门控混合驻站策略头输出三元分布参数：正驻站门控对数几率$g_{\theta}(s)$（给出正驻站概率$p_{\mathrm{hold}}(s)=\sigma(g_{\theta}(s))$与零驻站点质量概率$1-p_{\mathrm{hold}}(s)$，对应归一化原子$a_{\mathrm{zero}}=-1$），以及正驻站分支的高斯潜变量均值$\mu_{\theta}(s)$与对数标准差$\log\sigma_{\theta}(s)\in[-5,2]$（高斯潜变量$z\sim\mathcal{N}(\mu_{\theta}(s),\sigma_{\theta}^{2}(s))$经$2\sigma(z)-1\in(-1,1)$映射为开区间$(0,60)$ s内的有界连续对数几率正态密度，零驻站由离散原子$1-p_{\mathrm{hold}}(s)$承载，计算离线样本对数似然时在$\mathrm{logit}$变换前将$(a+1)/2$按$\epsilon_{\mathrm{clip}}=\tfrac{1}{2}\varepsilon_{\mathrm{fp32}}\approx5.96\times10^{-8}$作内缩截断以保证对数密度有限）。评价与部署期采用确定性提案：$p_{\mathrm{hold}}(s)<0.5$时置$\tilde{a}=-1$（0 s不驻站），否则按$\tilde{a}=2\sigma(\mu_{\theta}(s))-1$输出并经线性映射$a_{\mathrm{raw}}=30(\tilde{a}+1)$与第5.3.4节物理约束映射$F$下发。结合双目标动作价值网络较小值$\hat{Q}_{\min}(s,a)=\min_{k\in\{1,2\}}\hat{Q}_{\phi_{k}'}(s,a)$与混合基准测度下的动作对数似然，当前策略在后继状态$s'$上的柔性状态价值$V_{\mathrm{soft}}(s')$在概念上可统一写作柔性期望形式（实现中显式按门控概率$(1-p_{\mathrm{hold}}(s'))$与$p_{\mathrm{hold}}(s')$对零点原子分支和正动作重参数化分支加权求和）：
+在策略输出端，针对公交驻站“零驻站离散质量＋正驻站连续调节”的半连续动作结构，策略网络采用门控混合驻站策略头输出三元分布参数：其一为正驻站门控对数几率$g_{\theta}(s)$，用于给出正驻站概率$p_{\mathrm{hold}}(s)=\sigma(g_{\theta}(s))$与零驻站点质量概率$1-p_{\mathrm{hold}}(s)$（对应归一化原子$a_{\mathrm{zero}}=-1$）；其二为正驻站分支的高斯潜变量均值$\mu_{\theta}(s)$与对数标准差$\log\sigma_{\theta}(s)\in[-5,2]$，其中高斯潜变量$z\sim\mathcal{N}(\mu_{\theta}(s),\sigma_{\theta}^{2}(s))$经$2\sigma(z)-1\in(-1,1)$映射为开区间$(0,60)$ s内的有界连续对数几率正态密度。在计算离线样本对数似然时，零驻站由离散原子$1-p_{\mathrm{hold}}(s)$承载，正驻站分支在$\mathrm{logit}$变换前将$(a+1)/2$按$\epsilon_{\mathrm{clip}}=\tfrac{1}{2}\varepsilon_{\mathrm{fp32}}\approx5.96\times10^{-8}$作内缩截断，以保证对数密度有限。评价与部署期采用确定性提案：当$p_{\mathrm{hold}}(s)<0.5$时置$\tilde{a}=-1$（0 s不驻站），否则按$\tilde{a}=2\sigma(\mu_{\theta}(s))-1$输出并经线性映射$a_{\mathrm{raw}}=30(\tilde{a}+1)$与第5.3.4节物理约束映射$F$下发。结合双目标动作价值网络较小值$\hat{Q}_{\min}(s,a)=\min_{k\in\{1,2\}}\hat{Q}_{\phi_{k}'}(s,a)$与混合基准测度下的动作对数似然，当前策略在后继状态$s'$上的柔性状态价值$V_{\mathrm{soft}}(s')$在概念上可统一写作柔性期望形式（实现中显式按门控概率$(1-p_{\mathrm{hold}}(s'))$与$p_{\mathrm{hold}}(s')$对零点原子分支和正动作重参数化分支加权求和）：
 
 \begin{equation}
   \label{eq:5-9}
@@ -421,7 +423,7 @@
   \textbf{参数模块} & \textbf{超参数名称} & \textbf{数学符号} & \textbf{参数取值与说明} \\
   \midrule
   \endfirsthead
-  \multicolumn{4}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~第5章公交H2O+跨保真控制器网络结构与训练超参数设置（续）\par} \\
+  \multicolumn{4}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 第5章公交H2O+跨保真控制器网络结构与训练超参数设置（续）\par} \\
   \toprule
   \textbf{参数模块} & \textbf{超参数名称} & \textbf{数学符号} & \textbf{参数取值与说明} \\
   \midrule
@@ -462,7 +464,7 @@
   \textbf{方法类别与控制策略} & \makecell{\textbf{累计控制回报}\\\textbf{($\times$10\textsuperscript{3})}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{平均总旅行}\\\textbf{时间 / s}} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{计划时距}\\\textbf{偏差 / s}} & \makecell{\textbf{站均驻站}\\\textbf{/ s}} \\
   \midrule
   \endfirsthead
-  \multicolumn{8}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~18,000 s先导协议下纯离线学习与追加SUMO目标域在线交互的学习方法的控制回报及时间指标对比（续）\par} \\
+  \multicolumn{8}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 18,000 s先导协议下纯离线学习与追加SUMO目标域在线交互的学习方法的控制回报及时间指标对比（续）\par} \\
   \toprule
   \textbf{方法类别与控制策略} & \makecell{\textbf{累计控制回报}\\\textbf{($\times$10\textsuperscript{3})}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{平均总旅行}\\\textbf{时间 / s}} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{计划时距}\\\textbf{偏差 / s}} & \makecell{\textbf{站均驻站}\\\textbf{/ s}} \\
   \midrule
@@ -607,7 +609,7 @@
   \textbf{消融模型与数据配置} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{串车率}\\\textbf{/ \%}} & \makecell{\textbf{相对完整}\\\textbf{成本差 / s}} \\
   \midrule
   \endfirsthead
-  \multicolumn{6}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~公交H2O+核心模块在10组SUMO场景下的五次独立训练消融对比（续）\par} \\
+  \multicolumn{6}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 公交H2O+核心模块在10组SUMO场景下的五次独立训练消融对比（续）\par} \\
   \toprule
   \textbf{消融模型与数据配置} & \makecell{\textbf{人均广义}\\\textbf{成本 / s}} & \makecell{\textbf{平均候车}\\\textbf{/ s}} & \makecell{\textbf{平均乘车}\\\textbf{/ s}} & \makecell{\textbf{串车率}\\\textbf{/ \%}} & \makecell{\textbf{相对完整}\\\textbf{成本差 / s}} \\
   \midrule

@@ -338,7 +338,7 @@
 
 证明要点：对任意两个有界动作价值函数$Q_{1},Q_{2}$，在固定策略密度$\pi_{\theta}$与温度$\alpha$下，两次备份中的策略熵项$\alpha\log\pi_{\theta}$与全部冻结惩罚项完全相同而在相减时精确抵消；由式(4-25)柔性价值期望的非扩张性可知，对任意状态$s'$有$|V_{Q_{1}}(s')-V_{Q_{2}}(s')|\le\|Q_{1}-Q_{2}\|_{\infty}$；进而对每个模式$z$应用转移核$P_{z}$的概率归一性可得$\|\mathcal{T}_{z}Q_{1}-\mathcal{T}_{z}Q_{2}\|_{\infty}\le\gamma\|Q_{1}-Q_{2}\|_{\infty}$；最后由非负归一化信念权重$\sum_{z\in\mathcal{Z}} \rho(z)=1$的凸组合保界性质，立得$\|\mathcal{T}_{\rho}Q_{1}-\mathcal{T}_{\rho}Q_{2}\|_{\infty}\le\sum_{z\in\mathcal{Z}} \rho(z)\|\mathcal{T}_{z}Q_{1}-\mathcal{T}_{z}Q_{2}\|_{\infty}\le\gamma\|Q_{1}-Q_{2}\|_{\infty}$（完整证明见附录B定理B.1）$\blacksquare$。
 
-推论4.1（贝叶斯信念更新保持压缩映射性质）：对于任意非负且分母为正的观测似然函数$L(z)$，经式(4-5)贝叶斯归一化更新后的后验信念$\rho^{+}(z)=\allowbreak\rho(z)L(z)/\allowbreak\sum_{z'\in\mathcal{Z}}\rho(z')L(z')$仍然严格满足非负性与概率归一性$\sum_{z\in\mathcal{Z}}\rho^{+}(z)=1$，故在单步固定模式权重与惩罚的条件下，由更新后信念定义的算子$\mathcal{T}_{\rho^{+}}$同样保持上确界范数下的$\gamma$-压缩映射性质。与此同时，附录B定理B.2通过构造距离扩张反例表明：若模式信念权重直接随当前在训价值函数$Q$耦合反馈（有效距离因子变为$\gamma+\lambda_{\mathrm{fb}}\Delta R\ge1$），则可破坏算子的压缩映射性质。该反例亦为式(4-16)在构造价值目标时采用停止梯度算子$\mathrm{sg}({\bar{\mathcal{L}}}_{\mathrm{JC}}')$与单步冻结权重提供了直接理论动机。
+推论4.1（贝叶斯信念更新保持压缩映射性质）：对于任意非负且分母为正的观测似然函数$L(z)$，经式(4-5)贝叶斯归一化更新后的后验信念$\rho^{+}(z)$ $=$ $\rho(z)L(z)/\sum_{z'\in\mathcal{Z}}\rho(z')L(z')$仍然严格满足非负性与概率归一性$\sum_{z\in\mathcal{Z}}\rho^{+}(z)=1$，故在单步固定模式权重与惩罚的条件下，由更新后信念定义的算子$\mathcal{T}_{\rho^{+}}$同样保持上确界范数下的$\gamma$-压缩映射性质。与此同时，附录B定理B.2通过构造距离扩张反例表明：若模式信念权重直接随当前在训价值函数$Q$耦合反馈（有效距离因子变为$\gamma+\lambda_{\mathrm{fb}}\Delta R\ge1$），则可破坏算子的压缩映射性质。该反例亦为式(4-16)在构造价值目标时采用停止梯度算子$\mathrm{sg}({\bar{\mathcal{L}}}_{\mathrm{JC}}')$与单步冻结权重提供了直接理论动机。
 
 \section{仿真实验与结果分析}
 
@@ -346,7 +346,7 @@
 
 \subsection{实验设置}
 
-本章多线路实验依托长沙市6条双向骨干线路共线走廊仿真平台（12个运营方向、389个计划班次、353个分方向物理站点及75个多线共用走廊站，拓扑结构与基础参数见第2.6～2.7节及表\ref{tab:2-3}）。为厘清“理论原型”与“规模化工程主实现”的对应关系，先给出长沙6线双分支工程主实现（表\ref{tab:4-2}与表\ref{tab:4-4}）所采用的8/32双窗口候车偏离追踪与双分支ELU门控融合公式。该实现维护长度为32的近期转移滑动窗口$\mathcal{W}_{32}$（每条记录为表\ref{tab:3-1map}注定义的17维向量$[\mathbf{s}_{15},\,\tilde{a},\,\tilde{r}]$），当窗口样本数不少于8时，比较近8步与近32步工程输入第8维$s_{8}=\mathrm{clip}(W_{\mathrm{corr}}/1000,0,3.0)$（全走廊瞬时候车总人数，见表\ref{tab:3-1map}，区别于表\ref{tab:2-7}第8项单站候车人数；阈值0.80精确对应全走廊候车超过800人）的均值$\bar{w}_{8}$与$\bar{w}_{32}$，按式(4-28)更新平滑偏离度$\lambda_{w}$、指数衰减上下文摘要$\boldsymbol{c}_{\mathrm{ctx}}$、冲击门控系数$g_{s}(s)$及确定性双分支融合动作$\tilde{a}_{\mathrm{det}}(s)$：
+本章多线路实验依托长沙市6条双向骨干线路共线走廊仿真平台（12个运营方向、389个计划班次、353个分方向物理站点及75个多线共用走廊站，拓扑结构与基础参数见第2.6～2.7节及表\ref{tab:2-3}）。为厘清“理论原型”与“规模化工程主实现”的对应关系，先给出长沙6线双分支工程主实现（表\ref{tab:4-2}与表\ref{tab:4-4}）所采用的8/32双窗口候车偏离追踪与双分支ELU门控融合公式。该实现维护长度为32的近期转移滑动窗口$\mathcal{W}_{32}$（每条记录为表\ref{tab:3-1map}注定义的17维向量$[\mathbf{s}_{1:15},\,\tilde{a},\,\tilde{r}]$），当窗口样本数不少于8时，比较近8步与近32步工程输入第8维$s_{8}=\mathrm{clip}(W_{\mathrm{corr}}/1000,0,3.0)$（全走廊瞬时候车总人数，见表\ref{tab:3-1map}，区别于表\ref{tab:2-7}第8项单站候车人数；阈值0.80精确对应全走廊候车超过800人）的均值$\bar{w}_{8}$与$\bar{w}_{32}$，按式(4-28)更新平滑偏离度$\lambda_{w}$、指数衰减上下文摘要$\boldsymbol{c}_{\mathrm{ctx}}$、冲击门控系数$g_{s}(s)$及确定性双分支融合动作$\tilde{a}_{\mathrm{det}}(s)$：
 
 \begin{equation}
   \label{eq:4-28}
@@ -371,7 +371,7 @@
   \textbf{参数模块} & \textbf{超参数名称} & \textbf{通用理论原型（算法4-1 / 单分支实现）} & \textbf{长沙6线主实验双分支工程实现} \\
   \midrule
   \endfirsthead
-  \multicolumn{4}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~第4章BAPR与CS-BAPR通用理论原型及6线工程实现的配置对照（续）\par} \\
+  \multicolumn{4}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 第4章BAPR与CS-BAPR通用理论原型及6线工程实现的配置对照（续）\par} \\
   \toprule
   \textbf{参数模块} & \textbf{超参数名称} & \textbf{通用理论原型（算法4-1 / 单分支实现）} & \textbf{长沙6线主实验双分支工程实现} \\
   \midrule
@@ -403,50 +403,43 @@
   \caption{长沙6线CS-BAPR、BAPR与代表性强化学习方法的训练收敛及SUMO跨平台部署对比}\label{fig:4-3}
 \end{figure}
 
-{
-\scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.22\textwidth}ccccccc}
-  \caption{长沙多线路走廊中CS-BAPR与对比方法在七类平稳及非平稳工况下的人均广义时间成本对比（单位：s）}\label{tab:4-2} \\
-  \toprule
-  \textbf{控制方法} & \makecell{\textbf{基准}\\\textbf{1.0$\times$}} & \makecell{\textbf{静态}\\\textbf{2.0$\times$}} & \makecell{\textbf{静态}\\\textbf{3.0$\times$}} & \makecell{\textbf{单次}\\\textbf{3$\times$脉冲}} & \makecell{\textbf{重复}\\\textbf{3$\times$冲击}} & \makecell{\textbf{渐变}\\\textbf{2$\times$漂移}} & \makecell{\textbf{短时}\\\textbf{5$\times$脉冲}} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{8}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~长沙多线路走廊中CS-BAPR与对比方法在七类平稳及非平稳工况下的人均广义时间成本对比（单位：s）（续）\par} \\
-  \toprule
-  \textbf{控制方法} & \makecell{\textbf{基准}\\\textbf{1.0$\times$}} & \makecell{\textbf{静态}\\\textbf{2.0$\times$}} & \makecell{\textbf{静态}\\\textbf{3.0$\times$}} & \makecell{\textbf{单次}\\\textbf{3$\times$脉冲}} & \makecell{\textbf{重复}\\\textbf{3$\times$冲击}} & \makecell{\textbf{渐变}\\\textbf{2$\times$漂移}} & \makecell{\textbf{短时}\\\textbf{5$\times$脉冲}} \\
-  \midrule
-  \endhead
-  \midrule
-  \multicolumn{8}{r}{\footnotesize 续下页} \\
-  \endfoot
-  \bottomrule
-  \multicolumn{8}{@{}p{0.96\textwidth}@{}}{\footnotesize 注：所有强化学习策略在开放登车四态循环课程下训练24回合（5个独立随机种子），冻结参数后在七类工况（每类3个运行日、24,000 s）下测试，广义成本单位为加权秒/乘客（s），数值为均值$\pm$标准差，各列最优值及本文方法行加粗（表中差值均按舍入前原始均值精确作差后保留一位小数）；“启发式参考规则（$a=u^{*}$）”为直接执行式(3-41)参考动作的确定性规则基线。静态3.0$\times$列中单向规则（8877.8 s）低于BAPR（8880.8 s），CS-BAPR以8873.3 s居各方法最低。5种子配对$t$检验表明，CS-BAPR在静态2.0$\times$/3.0$\times$、单次3$\times$脉冲、渐变2$\times$漂移与短时5$\times$脉冲下均显著优于\mbox{RE-SAC}、UP-OSI、RMA与源域SAC（$p<0.045$），在渐变2$\times$漂移下显著优于BAPR（$p=0.0195$）。} \\
-  \endlastfoot
-  无附加驻站基线 & 2702.7 & 5996.7 & 8960.2 & 4253.4 & 5574.5 & 5779.9 & 4488.7 \\
-  时刻表驻站规则 & 2739.9 & 5937.9 & 8890.1 & 4189.1 & 5521.3 & 5743.9 & 4436.3 \\
-  单向车头时距规则 & 2743.3 & 5935.9 & 8877.8 & 4190.1 & 5515.7 & 5727.5 & 4436.7 \\
-  双向车头时距规则 & 2692.3 & 5966.5 & 8927.0 & 4224.7 & 5537.9 & 5741.5 & 4470.8 \\
-  局部乘客成本贪心规则 & 2702.5 & 5994.5 & 8953.2 & 4255.3 & 5582.9 & 5786.1 & 4498.8 \\
-  启发式参考规则（$a=u^{*}$） & 2690.6 & 5940.7 & 8894.2 & 4175.0 & 5501.9 & 5719.8 & 4429.3 \\
-  独立多智能体（MARL-Ind） & 2699.0$\pm$2.4 & 5936.5$\pm$5.8 & 8893.3$\pm$9.2 & 4164.6$\pm$5.0 & 5494.9$\pm$1.8 & 5721.0$\pm$4.8 & 4415.8$\pm$4.7 \\
-  近端策略优化（PPO） & 2700.5$\pm$3.4 & 5983.6$\pm$21.8 & 8945.4$\pm$26.6 & 4239.9$\pm$30.2 & 5563.3$\pm$26.4 & 5769.7$\pm$23.6 & 4479.5$\pm$21.2 \\
-  双延迟确定性策略梯度（TD3） & 2690.6$\pm$2.9 & 5934.1$\pm$5.2 & 8895.2$\pm$5.3 & 4164.5$\pm$6.2 & 5501.4$\pm$5.3 & 5722.3$\pm$3.0 & 4419.9$\pm$7.5 \\
-  随机集成双Q学习（REDQ） & 2691.5$\pm$4.9 & 5937.0$\pm$9.2 & 8894.1$\pm$3.1 & 4168.5$\pm$5.6 & 5501.5$\pm$4.4 & 5721.0$\pm$4.3 & 4420.0$\pm$3.6 \\
-  截断分位数评论家（TQC） & 2703.1$\pm$1.1 & 5937.0$\pm$3.2 & 8894.6$\pm$8.3 & 4165.8$\pm$5.6 & 5496.5$\pm$5.5 & 5726.4$\pm$6.6 & 4409.6$\pm$7.8 \\
-  源域柔性执行者-评论家（源域SAC） & 2694.0$\pm$2.0 & 5946.1$\pm$5.3 & 8916.2$\pm$4.0 & 4197.0$\pm$2.4 & 5507.9$\pm$4.3 & 5728.4$\pm$3.3 & 4452.9$\pm$14.8 \\
-  鲁棒集成方法（RE-SAC，第3章） & 2686.5$\pm$2.6 & 5933.8$\pm$8.0 & 8896.5$\pm$6.7 & 4162.2$\pm$5.4 & 5498.3$\pm$6.7 & 5724.8$\pm$6.4 & 4433.7$\pm$12.0 \\
-  通用策略与在线系统辨识（UP-OSI） & 2688.1$\pm$6.6 & 5931.1$\pm$3.2 & 8901.6$\pm$3.3 & 4170.4$\pm$6.3 & 5499.4$\pm$6.7 & 5725.4$\pm$5.1 & 4431.7$\pm$6.6 \\
-  快速运动适应（RMA） & 2685.9$\pm$5.4 & 5929.7$\pm$3.9 & 8893.4$\pm$9.0 & 4166.6$\pm$7.9 & 5494.6$\pm$6.6 & 5720.0$\pm$4.7 & 4440.8$\pm$5.1 \\
-  贝叶斯遗忘分段鲁棒（BAPR） & 2685.5$\pm$3.3 & 5918.9$\pm$8.9 & 8880.8$\pm$9.0 & 4141.6$\pm$12.2 & 5483.8$\pm$11.1 & 5715.6$\pm$2.8 & 4384.8$\pm$12.6 \\
-  \textbf{本文方法（CS-BAPR，完整配置）} & \textbf{2685.3$\pm$6.6} & \textbf{5915.3$\pm$6.9} & \textbf{8873.3$\pm$11.0} & \textbf{4134.3$\pm$15.1} & \textbf{5480.1$\pm$16.2} & \textbf{5710.9$\pm$3.5} & \textbf{4373.7$\pm$19.0} \\
-\end{longtable}
-}
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{0.97}
+  \setlength{\tabcolsep}{2.2pt}
+  \caption{长沙多线路走廊中CS-BAPR与对比方法在七类平稳及非平稳工况下的人均广义时间成本对比（单位：s）}\label{tab:4-2}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.265\textwidth}ccccccc}
+    \toprule
+    \textbf{控制方法} & \makecell{\textbf{基准}\\\textbf{1.0$\times$}} & \makecell{\textbf{静态}\\\textbf{2.0$\times$}} & \makecell{\textbf{静态}\\\textbf{3.0$\times$}} & \makecell{\textbf{单次}\\\textbf{3$\times$脉冲}} & \makecell{\textbf{重复}\\\textbf{3$\times$冲击}} & \makecell{\textbf{渐变}\\\textbf{2$\times$漂移}} & \makecell{\textbf{短时}\\\textbf{5$\times$脉冲}} \\
+    \midrule
+    无附加驻站基线 & 2702.7 & 5996.7 & 8960.2 & 4253.4 & 5574.5 & 5779.9 & 4488.7 \\
+    时刻表驻站规则 & 2739.9 & 5937.9 & 8890.1 & 4189.1 & 5521.3 & 5743.9 & 4436.3 \\
+    单向车头时距规则 & 2743.3 & 5935.9 & 8877.8 & 4190.1 & 5515.7 & 5727.5 & 4436.7 \\
+    双向车头时距规则 & 2692.3 & 5966.5 & 8927.0 & 4224.7 & 5537.9 & 5741.5 & 4470.8 \\
+    局部乘客成本贪心规则 & 2702.5 & 5994.5 & 8953.2 & 4255.3 & 5582.9 & 5786.1 & 4498.8 \\
+    启发式参考规则（$a=u^{*}$） & 2690.6 & 5940.7 & 8894.2 & 4175.0 & 5501.9 & 5719.8 & 4429.3 \\
+    独立多智能体（MARL-Ind） & 2699.0$\pm$2.4 & 5936.5$\pm$5.8 & 8893.3$\pm$9.2 & 4164.6$\pm$5.0 & 5494.9$\pm$1.8 & 5721.0$\pm$4.8 & 4415.8$\pm$4.7 \\
+    近端策略优化（PPO） & 2700.5$\pm$3.4 & 5983.6$\pm$21.8 & 8945.4$\pm$26.6 & 4239.9$\pm$30.2 & 5563.3$\pm$26.4 & 5769.7$\pm$23.6 & 4479.5$\pm$21.2 \\
+    双延迟确定性策略梯度（TD3） & 2690.6$\pm$2.9 & 5934.1$\pm$5.2 & 8895.2$\pm$5.3 & 4164.5$\pm$6.2 & 5501.4$\pm$5.3 & 5722.3$\pm$3.0 & 4419.9$\pm$7.5 \\
+    随机集成双Q学习（REDQ） & 2691.5$\pm$4.9 & 5937.0$\pm$9.2 & 8894.1$\pm$3.1 & 4168.5$\pm$5.6 & 5501.5$\pm$4.4 & 5721.0$\pm$4.3 & 4420.0$\pm$3.6 \\
+    截断分位数评论家（TQC） & 2703.1$\pm$1.1 & 5937.0$\pm$3.2 & 8894.6$\pm$8.3 & 4165.8$\pm$5.6 & 5496.5$\pm$5.5 & 5726.4$\pm$6.6 & 4409.6$\pm$7.8 \\
+    源域柔性执行者-评论家（源域SAC） & 2694.0$\pm$2.0 & 5946.1$\pm$5.3 & 8916.2$\pm$4.0 & 4197.0$\pm$2.4 & 5507.9$\pm$4.3 & 5728.4$\pm$3.3 & 4452.9$\pm$14.8 \\
+    鲁棒集成方法（RE-SAC，第3章） & 2686.5$\pm$2.6 & 5933.8$\pm$8.0 & 8896.5$\pm$6.7 & 4162.2$\pm$5.4 & 5498.3$\pm$6.7 & 5724.8$\pm$6.4 & 4433.7$\pm$12.0 \\
+    通用策略与在线系统辨识（UP-OSI） & 2688.1$\pm$6.6 & 5931.1$\pm$3.2 & 8901.6$\pm$3.3 & 4170.4$\pm$6.3 & 5499.4$\pm$6.7 & 5725.4$\pm$5.1 & 4431.7$\pm$6.6 \\
+    快速运动适应（RMA） & 2685.9$\pm$5.4 & 5929.7$\pm$3.9 & 8893.4$\pm$9.0 & 4166.6$\pm$7.9 & 5494.6$\pm$6.6 & 5720.0$\pm$4.7 & 4440.8$\pm$5.1 \\
+    贝叶斯遗忘分段鲁棒（BAPR） & 2685.5$\pm$3.3 & 5918.9$\pm$8.9 & 8880.8$\pm$9.0 & 4141.6$\pm$12.2 & 5483.8$\pm$11.1 & 5715.6$\pm$2.8 & 4384.8$\pm$12.6 \\
+    \textbf{本文方法（CS-BAPR，完整配置）} & \textbf{2685.3$\pm$6.6} & \textbf{5915.3$\pm$6.9} & \textbf{8873.3$\pm$11.0} & \textbf{4134.3$\pm$15.1} & \textbf{5480.1$\pm$16.2} & \textbf{5710.9$\pm$3.5} & \textbf{4373.7$\pm$19.0} \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{0.96\textwidth}\footnotesize 注：所有强化学习策略在开放登车四态循环课程下训练24回合（5个独立随机种子），冻结参数后在七类工况（每类3个运行日、24,000 s）下测试，广义成本单位为加权秒/乘客（s），数值为均值$\pm$标准差，各列最优值及本文方法行加粗（表中差值均按舍入前原始均值精确作差后保留一位小数）；“启发式参考规则（$a=u^{*}$）”为直接执行式(3-41)参考动作的确定性规则基线。静态3.0$\times$列中单向规则（8877.8 s）低于BAPR（8880.8 s），CS-BAPR以8873.3 s居各方法最低。5种子配对$t$检验表明，CS-BAPR在静态2.0$\times$/3.0$\times$、单次3$\times$脉冲、渐变2$\times$漂移与短时5$\times$脉冲下均显著优于\mbox{RE-SAC}、UP-OSI、RMA与源域SAC（$p<0.045$），在渐变2$\times$漂移下显著优于BAPR（$p=0.0195$）。\end{minipage}
+\end{table}
 
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig4-4.png}
-  \caption{长沙多线路七类平稳与非平稳冲击工况下CS-BAPR与上下文适应及集成强化学习基线的性能对比}\label{fig:4-4}
+  \caption{长沙多线路七类平稳与非平稳冲击工况下CS-BAPR与上下文适应及集成强化学习基线的性能对比（图(b)中四项机制对照均对应表\ref{tab:4-5}的单分支通用原型变体）}\label{fig:4-4}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -464,7 +457,7 @@
   \textbf{线路与运行方向} & \textbf{代价非零项 / 78} & \textbf{11维稀疏度 / \%} & \textbf{验证$R^{2}$} & \textbf{验证MSE} & \textbf{短期代理代价前三高幅值回归项（按系数幅值排序）} \\
   \midrule
   \endfirsthead
-  \multicolumn{6}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename\,\thetable~~长沙6线12方向11维SINDy稀疏辨识与短期代理代价前三高幅值回归项（续）\par} \\
+  \multicolumn{6}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 长沙6线12方向11维SINDy稀疏辨识与短期代理代价前三高幅值回归项（续）\par} \\
   \toprule
   \textbf{线路与运行方向} & \textbf{代价非零项 / 78} & \textbf{11维稀疏度 / \%} & \textbf{验证$R^{2}$} & \textbf{验证MSE} & \textbf{短期代理代价前三高幅值回归项（按系数幅值排序）} \\
   \midrule
@@ -587,7 +580,7 @@
   \small
   \setlength{\tabcolsep}{3.5pt}
   \caption{输出结构与行为克隆（BC）交叉比较的平均回报（单位：10\textsuperscript{3}）}\label{tab:4-7}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{0.303\textwidth}>{\centering\arraybackslash}p{0.185\textwidth}>{\centering\arraybackslash}p{0.187\textwidth}>{\centering\arraybackslash}p{0.222\textwidth}}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.365\textwidth}>{\centering\arraybackslash}p{0.165\textwidth}>{\centering\arraybackslash}p{0.165\textwidth}>{\centering\arraybackslash}p{0.200\textwidth}}
     \toprule
     \textbf{模型配置名称} & \textbf{基准需求（1.0倍需求）} & \textbf{单次5倍脉冲（1,800 s）} & \textbf{三次5倍脉冲（累计1,800 s）} \\
     \midrule

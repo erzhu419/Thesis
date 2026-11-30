@@ -9,7 +9,6 @@
 \small
 \setlength{\tabcolsep}{3.5pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.275\textwidth}>{\raggedright\arraybackslash}p{0.665\textwidth}}
-  \caption*{主要符号说明} \\
   \toprule
   \textbf{符号} & \textbf{含义} \\
   \midrule
@@ -71,7 +70,7 @@
   $\chi_{j}^{(r)},\chi_{j}^{(q)},\chi_{j}^{(w)}$ & BAPR的奖励偏差、集成分歧增量和权重范数漂移三项偏离诊断量（第4.2.3节） \\
   $\chi_{j},\tilde{\chi}_{j},\mu_{j},v_{j}$ & 三项诊断量最大值、指数平滑值以及诊断窗口奖励均值与方差（第4.2.3节） \\
   $\ell,\rho_{j}(\ell),L_{j}(\ell)$ & BAPR游程长度、游程长度后验权重分布与长度似然（第4.2.3及4.3.1节） \\
-  $\lambda_{w},\beta_{\mathrm{eff}},p_{\mathrm{reset}}$ & 短期证据权重（第4.4.1节双窗口实现中同记$\lambda_{w}$）、动态保守系数与变点先验重置率 \\
+  $\lambda_{w},\beta_{\mathrm{eff}},\tilde{\beta}_{\mathrm{diag}}(t),p_{\mathrm{reset}}$ & 短期证据权重（第4.4.1节双窗口实现中同记$\lambda_{w}$）、控制器内部动态保守系数、第4.4.3节事后候车队列表征派生保守调制诊断代理与变点先验重置率 \\
   $H_{k},\Psi(z'\mid z)$ & 模式推断使用的状态-动作观测历史（第4.2.2节）与隐含运行模式转移概率（式(4-6)） \\
   $\mathcal{T},\mathcal{B},V_{Q},\Lambda(s,a)$ & 贝尔曼更新算子$\mathcal{T}$；有界函数空间$\mathcal{B}$；动作价值聚合$V_{Q}$；单步更新内冻结的合成保守惩罚$\Lambda(s,a)$（第3.3.3节与附录A） \\
   $c_{\mathrm{pen}},V_{Q}^{\pi}$ & 第4章反馈惩罚放大系数$c_{\mathrm{pen}}$（默认0.8）及固定策略下的含熵动作价值期望$V_{Q}^{\pi}$（第4.3.3节与附录A.1） \\
@@ -119,7 +118,7 @@
   $A(s,a),w_{\mathrm{IQL}}(s,a)$ & IQL样本内优势残差及其形成的数据内动作优势权重（第2章及第5.2.3节） \\
   $I_{f},I_{b}$ & 前向与后向同线路邻车存在的指示标记（第3.2.4节，取值0或1） \\
   $\ell_{\mathrm{sym}},\mathcal{L}_{\mathrm{JC}},{\bar{\mathcal{L}}}_{\mathrm{JC}}'$ & 逐状态归一化雅可比导数误差、当前训练批次均值及后继状态批次均值（式(4-15)、式(4-16)与附录C） \\
-  $\beta_{0},x_{\mathrm{ref}}(x),f_{\theta}(x)$ & CS-BAPR的可学习全局基准动作潜变量、计划均衡参考输入，以及参考状态归零差分中的神经网络分支（第4.2.3节） \\
+  $\beta_{0},x_{\mathrm{ref}}(x),f_{\theta}(x)$ & CS-BAPR的可学习全局基准动作潜变量、计划间隔坐标替换参考点，以及参考坐标处归零差分中的神经网络分支（第4.2.3节） \\
   $\lambda_{\mathrm{jc}},\lambda_{\mathrm{sym}},\tau_{\mathrm{boltz}},\sigma_{r}$ & CS-BAPR策略雅可比正则系数、价值目标中的符号误差惩罚系数、软最小化参考动作温度和奖励标准差缩放因子（第4.2.3–4.3.1节） \\
   $\zeta,\zeta(u)$ & 第2章CVaR的非负重加权密度；第4.3.3节连接基准点与评价点的线段（式(4-23)），两者作用域不同 \\
   $\Delta d$ & 第4.3.3节状态外推偏移向量$\Delta d=x-x_{0}$，用于式(4-23)与式(4-24)的动作误差展开及上界 \\

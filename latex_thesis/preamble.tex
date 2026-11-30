@@ -79,6 +79,12 @@
 \renewcommand{\thefigure}{\thechapter-\arabic{figure}}
 \renewcommand{\thetable}{\thechapter-\arabic{table}}
 
+% 加宽图表目录编号盒宽，防止如“6-8”与数字开头表题“0%”粘连
+\makeatletter
+\renewcommand*\l@figure{\@dottedtocline{1}{1.5em}{3.2em}}
+\renewcommand*\l@table{\@dottedtocline{1}{1.5em}{3.2em}}
+\makeatother
+
 % 算法伪代码三线框环境（与原 Word 版算法 3-1 ~ 6-1 风格一致）
 \newtcolorbox{algbox}[1]{
   breakable,
@@ -95,7 +101,7 @@
   after skip=10pt,
   borderline north={1.2pt}{0pt}{black},
   borderline south={1.2pt}{0pt}{black},
-  title={#1},
+  title={\parbox{\dimexpr\linewidth-8pt\relax}{\raggedright #1}},
   coltitle=black,
   colbacktitle=white,
   fonttitle=\small\heiti\bfseries,

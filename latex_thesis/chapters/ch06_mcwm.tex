@@ -311,6 +311,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
 
 {
 \scriptsize
+\renewcommand{\arraystretch}{1.04}
 \setlength{\tabcolsep}{3.4pt}
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.31\textwidth}ccccc}
   \caption{不同联合偏差下各控制方法的人均广义时间成本对比（10测试场景$\times$5训练种子）}\label{tab:6-4} \\
@@ -344,7 +345,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   MBPO适配（H=3步在线回放展开） & 2626.9$\pm$17.2 & 2679.1$\pm$52.6 & 2708.0$\pm$38.9 & 2641.6$\pm$27.9 & +45.3 \\
   MOPO适配（1,124维集成std惩罚） & 2672.1$\pm$41.4 & 2660.3$\pm$54.6 & 2642.5$\pm$30.4 & 2721.9$\pm$4.8 & -35.0 \\
   COMBO适配（拟合态动作保守正则） & 2716.5$\pm$15.4 & 2724.8$\pm$3.6 & 2694.9$\pm$29.1 & 2723.6$\pm$1.6 & -36.6 \\
-  MC-WM（本文第6章，双族路由＋归一化置信） & 2595.5$\pm$6.2 & 2597.5$\pm$4.8 & 2598.7$\pm$8.3 & 2591.2$\pm$1.0 & +95.7 \\
+  \textbf{MC-WM（本文第6章，双族路由＋归一化置信）} & \textbf{2595.5$\pm$6.2} & \textbf{2597.5$\pm$4.8} & \textbf{2598.7$\pm$8.3} & \textbf{2591.2$\pm$1.0} & \textbf{+95.7} \\
 \end{longtable}
 }
 
@@ -380,7 +381,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig6-3.png}
-  \caption{MC-WM与跨保真基线的简易仿真交互收敛稳定性（2场景追踪子集）及75\%重度失配下候车与乘车时间分解（10场景全集）}\label{fig:6-3}
+  \caption{MC-WM与跨保真基线的简易仿真交互收敛稳定性（2场景追踪子集）及75\%重度失配下候车与乘车时间分解（10场景全集；注：右图75\%源域SAC仅作原实验记录参考，因生成器口径差异未纳入表\ref{tab:6-4}与表\ref{tab:6-5}同口径配对）}\label{fig:6-3}
 \end{figure}
 
 \begin{figure}[htbp]
@@ -465,7 +466,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.92\textwidth]{figures/fig6-5.png}
-  \caption{不同源域偏差下MC-WM相对于源域SAC与纯离线IQL的控制收益保持率对比（单因素偏差1\%～50\%、四因素联合偏差1\%～75\%；注：MBPO/MOPO/COMBO仅绘于4个联合偏差锚点）}\label{fig:6-5}
+  \caption{不同源域偏差下MC-WM相对于源域SAC与纯离线IQL的控制收益保持率对比（单因素1\%～50\%、四因素联合1\%～75\%；注：MBPO/MOPO/COMBO仅绘于4个联合偏差锚点，75\%源域SAC仅作原实验记录参考）}\label{fig:6-5}
 \end{figure}
 
 三、0\%～50\%跨保真联合偏差下本文第3～6章不同信息条件与架构路线的纵向演进展示。
@@ -623,9 +624,9 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \scriptsize
   \setlength{\tabcolsep}{2.8pt}
   \caption{75\%重度联合失配下长沙6条骨干线路、H1～H4共线换乘枢纽单程周转时长、客流加权串车率及满载滞留对比（SUMO S10/S15典型单种子均值）}\label{tab:6-12}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{0.21\textwidth}>{\centering\arraybackslash}p{0.16\textwidth}>{\centering\arraybackslash}p{0.135\textwidth}>{\centering\arraybackslash}p{0.14\textwidth}>{\centering\arraybackslash}p{0.14\textwidth}>{\centering\arraybackslash}p{0.125\textwidth}}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.190\textwidth}>{\centering\arraybackslash}p{0.180\textwidth}>{\centering\arraybackslash}p{0.135\textwidth}>{\centering\arraybackslash}p{0.140\textwidth}>{\centering\arraybackslash}p{0.140\textwidth}>{\centering\arraybackslash}p{0.125\textwidth}}
     \toprule
-    \textbf{线路 / 共线换乘枢纽} & \makecell{\textbf{单程周转时长}\\\textbf{(无驻站$\to$\mbox{MC-WM})/s}} & \makecell{\textbf{无驻站串车率}\\\textbf{(等权/客权)/\%}} & \makecell{\textbf{公交H2O+串车率}\\\textbf{(等权/客权)/\%}} & \makecell{\textbf{\mbox{MC-WM}串车率}\\\textbf{(等权/客权)/\%}} & \makecell{\textbf{满载到站次数}\\\textbf{(无$\to$\mbox{MC-WM})}} \\
+    \textbf{线路 / 共线换乘枢纽} & \makecell[c]{\textbf{单程周转时长}\\\textbf{(无驻站$\to$\mbox{MC-WM})/s}} & \makecell[c]{\textbf{无驻站串车率}\\\textbf{(等权/客权)/\%}} & \makecell[c]{\textbf{公交H2O+串车率}\\\textbf{(等权/客权)/\%}} & \makecell[c]{\textbf{\mbox{MC-WM}串车率}\\\textbf{(等权/客权)/\%}} & \makecell[c]{\textbf{满载到站次数}\\\textbf{(无$\to$\mbox{MC-WM})}} \\
     \midrule
     7路（双向） & 1713 $\to$ 1853 (+140) & 0.61 / 0.55 & 0.02 / 0.01 & 0.00 / 0.00 & 0 $\to$ 0 \\
     102路（双向） & 2904 $\to$ 3214 (+310) & 1.89 / 1.08 & 0.94 / 0.57 & 0.43 / 0.08 & 32 $\to$ 24 \\

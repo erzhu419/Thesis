@@ -250,32 +250,26 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
 
 本章实验依托长沙市6条双向骨干线路跨保真平台（389个计划班次、24,000 s运营时域，拓扑与基础设置同第2.6与5.4.1节），全部主验证与机理消融均严格限定于“固定目标域SUMO离线日志、零新增目标域在线交互”的数据使用约束（面向持续目标反馈的探索性闭环扩展实验结果汇总于附录E表\ref{tab:E-2}并在第7.3节结合后续研究方向予以讨论）。各跨保真与世界模型方法统一采用5个独立随机种子（编号汇总于附录E表\ref{tab:E-1}）、全量离线库50,000步IQL预训练与名义25,000次源域逐车决策事件预算，各批次实验配置与SUMO评测规模汇总如表\ref{tab:6-2}所示；MC-WM六分支世界模型与策略协同训练的关键超参数如表\ref{tab:6-3}所示。
 
-{
-\footnotesize
-\setlength{\tabcolsep}{3.5pt}
-\begin{longtable}{>{\raggedright\arraybackslash}p{0.183\textwidth}>{\centering\arraybackslash}p{0.056\textwidth}>{\centering\arraybackslash}p{0.056\textwidth}>{\centering\arraybackslash}p{0.056\textwidth}>{\raggedright\arraybackslash}p{0.183\textwidth}>{\raggedright\arraybackslash}p{0.183\textwidth}>{\centering\arraybackslash}p{0.131\textwidth}}
-  \caption{第6章跨保真世界模型实验协议、偏差梯度与SUMO规模}\label{tab:6-2} \\
-  \toprule
-  \textbf{实验批次与所在小节} & \textbf{训练种子} & \textbf{IQL离线预训练} & \textbf{源域交互预算} & \textbf{世界模型与对比范围} & \textbf{简易仿真偏差梯度设置} & \textbf{SUMO评测回合数（去重）} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{7}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 第6章跨保真世界模型实验协议、偏差梯度与SUMO规模（续）\par} \\
-  \toprule
-  \textbf{实验批次与所在小节} & \textbf{训练种子} & \textbf{IQL离线预训练} & \textbf{源域交互预算} & \textbf{世界模型与对比范围} & \textbf{简易仿真偏差梯度设置} & \textbf{SUMO评测回合数（去重）} \\
-  \midrule
-  \endhead
-  \midrule
-  \multicolumn{7}{r}{\footnotesize 续下页} \\
-  \endfoot
-  \bottomrule
-  \multicolumn{7}{@{}p{0.96\textwidth}@{}}{\footnotesize 注：*各范式按其自身信息边界配置预算——传统规则无需训练；纯离线学习方法仅在目标域固定离线集训练（BC/CQL/RE-SAC 45,000步、IQL 70,000步，0源域事件）；源域SAC不使用目标域离线集与IQL预训练；混合与世界模型方法统一加载全量3,284,718行上完成的50,000步IQL预训练权重并开展25,000次名义源域逐车决策事件续训。四因素联合偏差按幅度$\delta$同步设置：客流倍率$1+\delta$、路段车速$1-\delta$、基础停站耗时$1+\delta$、附加信号延误比例$\delta$（单轴OD/TT扫描至50\%，四因素联合延伸至75\%）。去重统计后，全套固定离线跨保真主实验共包含695个训练配置实例，对应执行4,070个不重复计数的SUMO评测回合（1,810＋1,140＋880＋240）。需要说明两处实验细节：（1）75\%重度联合失配下纯源域SAC未纳入同口径配对，相关表格以“—”标示；公交H2O+、MBPO适配/MOPO适配/COMBO适配及MC-WM均在相同四因素75\%源域中以5个独立随机种子完成训练；（2）MC-WM主方案在第11,500事件节点应用策略$\times$0.025与价值$\times$0.05联合学习率衰减，公交H2O+与四项机制变体在第15,000事件节点应用策略单端$\times$0.25衰减，第6.4.3节表\ref{tab:6-10}的统一学习率日程对照已表明，75\%联合失配下引入归一化置信度的模型辅助配置已较公交H2O+降低67.9～75.9 s。} \\
-  \endlastfoot
-  10场景全范式主实验（6.4.2节） & 5 & 50,000步* & 25,000事件* & 规则/纯离线学习/DARC-RW/公交H2O+/MBPO适配/MOPO适配/COMBO适配/MC-WM & 标定0\% / 四因素联合20\% / 50\% / 75\% & 1,810回合（1,650终态＋160阶段模型） \\
-  单因素1\%～50\%与联合1\%～75\%三类偏差评测（6.4.2节） & 5 & 50,000步* & 25,000事件* & MC-WM vs源域SAC / 纯离线IQL / 公交H2O+ / 第3～4章跨平台部署 & OD（1+$\delta$）、TT（1/(1+$\delta$)）1\%～50\%；四因素联合1\%～75\% & 1,140新增回合（含4锚点共1,380） \\
-  多规模离线集路由与消融（6.4.3节） & 5 & 50,000步 & 25,000事件 & 256/768/2,560/8,192条拟合预算$\times$ 四项机制变体及第5章消融 & 0\% / 5\% / 10\% / 20\% / 50\% / 75\%四因素联合偏差 & 880新增回合（第5章消融200＋第6章680） \\
-  关键超参数敏感性（6.4.3节） & 5 & 50,000步 & 25,000事件 & 扫描合成损失权重$\lambda_{\mathrm{mod}}$（真实TD权$1-\lambda_{\mathrm{mod}}$）与置信折扣因子$\gamma_{\Delta}$ & 标定一致 (0\%) / 四因素联合偏差50\% & 240新增回合（含共享基线共320） \\
-\end{longtable}
-}
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.02}
+  \setlength{\tabcolsep}{2.8pt}
+  \caption{第6章跨保真世界模型实验协议、偏差梯度与SUMO规模}\label{tab:6-2}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.178\textwidth}>{\centering\arraybackslash}p{0.052\textwidth}>{\centering\arraybackslash}p{0.064\textwidth}>{\centering\arraybackslash}p{0.064\textwidth}>{\raggedright\arraybackslash}p{0.188\textwidth}>{\raggedright\arraybackslash}p{0.180\textwidth}>{\centering\arraybackslash}p{0.132\textwidth}}
+    \toprule
+    \textbf{实验批次与所在小节} & \textbf{训练种子} & \textbf{IQL离线预训练} & \textbf{源域交互预算} & \textbf{世界模型与对比范围} & \textbf{简易仿真偏差梯度设置} & \textbf{SUMO评测回合数（去重）} \\
+    \midrule
+    10场景全范式主实验（6.4.2节） & 5 & 50,000步* & 25,000事件* & 规则/纯离线学习/DARC-RW/公交H2O+/MBPO适配/MOPO适配/COMBO适配/MC-WM & 标定0\% / 四因素联合20\% / 50\% / 75\% & 1,810回合（1,650终态＋160阶段模型） \\
+    单因素1\%～50\%与联合1\%～75\%三类偏差评测（6.4.2节） & 5 & 50,000步* & 25,000事件* & MC-WM vs源域SAC / 纯离线IQL / 公交H2O+ / 第3～4章跨平台部署 & OD（1+$\delta$）、TT（1/(1+$\delta$)）1\%～50\%；四因素联合1\%～75\% & 1,140新增回合（含4锚点共1,380） \\
+    多规模离线集路由与消融（6.4.3节） & 5 & 50,000步 & 25,000事件 & 256/768/2,560/8,192条拟合预算$\times$ 四项机制变体及第5章消融 & 0\% / 5\% / 10\% / 20\% / 50\% / 75\%四因素联合偏差 & 880新增回合（第5章消融200＋第6章680） \\
+    关键超参数敏感性（6.4.3节） & 5 & 50,000步 & 25,000事件 & 扫描合成损失权重$\lambda_{\mathrm{mod}}$（真实TD权$1-\lambda_{\mathrm{mod}}$）与置信折扣因子$\gamma_{\Delta}$ & 标定一致 (0\%) / 四因素联合偏差50\% & 240新增回合（含共享基线共320） \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{0.96\textwidth}\scriptsize 注：*各范式按其自身信息边界配置预算——传统规则无需训练；纯离线学习方法仅在目标域固定离线集训练（BC/CQL/RE-SAC 45,000步、IQL 70,000步，0源域事件）；源域SAC不使用目标域离线集与IQL预训练；混合与世界模型方法统一加载全量3,284,718行上完成的50,000步IQL预训练权重并开展25,000次名义源域逐车决策事件续训。四因素联合偏差按幅度$\delta$同步设置：客流倍率$1+\delta$、路段车速$1-\delta$、基础停站耗时$1+\delta$、附加信号延误比例$\delta$（单轴OD/TT扫描至50\%，四因素联合延伸至75\%）。去重统计后，全套固定离线跨保真主实验共包含695个训练配置实例，对应执行4,070个不重复计数的SUMO评测回合（1,810＋1,140＋880＋240）。需要说明两处实验细节：（1）75\%重度联合失配下纯源域SAC未纳入同口径配对，相关表格以“—”标示；公交H2O+、MBPO适配/MOPO适配/COMBO适配及MC-WM均在相同四因素75\%源域中以5个独立随机种子完成训练；（2）MC-WM主方案在第11,500事件节点应用策略$\times$0.025与价值$\times$0.05联合学习率衰减，公交H2O+与四项机制变体在第15,000事件节点应用策略单端$\times$0.25衰减，第6.4.3节表\ref{tab:6-10}的统一学习率日程对照已表明，75\%联合失配下引入归一化置信度的模型辅助配置已较公交H2O+降低67.9～75.9 s。\end{minipage}
+\end{table}
+\FloatBarrier
 
 {
 \small
@@ -321,7 +315,7 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \renewcommand{\arraystretch}{0.95}
   \setlength{\tabcolsep}{2.8pt}
   \caption{不同联合偏差下各控制方法的人均广义时间成本对比（10测试场景$\times$5训练种子）}\label{tab:6-4}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{0.37\textwidth}ccccc}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{0.39\textwidth}ccccc}
     \toprule
     \textbf{控制范式与算法名称} & \makecell{\textbf{标定 (0\%)}\\\textbf{/ s}} & \makecell{\textbf{联合20\%}\\\textbf{/ s}} & \makecell{\textbf{联合50\%}\\\textbf{/ s}} & \makecell{\textbf{联合75\%}\\\textbf{/ s}} & \makecell{\textbf{75\%较H2O+}\\\textbf{净省 / s}} \\
     \midrule

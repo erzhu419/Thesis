@@ -37,10 +37,10 @@
   $d_{i,j}^{\mathrm{svc}},d_{i,j}^{\mathrm{run}},d_{i,j}^{\mathrm{exit}}$ & 第$i$个班次在第$j$个站点的必要上下客服务、路段行驶及出站等待耗时（第3.2.2节，单位：s） \\
   $d^{\mathrm{svc}}(h)$ & 第4.2.1节随车头时距变化的必要上下客服务耗时（单位：s） \\
   $\lambda,\eta^{\mathrm{board}}$ & 局部乘客到达率（单位：人/s；OD分时到达率另依式(5-5)定义）与单位乘客上车服务时间（单位：s/人） \\
-  $N^{w}(t),N^{b}(t)$ & 物理时刻$t$全系统候车与在车乘客人数（单位：人） \\
-  $C_{\mathrm{veh}},n$ & 公交车额定载客容量（单位：人/车）与局部解析中的当前在车人数$n$（第3.2.6节，单位：人） \\
-  $W,T_{p}^{w},T_{p}^{b}$ & 随机到达乘客候车时间$W$及乘客$p$在规定时域内累计候车与在车时间（单位：s） \\
-  $C_{k},G,\mathcal{M}$ & 事件区间乘客累计时间成本（人·s）、人均广义时间成本$G$（单位：s，部分单线表以min计并注明）及第5.4.1节时间类保真指标$\mathcal{M}$ \\
+  $N^{w}(t),N^{b}(t)$ & 物理时刻$t$全系统候车与车内乘客人数（单位：人） \\
+  $C_{\mathrm{veh}},n$ & 公交车额定载客容量（单位：人/车）与局部解析中的当前车内人数$n$（第3.2.6节，单位：人） \\
+  $W,T_{p}^{w},T_{p}^{b}$ & 随机到达乘客候车时间$W$及乘客$p$在规定时域内累积候车与乘车时间（单位：s） \\
+  $C_{k},G,\mathcal{M}$ & 事件区间乘客累积时间成本（人·s）、人均广义时间成本$G$（单位：s，部分单线表以min计并注明）及第5.4.1节时间类保真指标$\mathcal{M}$ \\
   $N_{\mathrm{dep}},\mathcal{P}_{\mathrm{dep}}$ & 规定评价时域内进入系统的独立出行乘客总数（单位：人）及其集合 \\
   $H,\mathrm{CV}_{H},e_{\mathrm{rel}}$ & 随机车头时距（单位：s）、车头时距变异系数（无量纲）及多线路无量纲时距相对误差均值（第2.7.4节，无量纲） \\
   $\mathcal{S},\mathcal{A},s,a$ & 状态空间、动作空间及其元素（第2章泛指抽象动作$a\in\mathcal{A}$；第3–6章以$a\in[0,60]$ s表示物理驻站时长、$\tilde{a}\in[-1,1]$表示归一化输出） \\
@@ -53,14 +53,14 @@
   $\mathcal{L}_{Q},\mathcal{L}_{\pi},\mathcal{L}_{V}$ & 动作价值、策略与状态价值的训练损失；各章按相应目标定义 \\
   $\gamma,\Gamma_{k},d_{t},d_{k}$ & 回报折扣因子$\gamma\in[0,1)$（有限事件无折扣任务取$\gamma=1$）、事件延续因子与回合终止标记（区别于第6章置信递推系数$\gamma_{\Delta}$） \\
   $\alpha_{\mathrm{ent}},\alpha$ & 柔性执行者-评论家熵温度系数（无量纲） \\
-  $p^{\circ},\mathcal{P}_{s,a},\mathcal{U}$ & 固定状态动作对的名义后继分布及允许后继分布集合；主文用$\mathcal{P}_{s,a}$，附录A另用$\mathcal{U}$ \\
+  $p^{\circ},\mathcal{P}_{s,a},\mathcal{U}$ & 固定状态-动作对的名义后继分布及允许后继分布集合；主文用$\mathcal{P}_{s,a}$，附录A另用$\mathcal{U}$ \\
   $\sigma_{\mathcal{P}_{s,a}}(u)$ & 允许分布集合$\mathcal{P}_{s,a}$相对于名义分布$p^{\circ}$的凸支持函数（式(2-20)） \\
   $W_{1},d_{\mathcal{S}},L_{V}$ & 一阶Wasserstein距离、状态距离与价值Lipschitz上界 \\
   $\varepsilon_{\mathrm{ipm}},\rho_{\mathrm{ipm}},\mathrm{Lip}(V)$ & 分布距离半径（第2章记$\varepsilon_{\mathrm{ipm}}$，第3章相应记$\rho_{\mathrm{ipm}}$）及价值函数Lipschitz常数$\mathrm{Lip}(V)$ \\
-  $C_{\mathrm{traj}},\mathbb{P}_{0},Z$ & 轨迹累计成本与固定策略下名义轨迹分布；第2.3节的累计成本（及分布RL语境中的随机回报）记为$Z$ \\
+  $C_{\mathrm{traj}},\mathbb{P}_{0},Z$ & 轨迹累积成本与固定策略下名义轨迹分布；第2.3节的累积成本（及分布RL语境中的随机回报）记为$Z$ \\
   $\beta_{\mathrm{tail}},\eta_{\mathrm{risk}},\zeta_{\mathrm{risk}}$ & CVaR尾部概率质量、成本阈值与轨迹重加权似然比密度（第2.3节相应记为$\nu,\xi,\zeta$） \\
   $\mathcal{Z}_{\beta_{\mathrm{tail}}}$ & CVaR对偶表示中的可行轨迹重加权密度包络集合（附录A.7） \\
-  $\mathcal{D},\mathcal{D}_{\mathrm{off}},\mathcal{D}_{\mathrm{sim}}$ & 通用经验回放缓冲区、固定目标域离线数据集与源域简易仿真在线交互数据集 \\
+  $\mathcal{D},\mathcal{D}_{\mathrm{off}},\mathcal{D}_{\mathrm{sim}}$ & 通用经验回放池、固定目标域离线数据集与源域简易仿真在线交互数据集 \\
   $\boldsymbol{x},\boldsymbol{o},E_{j}$ & 拼接后的网络输入、连续运行观测与第$j$类离散变量的嵌入矩阵（式(3-4)～(3-6)） \\
   $\bar{Q},\sigma_{Q},\Gamma_{\mathrm{epi}}$ & 在线价值集成均值、在线集成标准差与目标集成方差 \\
   $K$ & 动作价值网络集成的成员数，各章按具体方法设置 \\
@@ -72,24 +72,24 @@
   $\ell,\rho_{j}(\ell),L_{j}(\ell)$ & BAPR游程长度、游程长度后验权重分布与长度似然（第4.2.3及4.3.1节） \\
   $\lambda_{w},\beta_{\mathrm{eff}},\tilde{\beta}_{\mathrm{diag}}(t),p_{\mathrm{reset}}$ & 短期证据权重（第4.4.1节双窗口实现中同记$\lambda_{w}$）、控制器内部动态保守系数、第4.4.3节事后候车队列表征派生保守调制诊断代理与变点先验重置率 \\
   $H_{k},\Psi(z'\mid z)$ & 模式推断使用的状态-动作观测历史（第4.2.2节）与隐含运行模式转移概率（式(4-6)） \\
-  $\mathcal{T},\mathcal{B},V_{Q},\Lambda(s,a)$ & 贝尔曼更新算子$\mathcal{T}$；有界函数空间$\mathcal{B}$；动作价值聚合$V_{Q}$；单步更新内冻结的合成保守惩罚$\Lambda(s,a)$（第3.3.3节与附录A） \\
+  $\mathcal{T},\mathcal{T}_{P}^{\pi},\mathcal{B},V_{Q},\Lambda(s,a)$ & 贝尔曼更新与策略评价算子$\mathcal{T},\mathcal{T}_{P}^{\pi}$；有界函数空间$\mathcal{B}$；动作价值聚合$V_{Q}$；单步更新内冻结的合成保守惩罚$\Lambda(s,a)$（第3.3.3节、附录A及附录D） \\
   $c_{\mathrm{pen}},V_{Q}^{\pi}$ & 第4章反馈惩罚放大系数$c_{\mathrm{pen}}$（默认0.8）及固定策略下的含熵动作价值期望$V_{Q}^{\pi}$（第4.3.3节与附录A.1） \\
   $\hat{y}_{\mathrm{res}}(x),\hat{y}_{\mathrm{dir}}(x)$ & 残差世界模型与直接目标世界模型的预测输出（第6.2.3节） \\
-  $R_{m},m^{\star}$ & 候选模型$m$在独立校准集上的综合预测误差及所选模型类别（第6.3.1节） \\
+  $R_{m},m^{*}$ & 候选模型$m$在独立校准集上的综合预测误差及所选模型类别（第6.3.1节） \\
   $\hat{\Delta}(x),\hat{f}_{\mathrm{dir}}(x)$ & 利用目标域离线数据学习的残差修正网络，以及不依赖源预测的直接目标预测网络（第6.2.3节） \\
   $\mathcal{L}_{\mathrm{wm}},\sigma_{\mathrm{wm}},\mathcal{I}_{\mathrm{cal}}$ & 公交混合事件世界模型的六类综合预测损失、世界模型集成预测标准差诊断量及独立校准集（第6.2.2–6.3.2节） \\
   $\tau_{e},c_{i},e_{i},w_{i}^{\Delta}$ & 第6章局部预测误差尺度、局部可靠性评分、综合预测误差与模型样本置信权重 \\
   $Q_{\xi}^{\Delta},Q_{\bar{\xi}}^{\Delta}$ & 第6章参数化对数置信评价网络及其目标网络 \\
   $\gamma_{\Delta}$ & 对数置信度递推折扣因子$\gamma_{\Delta}\in(0,1)$（主配置取0.9，式(6-5)、式(6-7)，区别于策略回报折扣因子$\gamma$） \\
   $c,c_{\mathrm{const}}$ & 置信尺度分析中恒定局部可靠性评分基准值（第6.3.4节与附录D） \\
-  $q_{i}^{\mathrm{norm}},Q_{\mathrm{norm}}^{\Delta},w_{\mathrm{norm}}^{\star},\tilde{Q}^{\Delta,*}$ & 第6章归一化对数置信度递推目标、恒定局部评分下的归一化置信不动点及其指数权重（第6.2.3节、第6.3.4节与附录D） \\
-  $T_{\Delta}^{\pi},\tilde{T}_{\Delta}^{\pi},K_{\Delta}^{\pi}$ & 固定策略下原置信算子、归一化置信算子及含终止条件的传播核 \\
+  $q_{i}^{\mathrm{norm}},Q_{\mathrm{norm}}^{\Delta},w_{\mathrm{norm}}^{*},\tilde{Q}^{\Delta,*}$ & 第6章归一化对数置信度递推目标、恒定局部评分下的归一化置信不动点及其指数权重（第6.2.3节、第6.3.4节与附录D） \\
+  $\mathcal{T}_{\Delta}^{\pi},\tilde{\mathcal{T}}_{\Delta}^{\pi},K_{\Delta}^{\pi}$ & 固定策略下原置信算子、归一化置信算子及含终止条件的传播核（附录D） \\
   $c_{\min}^{\Delta}$ & 置信尺度证明中局部置信的正下界 \\
   $y_{\mathrm{mix}},y_{i}$ & 双域真实转移的混合自举回归目标（第5–6章）及一步世界模型样本的标量价值回归目标（第6章） \\
   $\varepsilon_{P},\varepsilon_{r},\varepsilon_{V}$ & 转移核、奖励和价值误差的相应界 \\
   $l_{H},e_{H},\tau_{\mathrm{IQL}}$ & Huber损失函数、其标量残差输入$e_{H}$（式(6-10)）与隐式Q学习（IQL）非对称最小二乘期望分位水平（式(2-26)、式(5-10)） \\
   $\|\cdot\|_{\infty},\|\cdot\|_{2},\|\cdot\|_{F}$ & 上确界范数、欧氏范数与矩阵Frobenius范数 \\
-  $r_{k},R(s,a)$ & 一次事件区间的实际奖励与给定状态动作下的期望即时奖励；二者通过条件期望联系 \\
+  $r_{k},R(s,a)$ & 一次事件区间的实际奖励与给定状态-动作下的期望即时奖励；二者通过条件期望联系 \\
   $u,\tau_{\mathrm{soft}},\tau_{h}$ & 连续物理积分时刻（单位：s，第5章式(5-6)–(5-7)）、目标网络软更新速率及式(3-11)指数型时距奖励衰减尺度（单位：s） \\
   $c_{\mathrm{fb}}$ & 置信价值反馈反例中的有效距离因子（附录B.4），不表示决策序号 \\
   $\mathbb{I}\{\cdot\},\operatorname{clip},\odot$ & 条件指示函数、区间截断算子与逐元素Hadamard乘积 \\
@@ -124,5 +124,12 @@
   $\Delta d$ & 第4.3.3节状态外推偏移向量$\Delta d=x-x_{0}$，用于式(4-23)与式(4-24)的动作误差展开及上界 \\
   $\mathcal{L}_{\mathrm{es}},\mathcal{L}_{\mathrm{fit}}$ & 第6章世界模型早停验证集综合损失与参数拟合集综合损失，用于构造早停泛化放大比$\mathcal{L}_{\mathrm{es}}/\mathcal{L}_{\mathrm{fit}}$（第6.3.1–6.3.2节，区别于式(6-2)站点分类损失$\mathcal{L}_{\mathrm{stop}}$） \\
   $\lambda_{\mathrm{mod}},\lambda_{\Xi}$ & 第6章世界模型虚拟样本价值损失融合权重$\lambda_{\mathrm{mod}}$（式(6-8)，主配置取0.25）及SINDy稀疏回归正则参数$\lambda_{\Xi}$（式(2-32)） \\
+  $P_{\mathrm{sim}},P_{\mathrm{tgt}}$ & 源域（简易仿真）与目标域（SUMO）的条件状态转移核（第2、5、6章） \\
+  $e_{f},e_{b}$ & 前向与后向实际车头时距相对于计划车头时距的绝对偏差（单位：s，第2、3章） \\
+  $W_{\mathrm{corr}},n_{\mathrm{onb}},r_{\mathrm{step}}$ & 长沙6线全走廊瞬时候车总人数（人）、当前车内乘客人数（人）及局部参考塑形代理奖励（第3、4章） \\
+  $\lambda_{\mathrm{fb}}$ & 置信价值反馈反例中的信念反馈耦合系数（第4.3.3节及附录B.4） \\
+  $p_{\mathrm{hold}},\sigma(\cdot)$ & 第5–6章门控混合策略头正驻站概率及Logistic Sigmoid映射函数（区别于标准差记号$\sigma_{Q},\sigma_{\mathrm{wm}}$） \\
+  $D_{\mathrm{KS}}$ & 双样本Kolmogorov-Smirnov统计量（第5章，无量纲） \\
+  $\eta,\eta_{\mathrm{arth}},\eta_{\mathrm{ctx}},\eta_{\mathrm{ret}}(\delta)$ & 优化学习率$\eta$；第4章算术输出混合权重$\eta_{\mathrm{arth}}$与上下文指数衰减率$\eta_{\mathrm{ctx}}$；第5–6章偏差幅度$\delta$下的控制收益保持率$\eta_{\mathrm{ret}}(\delta)$ \\
 \end{longtable}
 }

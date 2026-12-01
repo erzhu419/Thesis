@@ -29,7 +29,7 @@
 
 \begin{equation}
   \label{eq:D-4}
-  (T_{P}^{\pi}V)(s)=\sum_{a} \pi(a\mid s)\left[R(s,a)+\gamma\sum_{s'} P(s'\mid s,a)V(s') \right].
+  (\mathcal{T}_{P}^{\pi}V)(s)=\sum_{a} \pi(a\mid s)\left[R(s,a)+\gamma\sum_{s'} P(s'\mid s,a)V(s') \right].
 \end{equation}
 
 价值函数空间为有限维实向量空间$\mathbb{R}^{|\mathcal{S}|}$，范数为$\|V\|_{\infty}=\max_{s}|V(s)|$。
@@ -65,7 +65,7 @@
 
 \begin{equation}
   \label{eq:D-8}
-  \|T_{P}^{\pi}V-T_{P}^{\pi}V^{(2)}\|_{\infty}\le\gamma\|V-V^{(2)}\|_{\infty}.
+  \|\mathcal{T}_{P}^{\pi}V-\mathcal{T}_{P}^{\pi}V^{(2)}\|_{\infty}\le\gamma\|V-V^{(2)}\|_{\infty}.
 \end{equation}
 
 \textbf{证明。} 相减后即时奖励抵消，对任意$s$，
@@ -73,7 +73,7 @@
 \begin{equation}
   \label{eq:D-9}
   \begin{gathered}
-    |(T_{P}^{\pi}V)(s)-(T_{P}^{\pi}V^{(2)})(s)| \\
+    |(\mathcal{T}_{P}^{\pi}V)(s)-(\mathcal{T}_{P}^{\pi}V^{(2)})(s)| \\
     =\gamma\left| \sum_{a} \pi(a\mid s)\sum_{s'} P(s'\mid s,a)[V(s')-V^{(2)}(s')] \right| \\
     \le\gamma\sum_{a} \pi(a\mid s)\sum_{s'} P(s'\mid s,a)|V(s')-V^{(2)}(s')| \\
     \le\gamma\|V-V^{(2)}\|_{\infty}.
@@ -84,7 +84,7 @@
 
 由于D.1已经保证$\hat{P}_{R}$合法，将$P$替换为$\hat{P}_{R}$便得到残差模型的压缩映射性质。它不需要残差拟合误差为零，也不要求残差来自某种特定回归算法。
 
-固定策略后的状态转移核仍保持非负与概率归一化，期望奖励仍满足式(D-2)。由有限维赋范空间的完备性、定理D.1及巴拿赫不动点定理，算子存在唯一价值不动点$V_{P}^{\pi}$，精确迭代$V_{n+1}=T_{P}^{\pi}V_{n}$满足
+固定策略后的状态转移核仍保持非负与概率归一化，期望奖励仍满足式(D-2)。由有限维赋范空间的完备性、定理D.1及巴拿赫不动点定理，算子存在唯一价值不动点$V_{P}^{\pi}$，精确迭代$V_{n+1}=\mathcal{T}_{P}^{\pi}V_{n}$满足
 
 \begin{equation}
   \label{eq:D-10}
@@ -209,7 +209,7 @@
   \|V_{K_{\max}}^{\pi}-\hat{V}_{K_{\max}}^{\pi}\|_{\infty,C}\le K_{\max}\varepsilon_{r}+K_{\max}(K_{\max}-1)R_{\max}\varepsilon_{P}.
 \end{equation}
 
-回到有限状态折扣设定，若仅在状态子集$C\subseteq\mathcal{S}$上比较两模型，当奖励与转移误差界覆盖所有$s\in C$及策略赋予正概率的动作、且两模型在这些状态动作下均以概率1保持在子集$C$内（即$C$对两模型后继转移封闭）时，贝尔曼算子可限制在子集价值空间$\mathbb{R}^{|C|}$上，上述定理结论对子集上确界范数$\|\cdot\|_{\infty,C}$同样成立。
+回到有限状态折扣设定，若仅在状态子集$C\subseteq\mathcal{S}$上比较两模型，当奖励与转移误差界覆盖所有$s\in C$及策略赋予正概率的动作、且两模型在这些状态-动作下均以概率1保持在子集$C$内（即$C$对两模型后继转移封闭）时，贝尔曼算子可限制在子集价值空间$\mathbb{R}^{|C|}$上，上述定理结论对子集上确界范数$\|\cdot\|_{\infty,C}$同样成立。
 
 反之，若缺乏全状态空间或封闭子集上的误差控制，仅在初始轨迹访问的局部状态上满足零误差，并不能控制其余状态上的价值偏差。例如设状态集为$\{0,1\}$、单动作、初始状态为$0$，奖励为$R(0)=0,R(1)=1$：目标模型令状态$0,1$均自吸收，近似模型令状态$0$自吸收、状态$1$一步转移至状态$0$。从初态$0$出发的轨迹仅访问状态$0$，两模型在该轨迹上的转移误差为零；然而在状态$1$上有
 
@@ -227,19 +227,19 @@
   \|V_{\mathrm{tgt}}^{\pi}-V_{n}^{\pi}\|_{\infty,C}\to0.
 \end{equation}
 
-\textbf{D.4对数置信度递推的尺度归一化分析。}本节在固定策略、固定局部可靠性评分函数及状态转移核的条件下，严格证明正文第6.2.3节原始对数置信度递推（式(6-5)）与归一化对数置信度递推（式(6-7)）的不动点幂次尺度关系。记状态-动作对为$x=(s,a)$，局部预测可靠性评分为$c(x)\in[c_{\min}^{\Delta},1]$（其中下界$c_{\min}^{\Delta}>0$）；记$K_{\Delta}^{\pi}(x'\mid x)$为策略$\pi$下包含非终止条件$(1-d)$的一步转移核，满足非负性及次概率行和条件$\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)\le1$（严格小于1的部分对应终止事件）。在有限状态动作集合$\mathcal{S}\times\mathcal{A}$上，定义原始对数置信度算子$T_{\Delta}^{\pi}$与归一化对数置信度算子$\tilde{T}_{\Delta}^{\pi}$分别为：
+\textbf{D.4对数置信度递推的尺度归一化分析。}本节在固定策略、固定局部可靠性评分函数及状态转移核的条件下，严格证明正文第6.2.3节原始对数置信度递推（式(6-5)）与归一化对数置信度递推（式(6-7)）的不动点幂次尺度关系。记状态-动作对为$x=(s,a)$，局部预测可靠性评分为$c(x)\in[c_{\min}^{\Delta},1]$（其中下界$c_{\min}^{\Delta}>0$）；记$K_{\Delta}^{\pi}(x'\mid x)$为策略$\pi$下包含非终止条件$(1-d)$的一步转移核，满足非负性及次概率行和条件$\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)\le1$（严格小于1的部分对应终止事件）。在有限状态-动作集合$\mathcal{S}\times\mathcal{A}$上，定义原始对数置信度算子$\mathcal{T}_{\Delta}^{\pi}$与归一化对数置信度算子$\tilde{\mathcal{T}}_{\Delta}^{\pi}$分别为：
 
 \begin{equation}
   \label{eq:D-25}
   \begin{gathered}
-    (T_{\Delta}^{\pi}Q^{\Delta})(x)=\log c(x)+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)Q^{\Delta}(x'), \\
-    (\tilde{T}_{\Delta}^{\pi}Q^{\Delta})(x)=(1-\gamma_{\Delta})\log c(x)+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)Q^{\Delta}(x'),
+    (\mathcal{T}_{\Delta}^{\pi}Q^{\Delta})(x)=\log c(x)+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)Q^{\Delta}(x'), \\
+    (\tilde{\mathcal{T}}_{\Delta}^{\pi}Q^{\Delta})(x)=(1-\gamma_{\Delta})\log c(x)+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)Q^{\Delta}(x'),
   \end{gathered}
 \end{equation}
 
 式中，递推折扣系数满足$0\le\gamma_{\Delta}<1$。
 
-\textbf{命题D.1（对数置信度不动点尺度归一化定理）。} 算子$T_{\Delta}^{\pi}$与$\tilde{T}_{\Delta}^{\pi}$均为上确界范数下的$\gamma_{\Delta}$-压缩映射，各自存在唯一不动点$Q^{\Delta,*}$与$\tilde{Q}^{\Delta,*}$，且两不动点及其对应的指数样本权重满足如下精确恒等关系：
+\textbf{命题D.1（对数置信度不动点尺度归一化定理）。} 算子$\mathcal{T}_{\Delta}^{\pi}$与$\tilde{\mathcal{T}}_{\Delta}^{\pi}$均为上确界范数下的$\gamma_{\Delta}$-压缩映射，各自存在唯一不动点$Q^{\Delta,*}$与$\tilde{Q}^{\Delta,*}$，且两不动点及其对应的指数样本权重满足如下精确恒等关系：
 
 \begin{equation}
   \label{eq:D-26}
@@ -253,20 +253,20 @@
 
 \begin{equation}
   \label{eq:D-27}
-  \|\tilde{T}_{\Delta}^{\pi}Q_{1}^{\Delta}-\tilde{T}_{\Delta}^{\pi}Q_{2}^{\Delta}\|_{\infty}\le\gamma_{\Delta}\|Q_{1}^{\Delta}-Q_{2}^{\Delta}\|_{\infty}.
+  \|\tilde{\mathcal{T}}_{\Delta}^{\pi}Q_{1}^{\Delta}-\tilde{\mathcal{T}}_{\Delta}^{\pi}Q_{2}^{\Delta}\|_{\infty}\le\gamma_{\Delta}\|Q_{1}^{\Delta}-Q_{2}^{\Delta}\|_{\infty}.
 \end{equation}
 
-原始算子$T_{\Delta}^{\pi}$同理。由于两算子均作用于有限维完备赋范空间，故各自存在唯一不动点$Q^{\Delta,*}$与$\tilde{Q}^{\Delta,*}$。将原始算子的不动点方程$Q^{\Delta,*}(x)=(T_{\Delta}^{\pi}Q^{\Delta,*})(x)$两端同乘常数$(1-\gamma_{\Delta})$，并利用线性性将$(1-\gamma_{\Delta})$移入求和号内，可得
+原始算子$\mathcal{T}_{\Delta}^{\pi}$同理。由于两算子均作用于有限维完备赋范空间，故各自存在唯一不动点$Q^{\Delta,*}$与$\tilde{Q}^{\Delta,*}$。将原始算子的不动点方程$Q^{\Delta,*}(x)=(\mathcal{T}_{\Delta}^{\pi}Q^{\Delta,*})(x)$两端同乘常数$(1-\gamma_{\Delta})$，并利用线性性将$(1-\gamma_{\Delta})$移入求和号内，可得
 
 \begin{equation}
   \label{eq:D-28}
   \begin{aligned}
     (1-\gamma_{\Delta})Q^{\Delta,*}(x) &=(1-\gamma_{\Delta})\log c(x) \\
     &+\gamma_{\Delta}\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)[(1-\gamma_{\Delta})Q^{\Delta,*}(x')] \\
-    &=(\tilde{T}_{\Delta}^{\pi}[(1-\gamma_{\Delta})Q^{\Delta,*}])(x).
+    &=(\tilde{\mathcal{T}}_{\Delta}^{\pi}[(1-\gamma_{\Delta})Q^{\Delta,*}])(x).
   \end{aligned}
 \end{equation}
 
-式(D-28)表明$(1-\gamma_{\Delta})Q^{\Delta,*}$恰好满足归一化算子$\tilde{T}_{\Delta}^{\pi}$的不动点方程；由不动点的唯一性立得$\tilde{Q}^{\Delta,*}=(1-\gamma_{\Delta})Q^{\Delta,*}$，两端取指数即得式(D-26)第二式。证毕。
+式(D-28)表明$(1-\gamma_{\Delta})Q^{\Delta,*}$恰好满足归一化算子$\tilde{\mathcal{T}}_{\Delta}^{\pi}$的不动点方程；由不动点的唯一性立得$\tilde{Q}^{\Delta,*}=(1-\gamma_{\Delta})Q^{\Delta,*}$，两端取指数即得式(D-26)第二式。证毕。
 
 特别地，当过程非终止（$\sum_{x'} K_{\Delta}^{\pi}(x'\mid x)=1$）且局部可靠性评分恒为常数$c_{\mathrm{const}}\in(0,1)$时，常值函数$Q^{\Delta,*}=\frac{\log c_{\mathrm{const}}}{1-\gamma_{\Delta}}$与$\tilde{Q}^{\Delta,*}=\log c_{\mathrm{const}}$分别为两算子的唯一不动点，取指数后原始不动点权重为$c_{\mathrm{const}}^{1/(1-\gamma_{\Delta})}$，而归一化不动点权重恰为$c_{\mathrm{const}}$（即正文第6.3.4节式(6-15)）。例如当$c_{\mathrm{const}}=0.5$且$\gamma_{\Delta}=0.9$时，原始递推不动点权重坍缩为$0.5^{10}\approx0.000977$，而归一化递推不动点权重保持为$0.5$；同时，由于幂变换$z\mapsto z^{1-\gamma_{\Delta}}$在正实数域$(0,\infty)$上严格单调递增，在上述固定核与固定策略条件下，归一化递推与原始递推的不动点权重具有相同的相对排序（在非终止且局部评分恒定的特例下恢复至局部评分本身）；该尺度关系解释了归一化递推缓解权重衰减的作用，实际训练中的梯度变化见正文图\ref{fig:6-7}。

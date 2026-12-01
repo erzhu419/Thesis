@@ -15,7 +15,7 @@
   \|Q\|_{\infty}=\max_{s,a}|Q(s,a)|.
 \end{equation}
 
-这是有限维完备赋范空间。记$Q_{1}\le Q_{2}$为逐点不等式，$Q+c_{\mathrm{shift}}$表示在每个状态动作对上加同一常数。
+这是有限维完备赋范空间。记$Q_{1}\le Q_{2}$为逐点不等式，$Q+c_{\mathrm{shift}}$表示在每个状态-动作对上加同一常数。
 
 转移概率满足$P(s'\mid s,a)\ge0$、$\sum_{s'} P(s'\mid s,a)=1$，折扣因子满足$0\le\gamma<1$。给定奖励$R(s,a)$、惩罚函数$\Gamma_{\mathrm{epi}}(s,a)$、非负系数$\lambda_{\mathrm{epi}}$及标量$\kappa_{\mathrm{ale}}$。
 
@@ -45,7 +45,7 @@
   R_{\mathrm{pen}}(s,a)=R(s,a)-\gamma\Lambda(s,a).
 \end{equation}
 
-若直接采用当前状态动作对上的惩罚，可取$\Lambda(s,a)=\lambda_{\mathrm{epi}}\Gamma_{\mathrm{epi}}(s,a)+\kappa_{\mathrm{ale}}$（其中权重范数常数$\kappa_{\mathrm{ale}}=\lambda_{\mathrm{ale}}\sum_{l}\|W_{l}\|_{1}$已包含缩放系数$\lambda_{\mathrm{ale}}$，不再重复相乘）；与第3.3.3节实际后继状态惩罚对应时，则取固定目标网络与固定策略下的条件期望惩罚$\Lambda(s,a)$。
+若直接采用当前状态-动作对上的惩罚，可取$\Lambda(s,a)=\lambda_{\mathrm{epi}}\Gamma_{\mathrm{epi}}(s,a)+\kappa_{\mathrm{ale}}$（其中权重范数常数$\kappa_{\mathrm{ale}}=\lambda_{\mathrm{ale}}\sum_{l}\|W_{l}\|_{1}$已包含缩放系数$\lambda_{\mathrm{ale}}$，不再重复相乘）；与第3.3.3节实际后继状态惩罚对应时，则取固定目标网络与固定策略下的条件期望惩罚$\Lambda(s,a)$。
 
 两类理想改进算子统一写为
 
@@ -123,7 +123,7 @@
   \end{aligned}
 \end{equation}
 
-再对状态动作对取最大值，即得式(A-10)的压缩映射结论。证毕。
+再对状态-动作对取最大值，即得式(A-10)的压缩映射结论。证毕。
 
 将A.1节中的$R_{\mathrm{pen}}$和最大值聚合代入，立得RE-SAC算子$\mathcal{T}$的三项性质。固定惩罚仅改变不动点的位置，而不增大算子在单步输入比较中的距离压缩因子。附录B、D只需进一步说明其混合转移仍为合法随机核、合并项仍与输入价值函数无关，即可直接应用同一定理。
 
@@ -224,9 +224,10 @@
 
 先对耦合$\chi$取下确界得到$|\mathbb{E}_{p}[V]-\mathbb{E}_{p^{\circ}}[V]|\le L_{V}W_{1}(p,p^{\circ})\le\varepsilon_{\mathrm{ipm}}L_{V}$，从而显式展开下界$\mathbb{E}_{p}[V]\ge\mathbb{E}_{p^{\circ}}[V]-\varepsilon_{\mathrm{ipm}}L_{V}$（由Wasserstein距离$W_{1}(p,p^{\circ})\le\varepsilon_{\mathrm{ipm}}$），再对集合$\mathcal{U}$内的分布$p$取下确界，即得式(A-20)。证毕。
 
-式(A-20)给出了从名义期望价值中扣除敏感度惩罚项的理论依据。对于采用1-Lipschitz激活函数的前馈神经网络，其全局输入敏感度受各层诱导矩阵范数乘积$\prod_{l} \|W_{l}\|$控制；RE-SAC在工程实现中采用计算简便的逐层权重$\ell_{1}$范数之和$\sum_{l} \|W_{l}\|_{1}$作为结构化正则代理（该加性范数之和并非算子范数乘积的严格解析上界）。
+{\emergencystretch=1.2em
+式(A-20)给出了从名义期望价值中扣除敏感度惩罚项的理论依据。对于采用1-Lipschitz激活函数的前馈神经网络，其全局输入敏感度受各层诱导矩阵范数乘积$\prod_{l}\|W_{l}\|$控制；RE-SAC在工程实现中采用计算简便的逐层权重$\ell_{1}$范数之和$\sum_{l}\|W_{l}\|_{1}$作为结构化正则代理（该加性范数之和并非算子范数乘积的严格解析上界）。\par}
 
-以$C_{\mathrm{traj}}$表示一条运行轨迹的有界可测累计成本，$\mathbb{P}_{0}$为固定策略和名义环境诱导的轨迹概率分布。取$\beta_{\mathrm{tail}}\in(0,1]$表示所关注的最差尾部概率质量，$\eta_{\mathrm{risk}}$为成本阈值，$(x)_{+}=\max(x,0)$。按这一尾部概率约定，定义
+以$C_{\mathrm{traj}}$表示一条运行轨迹的有界可测累积成本，$\mathbb{P}_{0}$为固定策略和名义环境诱导的轨迹概率分布。取$\beta_{\mathrm{tail}}\in(0,1]$表示所关注的最差尾部概率质量，$\eta_{\mathrm{risk}}$为成本阈值，$(x)_{+}=\max(x,0)$。按这一尾部概率约定，定义
 
 \begin{equation}
   \label{eq:A-22}
@@ -247,7 +248,7 @@
   \mathrm{CVaR}_{\beta_{\mathrm{tail}}}(C_{\mathrm{traj}})=\sup_{\zeta_{\mathrm{risk}}\in\mathcal{Z}_{\beta_{\mathrm{tail}}}}\mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}C_{\mathrm{traj}}].
 \end{equation}
 
-\textbf{证明。} 对任意可行密度$\zeta_{\mathrm{risk}}\in\mathcal{Z}_{\beta_{\mathrm{tail}}}$和任意实数阈值$\eta_{\mathrm{risk}}$，由于$\zeta_{\mathrm{risk}}$在累计成本低于阈值时使乘积项非正，且在累计成本高于阈值时不超过$1/\beta_{\mathrm{tail}}$，结合$\mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}]=1$有
+\textbf{证明。} 对任意可行密度$\zeta_{\mathrm{risk}}\in\mathcal{Z}_{\beta_{\mathrm{tail}}}$和任意实数阈值$\eta_{\mathrm{risk}}$，由于$\zeta_{\mathrm{risk}}$在累积成本低于阈值时使乘积项非正，且在累积成本高于阈值时不超过$1/\beta_{\mathrm{tail}}$，结合$\mathbb{E}_{\mathbb{P}_{0}}[\zeta_{\mathrm{risk}}]=1$有
 
 \begin{equation}
   \label{eq:A-25}
@@ -257,7 +258,7 @@
   \end{aligned}
 \end{equation}
 
-当$\beta_{\mathrm{tail}}\in(0,1)$时，累计成本分布函数单调右连续，故存在分位阈值$\eta_{\mathrm{risk}}^{*}$，使得$\mathbb{P}_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})\le\beta_{\mathrm{tail}}\le \mathbb{P}_{0}(C_{\mathrm{traj}}\ge\eta_{\mathrm{risk}}^{*})$。构造可行似然比密度：在$C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*}$处取$\zeta_{\mathrm{risk}}=1/\beta_{\mathrm{tail}}$，在$C_{\mathrm{traj}}<\eta_{\mathrm{risk}}^{*}$处取$\zeta_{\mathrm{risk}}=0$；若阈值处无点质量（$\mathbb{P}_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})=0$），则$\mathbb{P}_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})=\beta_{\mathrm{tail}}$且$\zeta_{\mathrm{risk}}$在该零测集上任取$[0,1/\beta_{\mathrm{tail}}]$均可；若存在原子点质量（$\mathbb{P}_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})>0$），则在$C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*}$处显式取常数
+当$\beta_{\mathrm{tail}}\in(0,1)$时，累积成本分布函数单调右连续，故存在分位阈值$\eta_{\mathrm{risk}}^{*}$，使得$\mathbb{P}_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})\le\beta_{\mathrm{tail}}\le \mathbb{P}_{0}(C_{\mathrm{traj}}\ge\eta_{\mathrm{risk}}^{*})$。构造可行似然比密度：在$C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*}$处取$\zeta_{\mathrm{risk}}=1/\beta_{\mathrm{tail}}$，在$C_{\mathrm{traj}}<\eta_{\mathrm{risk}}^{*}$处取$\zeta_{\mathrm{risk}}=0$；若阈值处无点质量（$\mathbb{P}_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})=0$），则$\mathbb{P}_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})=\beta_{\mathrm{tail}}$且$\zeta_{\mathrm{risk}}$在该零测集上任取$[0,1/\beta_{\mathrm{tail}}]$均可；若存在原子点质量（$\mathbb{P}_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})>0$），则在$C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*}$处显式取常数
 \[
   \zeta_{\mathrm{risk}}=\frac{\beta_{\mathrm{tail}}-\mathbb{P}_{0}(C_{\mathrm{traj}}>\eta_{\mathrm{risk}}^{*})}{\beta_{\mathrm{tail}}\mathbb{P}_{0}(C_{\mathrm{traj}}=\eta_{\mathrm{risk}}^{*})}\in\left[0,\frac{1}{\beta_{\mathrm{tail}}}\right],
 \]

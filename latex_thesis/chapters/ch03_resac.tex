@@ -397,7 +397,7 @@ RE-SAC按离策略执行者-评论家流程交替更新集成价值网络$\{Q_{\
   (\mathcal{T}_{\Lambda}Q)(s,a)=R(s,a)+\gamma(\mathbb{E}_{s'\sim P(\cdot\mid s,a)}[V_{Q}(s')]-\Lambda(s,a))
 \end{equation}
 
-式中，后继状态价值聚合算子$V_{Q}(s')$可取最优最大值聚合$V_{Q}(s')=\max_{a'\in\mathcal{A}}Q(s',a')$、固定正温度$\alpha>0$下的柔性最大值聚合$V_{Q}(s')=\alpha\log\sum_{a'}\exp(Q(s',a')/\alpha)$（Log-Sum-Exp），或固定策略$\pi$下的柔性期望聚合$V_{Q}(s')=\mathbb{E}_{a'\sim\pi(\cdot\mid s')}[Q(s',a')-\alpha\log\pi(a'\mid s')]$。
+式中，后继状态价值聚合算子$V_{Q}(s')$可取最大值聚合$V_{Q}(s')=\max_{a'\in\mathcal{A}}Q(s',a')$、固定正温度$\alpha>0$下的柔性最大值聚合$V_{Q}(s')=\alpha\log\sum_{a'}\exp(Q(s',a')/\alpha)$（Log-Sum-Exp），或固定策略$\pi$下的柔性期望聚合$V_{Q}(s')=\mathbb{E}_{a'\sim\pi(\cdot\mid s')}[Q(s',a')-\alpha\log\pi(a'\mid s')]$。
 
 命题3.1（固定冻结惩罚下正则化贝尔曼算子的压缩映射性质）：设有限状态-动作空间上的状态转移核$P(\cdot\mid s,a)$满足非负性与概率归一性，折扣因子$\gamma\in[0,1)$，且在单次价值迭代步内合成惩罚项$\Lambda(s,a)$由冻结的目标网络给出（即不随被更新的当前输入价值函数$Q$变化），则对任意有界动作价值函数$Q_{1},Q_{2}\in\mathcal{B}(\mathcal{S}\times\mathcal{A})$，算子$\mathcal{T}_{\Lambda}$在上确界范数下满足严格压缩映射性质：
 
@@ -527,7 +527,7 @@ RE-SAC按离策略执行者-评论家流程交替更新集成价值网络$\{Q_{\
   \scriptsize
   \renewcommand{\arraystretch}{1.04}
   \setlength{\tabcolsep}{2.8pt}
-  \caption{第3～4章长沙6线规模化主实验15维工程输入状态（1离散＋14连续）逐索引映射}\label{tab:3-1map}
+  \caption[第3～4章长沙6线15维工程输入状态逐索引映射]{第3～4章长沙6线规模化主实验15维工程输入状态（1离散＋14连续）逐索引映射}\label{tab:3-1map}
   \begin{tabular}{>{\centering\arraybackslash}p{0.055\textwidth}>{\raggedright\arraybackslash}p{0.165\textwidth}>{\raggedright\arraybackslash}p{0.195\textwidth}>{\raggedright\arraybackslash}p{0.305\textwidth}>{\raggedright\arraybackslash}p{0.200\textwidth}}
     \toprule
     \textbf{索引} & \textbf{工程特征名称} & \textbf{原始物理量与单位} & \textbf{归一化、裁剪与缺省规则} & \textbf{与表\ref{tab:2-7}对应关系} \\
@@ -818,7 +818,7 @@ RE-SAC按离策略执行者-评论家流程交替更新集成价值网络$\{Q_{\
   \centering
   \scriptsize
   \setlength{\tabcolsep}{2.8pt}
-  \caption{统一100回合训练预算下不同价值网络集成规模$K$的计算资源开销与两类场景服务指标对比}\label{tab:3-11}
+  \caption[不同价值网络集成规模$K$的计算开销与服务指标对比]{统一100回合训练预算下不同价值网络集成规模$K$的计算资源开销与两类场景服务指标对比}\label{tab:3-11}
   \begin{tabular}{ccccccccc}
     \toprule
     \makecell{\textbf{价值网络}\\\textbf{数量}} & \makecell{\textbf{训练耗时}\\\textbf{/ min}} & \makecell{\textbf{峰值显存}\\\textbf{/ MiB}} & \makecell{\textbf{基准前向}\\\textbf{偏差 / s}} & \makecell{\textbf{基准后向}\\\textbf{偏差 / s}} & \makecell{\textbf{基准广义}\\\textbf{成本 / s}} & \makecell{\textbf{切换前向}\\\textbf{偏差 / s}} & \makecell{\textbf{切换后向}\\\textbf{偏差 / s}} & \makecell{\textbf{切换广义}\\\textbf{成本 / s}} \\

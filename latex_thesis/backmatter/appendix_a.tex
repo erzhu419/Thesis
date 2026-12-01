@@ -61,7 +61,7 @@
 
 固定策略的熵正则评价可另取$\mathcal{V}_{\pi}Q(s)=\mathbb{E}_{a\sim\pi}[Q(s,a)-\alpha_{\mathrm{ent}}\log\pi(a\mid s)]$。在策略及熵项固定且期望有限时，该聚合同样满足A.2节的单调性和平移相容性，因而适用A.3节的共同压缩映射结论。
 
-\textbf{A.2动作评价}。考虑映射$\mathcal{V}:\mathcal{Q}\to\mathbb{R}^{\mathcal{S}}$。若它单调并与常数平移相容，即
+\textbf{A.2动作评价。}考虑映射$\mathcal{V}:\mathcal{Q}\to\mathbb{R}^{\mathcal{S}}$。若它单调并与常数平移相容，即
 
 \begin{equation}
   \label{eq:A-6}
@@ -180,7 +180,7 @@
   \|Q_{n}-Q^{*}\|_{\infty}\le\frac{\gamma^{n}}{1-\gamma}\|Q_{1}-Q_{0}\|_{\infty}.
 \end{equation}
 
-进一步考虑含单步近似拟合误差的逐次值迭代过程：设第$j$步更新满足$\|Q_{j+1}-\mathcal{T}_{\Lambda}Q_{j}\|_{\infty}\le\varepsilon$，令$d_{j}=\|Q_{j}-Q^{*}\|_{\infty}$。由三角不等式与$\mathcal{T}_{\Lambda}$的$\gamma$-压缩映射性质可得$d_{j+1}\le\|Q_{j+1}-\mathcal{T}_{\Lambda}Q_{j}\|_{\infty}+\|\mathcal{T}_{\Lambda}Q_{j}-\mathcal{T}_{\Lambda}Q^{*}\|_{\infty}\le\gamma d_{j}+\varepsilon$。对该一阶线性不等式递推展开$i$步即得有限步近似误差上界（对应正文第3.3.3节式(3-36)）：$d_{i}\le\gamma^{i}d_{0}+\varepsilon\sum_{m=0}^{i-1}\gamma^{m}\le\gamma^{i}\|Q_{0}-Q^{*}\|_{\infty}+\frac{\varepsilon}{1-\gamma}$。
+进一步考虑含单步近似拟合误差的逐次值迭代过程：对冻结惩罚算子$\mathcal{T}_{\Lambda}$（即正文式(3-33)并对应本节通用算子$\mathcal{B}$，不动点记为$Q^{*}$），设第$j$步更新满足$\|Q_{j+1}-\mathcal{T}_{\Lambda}Q_{j}\|_{\infty}\le\varepsilon$，令$d_{j}=\|Q_{j}-Q^{*}\|_{\infty}$。由三角不等式与$\mathcal{T}_{\Lambda}$的$\gamma$-压缩映射性质可得$d_{j+1}\le\|Q_{j+1}-\mathcal{T}_{\Lambda}Q_{j}\|_{\infty}+\|\mathcal{T}_{\Lambda}Q_{j}-\mathcal{T}_{\Lambda}Q^{*}\|_{\infty}\le\gamma d_{j}+\varepsilon$。对该一阶线性不等式递推展开$i$步即得有限步近似误差上界（对应正文第3.3.3节式(3-36)）：$d_{i}\le\gamma^{i}d_{0}+\varepsilon\sum_{m=0}^{i-1}\gamma^{m}\le\gamma^{i}\|Q_{0}-Q^{*}\|_{\infty}+\frac{\varepsilon}{1-\gamma}$。
 
 该推论统一适用于$\mathcal{T}$、固定温度的$\mathcal{T}_{\alpha_{\mathrm{ent}}}$，以及附录B、D中满足共同条件的固定算子。
 

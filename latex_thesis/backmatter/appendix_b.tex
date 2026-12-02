@@ -15,7 +15,7 @@
   P_{z}(s'\mid s,a)\ge0,\quad \sum_{s'} P_{z}(s'\mid s,a)=1.
 \end{equation}
 
-令$0\le\gamma<1$，$\lambda_{\mathrm{epi}}\ge0$，$\kappa_{\mathrm{fix}}\in\mathbb{R}$为固定标量，动作聚合记为$V_{Q}(s)$（以最大化聚合为例；若如正文式(4-25)取固定策略柔性期望$V_{Q}^{\pi}(s)=\mathbb{E}_{a\sim\pi_{\theta}(\cdot|s)}[Q(s,a)-\alpha\log\pi_{\theta}(a|s)]$，因其同样满足单调性与常值平移相容性$V_{Q+c}=V_{Q}+c$，下文压缩映射证明完全一致）：
+令$0\le\gamma<1$，$\lambda_{\mathrm{epi}}\ge0$，$\kappa_{\mathrm{fix}}\in\mathbb{R}$为固定标量，动作聚合记为$V_{Q}(s)$（以最大化聚合为例；若如正文式(4-25)取固定策略柔性期望$V_{Q}^{\pi}(s)=\mathbb{E}_{a\sim\pi_{\theta}(\cdot\mid s)}[Q(s,a)-\alpha\log\pi_{\theta}(a\mid s)]$，因其同样满足单调性与常值平移相容性$V_{Q+c}=V_{Q}+c$，下文压缩映射证明完全一致）：
 
 \begin{equation}
   \label{eq:B-2}
@@ -75,7 +75,7 @@ $\rho$是算子的给定参数，在本次比较中不随输入$Q$改变。其�
 
 \textbf{B.3基本性质。}
 
-\textbf{定理B.1。} 在B.1节的固定置信与固定惩罚条件下，$\mathcal{T}_{\rho}$单调，并满足
+\textbf{定理B.1。} 在B.1节的固定置信与固定惩罚条件下，$\mathcal{T}_{\rho}$单调，且对任意常数$c_{\mathrm{shift}}\in\mathbb{R}$与动作价值函数$Q,Q_{1},Q_{2}$满足
 
 \begin{equation}
   \label{eq:B-9}
@@ -106,7 +106,7 @@ $\rho$是算子的给定参数，在本次比较中不随输入$Q$改变。其�
   \end{aligned}
 \end{equation}
 
-\textbf{定理B.2。} 对任意实数输入$Q_{\mathrm{sc},1},Q_{\mathrm{sc},2}$（其中在区间$[0,1/\lambda_{\mathrm{fb}}]$内满足$\rho_{1}(Q_{\mathrm{sc}})\in[0,1]$，构成合法概率权重），有
+\textbf{定理B.2。} 对任意实数输入$Q_{\mathrm{sc},1},Q_{\mathrm{sc},2}$（其中当$\lambda_{\mathrm{fb}}>0$时在区间$[0,1/\lambda_{\mathrm{fb}}]$内满足$\rho_{1}(Q_{\mathrm{sc}})\in[0,1]$，构成合法概率权重），有
 
 \begin{equation}
   \label{eq:B-12}

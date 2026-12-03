@@ -1,5 +1,5 @@
 % =========================================================================
-% 中南大学博士学位论文 LaTeX 导言区（XeLaTeX 编译）
+% 中南大学博士毕业论文 LaTeX 导言区（XeLaTeX 编译）
 % 自动兼容 Windows（宋体/黑体/楷体/Times New Roman）与 Linux（Noto CJK/TeX Gyre）
 % =========================================================================
 \usepackage{geometry}
@@ -150,24 +150,40 @@
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\footnotesize\songti 中南大学博士学位论文}
+\fancyhead[L]{\footnotesize\songti 中南大学博士毕业论文}
 \fancyhead[R]{\footnotesize\songti\leftmark}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.5pt}
 \renewcommand{\chaptermark}[1]{\markboth{\CTEXthechapter~~#1}{}}
 
-% --- 行距与段落 ---
+% --- 行距、段落与紧凑浮动体排布（消除章节中间图前图后大块留白） ---
 \linespread{1.35}\selectfont
 \setlength{\parindent}{2em}
 \setlength{\parskip}{0pt}
+\raggedbottom
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.88}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt plus 1fil}
+\setlength{\@fpsep}{10pt plus 2pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
 
-% --- 超链接 ---
+% --- 超链接（全黑输出，避免参考文献 URL 触发彩色打印） ---
 \usepackage{xurl}
 \usepackage[
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
-  urlcolor=blue!60!black,
+  urlcolor=black,
   bookmarksnumbered=true,
   bookmarksopen=true,
   plainpages=false,

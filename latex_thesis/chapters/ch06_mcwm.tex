@@ -415,39 +415,29 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \par\vspace{2pt}
   \begin{minipage}{0.96\textwidth}\footnotesize 注：本表与表\ref{tab:6-7}至表\ref{tab:6-10}统一在4场景失配代表子集（S10、S11、S15、S16）上评测（无附加驻站基线均值为2821.7 s），净省列与保持率均按舍入前原始均值精确计算后保留一位小数。\end{minipage}
 \end{table}
-\FloatBarrier
-
-{
-\scriptsize
-\setlength{\tabcolsep}{1.1pt}
-\begin{longtable}{ccccccccc}
-  \caption[四因素联合0\%～75\%偏差下MC-WM与基线保持率对比]{简易仿真四因素联合偏离0\%～75\%全梯度下MC-WM与源域SAC、纯离线IQL及公交H2O+保持率对比（5种子）}\label{tab:6-7} \\
-  \toprule
-  \makecell{\textbf{联合}\\\textbf{偏差}} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{MC-WM}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{H2O+}\\\textbf{保持率}} & \makecell{\textbf{MC-WM}\\\textbf{保持率}} & \makecell{\textbf{较源域SAC}\\\textbf{净省 / s}} \\
-  \midrule
-  \endfirsthead
-  \multicolumn{9}{@{}p{0.96\textwidth}@{}}{\centering\small\bfseries \tablename~\thetable\quad 简易仿真四因素联合偏离0\%～75\%全梯度下MC-WM与源域SAC、纯离线IQL及公交H2O+保持率对比（5种子）（续）\par} \\
-  \toprule
-  \makecell{\textbf{联合}\\\textbf{偏差}} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{MC-WM}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{H2O+}\\\textbf{保持率}} & \makecell{\textbf{MC-WM}\\\textbf{保持率}} & \makecell{\textbf{较源域SAC}\\\textbf{净省 / s}} \\
-  \midrule
-  \endhead
-  \midrule
-  \multicolumn{9}{r}{\footnotesize 续下页} \\
-  \endfoot
-  \bottomrule
-  \multicolumn{9}{@{}p{0.96\textwidth}@{}}{\footnotesize 注：本表与第5章表\ref{tab:5-10}及本章表\ref{tab:6-8}至表\ref{tab:6-10}统一在4场景失配代表子集（S10、S11、S15、S16）上评测（无附加驻站基线均值为2821.7 s）；纯离线IQL不依赖源域故各行相同；75\%重度联合失配下纯源域SAC未纳入同口径配对（表中以“—”标示）；净省列与保持率均按舍入前原始均值精确计算后保留一位小数。} \\
-  \endlastfoot
-  0\%（标定） & 2660.2$\pm$25.9 & 2705.3$\pm$2.1 & 2625.5$\pm$42.8 & 2599.5$\pm$8.4 & 100.0\% & 100.0\% & 100.0\% & +60.7 \\
-  联合1\% & 2684.8$\pm$28.1 & 2705.3$\pm$2.1 & 2607.2$\pm$20.7 & 2599.0$\pm$5.6 & 84.7\% & 109.3\% & 100.2\% & +85.8 \\
-  联合2\% & 2650.1$\pm$14.5 & 2705.3$\pm$2.1 & 2623.2$\pm$40.1 & 2616.4$\pm$16.4 & 106.2\% & 101.2\% & 92.4\% & +33.7 \\
-  联合5\% & 2668.6$\pm$19.1 & 2705.3$\pm$2.1 & 2643.7$\pm$48.1 & 2615.7$\pm$15.3 & 94.8\% & 90.7\% & 92.7\% & +52.9 \\
-  联合10\% & 2693.5$\pm$18.3 & 2705.3$\pm$2.1 & 2619.8$\pm$39.5 & 2602.6$\pm$6.9 & 79.3\% & 102.9\% & 98.6\% & +91.0 \\
-  联合15\% & 2669.6$\pm$34.4 & 2705.3$\pm$2.1 & 2603.1$\pm$14.5 & 2596.5$\pm$3.2 & 94.1\% & 111.4\% & 101.4\% & +73.2 \\
-  联合20\% & 2665.6$\pm$29.2 & 2705.3$\pm$2.1 & 2602.8$\pm$17.0 & 2598.7$\pm$3.8 & 96.6\% & 111.5\% & 100.4\% & +66.9 \\
-  联合50\% & 2683.9$\pm$19.6 & 2705.3$\pm$2.1 & 2634.1$\pm$50.2 & 2598.6$\pm$4.6 & 85.3\% & 95.6\% & 100.4\% & +85.3 \\
-  联合75\% & — & 2705.3$\pm$2.1 & 2685.1$\pm$41.2 & 2589.8$\pm$1.8 & — & 69.6\% & 104.4\% & — \\
-\end{longtable}
-}
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{1.1pt}
+  \caption[四因素联合0\%～75\%偏差下MC-WM与基线保持率对比]{简易仿真四因素联合偏离0\%～75\%全梯度下MC-WM与源域SAC、纯离线IQL及公交H2O+保持率对比（5种子）}\label{tab:6-7}
+  \begin{tabular}{ccccccccc}
+    \toprule
+    \makecell{\textbf{联合}\\\textbf{偏差}} & \makecell{\textbf{源域SAC}\\\textbf{/ s}} & \makecell{\textbf{纯离线IQL}\\\textbf{/ s}} & \makecell{\textbf{公交H2O+}\\\textbf{/ s}} & \makecell{\textbf{MC-WM}\\\textbf{/ s}} & \makecell{\textbf{源域SAC}\\\textbf{保持率}} & \makecell{\textbf{H2O+}\\\textbf{保持率}} & \makecell{\textbf{MC-WM}\\\textbf{保持率}} & \makecell{\textbf{较源域SAC}\\\textbf{净省 / s}} \\
+    \midrule
+    0\%（标定） & 2660.2$\pm$25.9 & 2705.3$\pm$2.1 & 2625.5$\pm$42.8 & 2599.5$\pm$8.4 & 100.0\% & 100.0\% & 100.0\% & +60.7 \\
+    联合1\% & 2684.8$\pm$28.1 & 2705.3$\pm$2.1 & 2607.2$\pm$20.7 & 2599.0$\pm$5.6 & 84.7\% & 109.3\% & 100.2\% & +85.8 \\
+    联合2\% & 2650.1$\pm$14.5 & 2705.3$\pm$2.1 & 2623.2$\pm$40.1 & 2616.4$\pm$16.4 & 106.2\% & 101.2\% & 92.4\% & +33.7 \\
+    联合5\% & 2668.6$\pm$19.1 & 2705.3$\pm$2.1 & 2643.7$\pm$48.1 & 2615.7$\pm$15.3 & 94.8\% & 90.7\% & 92.7\% & +52.9 \\
+    联合10\% & 2693.5$\pm$18.3 & 2705.3$\pm$2.1 & 2619.8$\pm$39.5 & 2602.6$\pm$6.9 & 79.3\% & 102.9\% & 98.6\% & +91.0 \\
+    联合15\% & 2669.6$\pm$34.4 & 2705.3$\pm$2.1 & 2603.1$\pm$14.5 & 2596.5$\pm$3.2 & 94.1\% & 111.4\% & 101.4\% & +73.2 \\
+    联合20\% & 2665.6$\pm$29.2 & 2705.3$\pm$2.1 & 2602.8$\pm$17.0 & 2598.7$\pm$3.8 & 96.6\% & 111.5\% & 100.4\% & +66.9 \\
+    联合50\% & 2683.9$\pm$19.6 & 2705.3$\pm$2.1 & 2634.1$\pm$50.2 & 2598.6$\pm$4.6 & 85.3\% & 95.6\% & 100.4\% & +85.3 \\
+    联合75\% & — & 2705.3$\pm$2.1 & 2685.1$\pm$41.2 & 2589.8$\pm$1.8 & — & 69.6\% & 104.4\% & — \\
+    \bottomrule
+  \end{tabular}
+  \par\vspace{2pt}
+  \begin{minipage}{0.96\textwidth}\footnotesize 注：本表与第5章表\ref{tab:5-10}及本章表\ref{tab:6-8}至表\ref{tab:6-10}统一在4场景失配代表子集（S10、S11、S15、S16）上评测（无附加驻站基线均值为2821.7 s）；纯离线IQL不依赖源域故各行相同；75\%重度联合失配下纯源域SAC未纳入同口径配对（表中以“—”标示）；净省列与保持率均按舍入前原始均值精确计算后保留一位小数。\end{minipage}
+\end{table}
 
 \begin{figure}[htbp]
   \centering
@@ -529,7 +519,6 @@ MC-WM在第5.2.3节建立的跨保真混合训练架构基础上，新增了环�
   \par\vspace{2pt}
   \begin{minipage}{0.96\textwidth}\footnotesize 注：在统一4场景失配子集（S10、S11、S15、S16）上评测5个独立种子，净省列按舍入前原始均值精确作差后保留一位小数。表中标注“同日程”的公交H2O+与四项机制变体采用完全一致的第15,000步策略单端$\times$0.25衰减日程（价值学习率常值），用于在同日程下检验模型辅助配置的整体收益；完整MC-WM主方案同时采用分阶段刷新与第11,500步策略$\times$0.025、价值$\times$0.05联合衰减，现有对照尚不独立分离刷新与学习率衰减的各自额外贡献。\end{minipage}
 \end{table}
-\FloatBarrier
 
 \begin{figure}[htbp]
   \centering
